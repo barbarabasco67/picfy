@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FundRep Spain</title>
+<meta name="description" content="Local CNMV fee representation, statistical representation and A01 reporting for foreign UCITS and AIFs marketed in Spain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Plan: institutional green ledger. Deep green + paper, lime used only for signal (flows, active states, CTA).
+   Layout idea: one long page; hero carries a live routing diagram (fund -> local mandate -> CNMV lanes). */
+:root{--deep:#102F29;--deep2:#0b231f;--em:#276B54;--lime:#D3E6A7;--paper:#F3F5F0;--ink:#13211e;--mut:#506560;--line:rgba(16,47,41,.16);--line-d:rgba(243,245,240,.18);
+--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:3px;border-radius:4px}
+.dk :focus-visible{outline-color:var(--lime)}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px)}
+h2{font-size:clamp(32px,4vw,56px)}
+h3{font-size:28px}
+em{font-style:italic;color:var(--em)}
+.dk em{color:var(--lime)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--em)}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+.dk .eyebrow{color:var(--lime)}
+.lead{font-size:19px;color:var(--mut);max-width:60ch}
+.dk .lead{color:rgba(243,245,240,.78)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 24px;border-radius:999px;border:0;background:var(--lime);color:var(--deep);font:700 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(16,47,41,.6)}
+.btn.dark{background:var(--deep);color:#fff}
+.btn.dark:hover{background:var(--em)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{padding:112px 0}
+.dk{background:var(--deep);color:var(--paper)}
+.sh{display:grid;gap:18px;margin-bottom:56px;max-width:820px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(16,47,41,.96);backdrop-filter:blur(10px);color:var(--paper);border-bottom:1px solid var(--line-d)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+.logo{font:500 26px/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.logo b{font-weight:500;color:var(--lime)}
+nav ul{display:flex;gap:28px;list-style:none;font:600 14px/1 var(--sans)}
+nav ul a{text-decoration:none;opacity:.82;padding:8px 0;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}
+nav ul a:hover{opacity:1;border-color:var(--lime)}
+.nr{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line-d);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:.08em;cursor:pointer;color:rgba(243,245,240,.75)}
+.lang button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+nav .btn{min-height:42px;padding:10px 18px;font-size:14px}
+/* hero */
+.hero{padding:84px 0 96px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,transparent 0%,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 70%);opacity:.5}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero h1{margin:22px 0 26px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(243,245,240,.7)}
+.hero .tags span{border:1px solid var(--line-d);padding:9px 13px;border-radius:999px}
+.diag{background:var(--deep2);border:1px solid var(--line-d);border-radius:24px;padding:22px 18px 14px}
+.diag svg{display:block;width:100%;height:auto}
+.diag .cap{margin:6px 8px 0;font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,245,240,.55)}
+.flow{fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;animation:dash 1.6s linear infinite}
+.flow.b{animation-duration:2.2s;opacity:.8}
+@keyframes dash{to{stroke-dashoffset:-48}}
+.nd{fill:#17413a;stroke:rgba(243,245,240,.3)}
+.nd.c{fill:var(--em);stroke:var(--lime);stroke-width:1.5}
+.nd.r{fill:var(--paper);stroke:none}
+.tx{font:600 13px 'Manrope',sans-serif;fill:var(--paper)}
+.tx.s{font-weight:500;font-size:11px;fill:rgba(243,245,240,.7)}
+.tx.k{fill:var(--deep)}
+.tx.d{font:500 20px 'Newsreader',serif;fill:#fff}
+.tx.up{font-size:10px;letter-spacing:.16em;text-transform:uppercase;fill:var(--lime)}
+/* problem */
+.prob .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.prob p+p{margin-top:18px}
+.chips{display:grid;gap:14px}
+.chip{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.chip i{width:44px;height:44px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+.chip svg{width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip b{display:block;font-weight:700}
+.chip span{color:var(--mut);font-size:15px}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px 30px;display:flex;flex-direction:column;gap:18px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px rgba(16,47,41,.55);border-color:var(--em)}
+.card .no{font:italic 400 22px/1 var(--serif);color:var(--em)}
+.card h3{font-size:30px}
+.card p{color:var(--mut);font-size:16px}
+.card ul{list-style:none;display:grid;gap:9px;font-size:15px;margin-top:2px;padding-top:18px;border-top:1px solid var(--line)}
+.card li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.card li:before{content:"";width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--em)}
+.note{margin-top:30px;display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border-radius:16px;background:var(--deep);color:var(--paper);font-size:15px}
+.note svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* one contact */
+.one .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.one h2{margin:18px 0 22px}
+.tick{list-style:none;display:grid;gap:14px;margin-top:30px}
+.tick li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line-d)}
+.tick svg{width:24px;height:24px;margin-top:1px;fill:none;stroke:var(--lime);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hub{background:var(--deep2);border:1px solid var(--line-d);border-radius:24px;padding:14px}
+.hub svg{display:block;width:100%;height:auto}
+/* steps */
+.steps{list-style:none;position:relative;display:grid;gap:0;margin-left:6px;--p:0}
+.steps:before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.steps:after{content:"";position:absolute;left:23px;top:24px;width:2px;height:calc((100% - 48px)*var(--p));background:var(--em)}
+.steps li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:28px;padding:0 0 40px}
+.steps li:last-child{padding-bottom:0}
+.steps .n{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px solid var(--em);display:grid;place-items:center;font:500 20px/1 var(--serif);color:var(--em);transition:background .3s,color .3s}
+.steps li.on .n{background:var(--em);color:#fff}
+.steps h3{font-size:30px;margin:6px 0 8px}
+.steps p{color:var(--mut);max-width:62ch}
+.proc .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.proc .sh{position:sticky;top:110px;margin:0}
+/* support */
+.sup{background:#E8EDE4}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px}
+.tile h3{font-size:24px;margin-bottom:10px}
+.tile p{color:var(--mut);font-size:15.5px}
+.band{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.band>div{border-radius:22px;padding:36px;background:var(--deep);color:var(--paper)}
+.band h3{margin-bottom:12px}
+.band p{color:rgba(243,245,240,.78);margin-bottom:22px;font-size:16px}
+.band .btn{min-height:44px;font-size:14px}
+/* framework */
+.fw{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fw a{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--line-d);border-radius:20px;text-decoration:none;transition:background .3s,border-color .3s}
+.fw a:hover{background:rgba(243,245,240,.06);border-color:var(--lime)}
+.fw .k{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.fw h3{font-size:26px}
+.fw p{color:rgba(243,245,240,.74);font-size:15px;flex:1}
+.fw .go{font:700 14px/1 var(--sans);color:var(--lime)}
+.warn{margin-top:28px;font-size:14.5px;color:rgba(243,245,240,.7);max-width:78ch}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;align-items:start}
+.faq .sh{position:sticky;top:110px;margin:0}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:500 24px/1.2 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--em);position:relative;transition:background .25s,transform .35s}
+summary i:before,summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--em);transition:background .25s,transform .35s}
+summary i:after{transform:rotate(90deg)}
+details[open] summary i{background:var(--em);transform:rotate(180deg)}
+details[open] summary i:before,details[open] summary i:after{background:#fff}
+details[open] summary i:after{transform:rotate(0)}
+details .a{padding:0 60px 26px 0;color:var(--mut);max-width:68ch}
+/* contact */
+.ct{background:var(--deep);color:var(--paper)}
+.ct .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.ct h2{margin:18px 0 22px}
+.ct .lead{margin-bottom:26px}
+.ml{margin-top:30px;display:grid;gap:10px;font-size:15px;color:rgba(243,245,240,.75)}
+form{background:var(--paper);color:var(--ink);border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form h3{grid-column:1/-1;font-size:30px}
+.f{display:grid;gap:7px}
+.f.w{grid-column:1/-1}
+label,legend{font:700 13px/1.3 var(--sans);letter-spacing:.02em}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid rgba(16,47,41,.28);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 4px rgba(39,107,84,.18)}
+fieldset{border:0;display:grid;gap:10px;grid-column:1/-1}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1.5px solid rgba(16,47,41,.28);border-radius:999px;font:600 14px/1.2 var(--sans);background:#fff;transition:all .2s}
+.opt input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--em);outline-offset:2px}
+.ck{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font:500 14px/1.45 var(--sans);grid-column:1/-1}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--em)}
+form .btn{grid-column:1/-1;justify-self:start}
+.status{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:#E8EDE4;border:1px solid var(--em);font-size:15px}
+.status[hidden]{display:none}
+footer{background:var(--deep2);color:rgba(243,245,240,.7);padding:44px 0 40px;font-size:14px}
+footer .wrap{display:grid;gap:22px}
+footer .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--paper)}
+footer nav{all:unset}
+footer .ln{display:flex;gap:22px;flex-wrap:wrap}
+footer .ln a{text-decoration:none}footer .ln a:hover{color:var(--lime)}
+footer p{max-width:92ch;border-top:1px solid var(--line-d);padding-top:22px}
+@media(max-width:980px){
+ section{padding:84px 0}
+ nav ul{display:none}
+ .hero .wrap,.prob .wrap,.one .wrap,.proc .wrap,.faq .wrap,.ct .wrap,.band{grid-template-columns:1fr;gap:40px}
+ .cards,.grid3,.fw{grid-template-columns:1fr}
+ .proc .sh,.faq .sh{position:static}
+ form{grid-template-columns:1fr;padding:26px 22px}
+ summary{font-size:21px}details .a{padding-right:0}
+}
+@media(max-width:560px){nav .btn{display:none}.logo{font-size:23px}.hero{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v2 visual layer ===== */
+:root{--pc:#D3E6A7}
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:0 0;transform:scaleX(0);z-index:200}
+.pre{position:fixed;inset:0;z-index:300;background:var(--deep2);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.77,0,.18,1);border-radius:0 0 50% 50%/0 0 12vh 12vh}
+.pre .lg{font:italic 500 clamp(40px,7vw,92px)/1 var(--serif);color:var(--paper);opacity:0;transform:translateY(24px);animation:pin .9s .15s cubic-bezier(.2,.7,.2,1) forwards}
+.pre .lg b{font-weight:500;color:var(--lime)}
+@keyframes pin{to{opacity:1;transform:none}}
+.pre.go{transform:translateY(-104%)}
+.pre.done{display:none}
+.hero{min-height:calc(100svh - 68px);padding:0;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(1200px 700px at 78% 50%,#16473d 0%,var(--deep) 55%,var(--deep2) 100%)}
+.hero:before{display:none}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,40%),rgba(211,230,167,.13),transparent 60%);z-index:1}
+#map{position:absolute;right:0;top:-2%;width:62%;height:92%;z-index:0}
+.hw{position:relative;z-index:2;display:block;padding:70px 0 90px}
+.ht{max-width:640px}
+.hero h1{font-size:clamp(38px,4.8vw,70px);margin:24px 0 26px;line-height:.98}
+.hero h1 em{display:inline}
+.hero .lead{max-width:52ch}
+.mapcap{position:absolute;left:max(20px,calc((100% - 1200px)/2));bottom:26px;z-index:2;display:flex;align-items:center;gap:12px;font:600 11px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,245,240,.62)}
+.dotp{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(211,230,167,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 12px rgba(211,230,167,0)}100%{box-shadow:0 0 0 0 rgba(211,230,167,0)}}
+.mq{overflow:hidden;white-space:nowrap;padding:20px 0;background:var(--lime)!important;color:var(--deep)!important}
+.mq div{display:inline-block;animation:mq 34s linear infinite;font:italic 500 clamp(24px,3vw,38px)/1 var(--serif)}
+.mq span{margin:0 28px;font-style:normal;color:var(--em)}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mag{will-change:transform}
+/* statement */
+.stmt{padding:130px 0 110px}
+.stmt .big{font:400 clamp(30px,4.6vw,66px)/1.12 var(--serif);letter-spacing:-.015em;margin:34px 0 64px;max-width:1080px}
+.stmt .big span.w{opacity:.14;transition:opacity .3s}
+.stmt .big span.w.on{opacity:1}
+.chips{grid-template-columns:repeat(3,1fr)}
+/* modules */
+.mods{padding:0;background:var(--paper);position:relative}
+.mods .pin{position:sticky;top:68px;height:calc(100svh - 68px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.mh{display:grid;grid-template-columns:auto 1fr;gap:6px 40px;align-items:end}
+.mh .eyebrow{grid-column:1/-1;margin-bottom:6px}
+.mh h2{font-size:clamp(32px,3.8vw,54px)}
+.mh .lead{font-size:16px;max-width:44ch;justify-self:end}
+.mtrack{display:flex;gap:22px;padding:0 max(20px,calc((100vw - 1200px)/2));width:max-content;will-change:transform}
+.panel{position:relative;flex:none;width:min(88vw,980px);height:min(60vh,520px);border-radius:28px;padding:38px 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;overflow:hidden;--pc:var(--deep2)}
+.p1{background:var(--deep);color:var(--paper);--pc:var(--deep)}
+.p2{background:var(--lime);color:var(--deep);--pc:var(--lime)}
+.p3{background:var(--em);color:#fff;--pc:var(--em)}
+.pn{position:absolute;right:30px;bottom:-34px;font:500 230px/1 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.22;pointer-events:none}
+.pb{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+.pb h3{font-size:clamp(28px,3vw,40px)}
+.pb p{font-size:15.5px;opacity:.82}
+.pb ul{list-style:none;display:grid;gap:7px;font-size:14.5px;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35);padding-top:14px;overflow:auto}
+.pb li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.pb li:before{content:"";width:7px;height:7px;margin-top:8px;border-radius:2px;background:currentColor}
+.art{align-self:center;justify-self:center;width:min(100%,300px);height:auto;position:relative;z-index:1}
+.p1 .art .hl{fill:var(--lime)}
+.p1 .art{color:var(--lime)}
+.seal{animation:rot 22s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loop{animation:dash 1.4s linear infinite}
+.note2{background:var(--deep)!important;color:var(--paper);width:min(78vw,420px)!important;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;grid-template-columns:none}
+.note2 p{font:400 24px/1.25 var(--serif)}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
+/* one contact + process */
+.hub{position:relative}
+.steps:before,.steps:after{display:none}
+.steps li{grid-template-columns:110px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line);align-items:start;transition:padding .4s}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{width:auto;height:auto;border:0;background:none;display:block;font:italic 500 82px/.9 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--em);transition:color .5s}
+.steps li.on .n{color:var(--em)}
+.steps h3{margin:2px 0 8px}
+.steps li:hover{padding-left:14px}
+/* support tilt */
+.tile{transition:transform .25s,box-shadow .35s,border-color .35s;transform-style:preserve-3d;will-change:transform}
+.tile:hover{box-shadow:0 30px 50px -34px rgba(16,47,41,.6);border-color:var(--em)}
+.ti{width:44px;height:44px;fill:none;stroke:var(--em);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+/* framework sweep */
+.fw a{position:relative;overflow:hidden;isolation:isolate}
+.fw a:before{content:"";position:absolute;inset:0;background:var(--lime);transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.fw a:hover:before{transform:none}
+.fw a:hover{color:var(--deep);border-color:var(--lime);background:none}
+.fw a:hover p,.fw a:hover .k,.fw a:hover .go{color:var(--deep)}
+/* contact map */
+.ct{position:relative;overflow:hidden}
+#map2{position:absolute;left:-4%;top:0;width:60%;height:100%;opacity:.5;pointer-events:none}
+.ct .wrap{position:relative;z-index:1}
+@media(max-width:980px){
+ #map{position:relative;width:100%;height:420px;display:block;margin-top:-30px}
+ .hero{flex-direction:column;align-items:stretch;background:var(--deep)}
+ .hw{padding:56px 0 30px}.mapcap{position:static;padding:0 20px 24px}
+ .stmt{padding:90px 0 80px}.chips{grid-template-columns:1fr}
+ .mods{padding:84px 0}
+ .mods .pin{position:static;height:auto;overflow:visible}
+ .mh{grid-template-columns:1fr}.mh .lead{justify-self:start}
+ .mtrack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+ .panel{scroll-snap-align:center;width:86vw;height:auto;min-height:540px;grid-template-columns:1fr;padding:30px 26px}
+ .art{width:200px;order:-1}.pn{font-size:150px}.prog{display:none}
+ .steps li{grid-template-columns:78px 1fr}.steps .n{font-size:58px}
+ #map2{width:100%;opacity:.25}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="pre" id="pre"><div class="lg">fundrep <b>spain.</b></div></div>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top" aria-label="FundRep Spain">fundrep <b>spain.</b></a>
+ <ul>
+  <li><a href="#services"><span data-es="Servicios">Services</span></a></li>
+  <li><a href="#process"><span data-es="Cómo trabajamos">How it works</span></a></li>
+  <li><a href="#support"><span data-es="A quién servimos">Who we support</span></a></li>
+  <li><a href="#framework"><span data-es="Marco normativo">Framework</span></a></li>
+  <li><a href="#faq">FAQ</a></li>
+ </ul>
+ <div class="nr">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  <a class="btn" href="#contact"><span data-es="Revisar alcance">Scope check</span></a>
+ </div>
+</div></nav>
+
+<header class="dk hero" id="top"><div class="spot" id="spot"></div>
+ <canvas id="map" aria-hidden="true"></canvas>
+ <div class="wrap hw">
+  <div class="ht">
+   <div class="eyebrow"><span data-es="Representación de fondos extranjeros · Madrid">Foreign fund representation · Madrid</span></div>
+   <h1 class="split"><span data-es="Representación y reporting ante la CNMV para <em>fondos de inversión extranjeros</em> en España">CNMV representation and reporting for <em>foreign investment funds</em> in Spain</span></h1>
+   <p class="lead"><span data-es="Un único punto de contacto local para la gestión de tasas CNMV, la representación estadística y el reporting A01 de UCITS y FIA comercializados en España.">A single local point of contact for CNMV fee matters, statistical representation and A01 reporting. We support UCITS, AIFs, AIFMs, ManCos and fund sponsors marketing investment funds in Spain.</span></p>
+   <div class="cta">
+    <a class="btn mag" href="#contact"><span data-es="Revisar mis obligaciones en España">Check your Spanish CNMV requirements</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn line mag" href="#services"><span data-es="Ver los tres servicios">See the three services</span></a>
+   </div>
+  </div>
+ </div>
+ <div class="mapcap"><span class="dotp"></span><span><span data-es="Fondos extranjeros → un mandato local en Madrid → CNMV">Foreign funds → one local mandate in Madrid → CNMV</span></span></div>
+</header>
+<div class="mq dk"><div id="mq"><span>✦</span>CNMV<span>✦</span>UCITS<span>✦</span>AIF<span>✦</span>A01<span>✦</span>Law 16/2014<span>✦</span>Circular 2/2017<span>✦</span>Fee representation<span>✦</span>Statistical representation<span>✦</span></div></div>
+
+
+<section class="stmt"><div class="wrap">
+ <div class="eyebrow"><span data-es="Por qué España exige gestión local">Why Spain requires local servicing</span></div>
+ <p class="big" id="scrub"><span data-es="Comercializar un fondo de inversión en España puede generar obligaciones locales de registro, tasas, información estadística y reporting ante la CNMV. Identificamos qué se aplica a su estructura y gestionamos la parte española con un único mandato local.">Marketing an investment fund in Spain can trigger local CNMV registration, fee, statistical and reporting requirements. We identify what applies to your structure and run the Spanish workstream through one local mandate.</span></p>
+ <div class="chips">
+  <div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><div><b><span data-es="Registro y notificaciones">Registration and notifications</span></b><span><span data-es="Según el vehículo, UCITS o FIA.">Vehicle-specific, depends on UCITS or AIF status.</span></span></div></div>
+  <div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.500 10h5M8.500 14h5M14.500 8.500a4 4 0 0 0 0 7"/></svg></i><div><b><span data-es="Tasas de la CNMV">CNMV fees</span></b><span><span data-es="Liquidaciones, plazos y coordinación del pago.">Assessments, deadlines and payment coordination.</span></span></div></div>
+  <div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b><span data-es="Información estadística">Statistical reporting</span></b><span><span data-es="Representación estadística y estado A01.">Statistical representation and the A01 statement.</span></span></div></div>
+ </div>
+</div></section>
+
+
+<section class="mods" id="services"><div class="pin">
+ <div class="wrap mh">
+  <div class="eyebrow"><span data-es="Nuestros servicios">Our services</span></div>
+  <h2><span data-es="Tres módulos. <em>Un solo mandato.</em>">Three modules. <em>One mandate.</em></span></h2>
+  <p class="lead"><span data-es="Contrátelos juntos o por separado, según lo que corresponda a su fondo. Una revisión de alcance lo confirma antes.">Contract them together or separately, according to what applies to your fund. A scope check confirms it first.</span></p>
+ </div>
+ <div class="mtrack" id="mtrack">
+  <article class="panel p1">
+   <div class="pn">01</div>
+   <div class="pb">
+    <h3><span data-es="Representación de tasas CNMV">CNMV Fee Representation</span></h3>
+    <p><span data-es="Analizamos si es necesario o aconsejable un representante local a efectos de tasas bajo el régimen aplicable a su fondo y gestionamos el procedimiento correspondiente ante la CNMV.">We assess whether a local fee representative is required or advisable under the regime applicable to your fund and manage the corresponding CNMV process.</span></p>
+    <ul>
+     <li><span data-es="Revisión de aplicabilidad">Applicability review</span></li>
+     <li><span data-es="Formalización o actualización de la representación, cuando proceda">Formalisation or update of the representation, where relevant</span></li>
+     <li><span data-es="Recepción y control de liquidaciones">Receipt and control of fee assessments</span></li>
+     <li><span data-es="Coordinación del pago">Payment coordination</span></li>
+     <li><span data-es="Comunicaciones e incidencias con la CNMV">CNMV communications and incidents</span></li>
+     <li><span data-es="Calendario anual y trazabilidad documental">Annual calendar and document trail</span></li>
+    </ul>
+   </div>
+   <svg class="art" viewBox="0 0 320 320" aria-hidden="true">
+    <rect x="20" y="52" width="240" height="236" rx="18" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M20 100h240" stroke="currentColor" stroke-width="2"/>
+    <rect x="60" y="34" width="10" height="34" rx="5" fill="currentColor"/><rect x="210" y="34" width="10" height="34" rx="5" fill="currentColor"/>
+    <g fill="currentColor" opacity=".28"><rect x="44" y="122" width="30" height="26" rx="6"/><rect x="88" y="122" width="30" height="26" rx="6"/><rect x="132" y="122" width="30" height="26" rx="6"/><rect x="176" y="122" width="30" height="26" rx="6"/><rect x="220" y="122" width="22" height="26" rx="6"/>
+    <rect x="44" y="162" width="30" height="26" rx="6"/><rect x="88" y="162" width="30" height="26" rx="6"/><rect x="176" y="162" width="30" height="26" rx="6"/><rect x="220" y="162" width="22" height="26" rx="6"/>
+    <rect x="44" y="202" width="30" height="26" rx="6"/><rect x="132" y="202" width="30" height="26" rx="6"/><rect x="176" y="202" width="30" height="26" rx="6"/><rect x="88" y="242" width="30" height="26" rx="6"/><rect x="132" y="242" width="30" height="26" rx="6"/></g>
+    <rect class="hl" x="132" y="162" width="30" height="26" rx="6" fill="currentColor"/><rect class="hl" x="88" y="202" width="30" height="26" rx="6" fill="currentColor"/><rect class="hl" x="220" y="202" width="22" height="26" rx="6" fill="currentColor"/>
+    <circle cx="246" cy="262" r="54" fill="var(--pc)" stroke="currentColor" stroke-width="2"/><text x="246" y="278" text-anchor="middle" font-family="Newsreader,serif" font-size="50" fill="currentColor">€</text>
+   </svg>
+  </article>
+  <article class="panel p2">
+   <div class="pn">02</div>
+   <div class="pb">
+    <h3><span data-es="Representante estadístico">Statistical Representative</span></h3>
+    <p><span data-es="Cuando el régimen español exige un representante estadístico, actuamos como su contacto regulatorio local ante la CNMV.">Where the Spanish regime requires a statistical representative, we act as your local regulatory contact before the CNMV.</span></p>
+    <ul>
+     <li><span data-es="Alta y mantenimiento de la representación, cuando sea exigible">Set-up and maintenance of the representation, where required</span></li>
+     <li><span data-es="Interlocución con la CNMV">Dialogue with the CNMV</span></li>
+     <li><span data-es="Mantenimiento de los datos regulatorios">Upkeep of regulatory data</span></li>
+     <li><span data-es="Altas y bajas de comercializadores y otras comunicaciones vinculadas">Additions and removals of distributors and related notifications</span></li>
+    </ul>
+   </div>
+   <svg class="art" viewBox="0 0 320 320" aria-hidden="true">
+    <rect x="16" y="64" width="270" height="190" rx="20" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="82" cy="140" r="34" fill="none" stroke="currentColor" stroke-width="2"/><path d="M44 218c8-30 60-30 76 0" fill="none" stroke="currentColor" stroke-width="2"/>
+    <g fill="currentColor"><rect x="140" y="104" width="120" height="10" rx="5"/><rect x="140" y="130" width="90" height="8" rx="4" opacity=".5"/><rect x="140" y="152" width="110" height="8" rx="4" opacity=".5"/><rect x="140" y="188" width="70" height="8" rx="4" opacity=".5"/></g>
+    <g class="seal" style="transform-origin:236px 236px"><circle cx="236" cy="236" r="62" fill="var(--pc)" stroke="currentColor" stroke-width="2"/><circle cx="236" cy="236" r="46" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 5"/>
+     <defs><path id="sp" d="M236 236m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/></defs>
+     <text font-family="Manrope,sans-serif" font-size="9.500" font-weight="700" letter-spacing="3.300" fill="currentColor"><textPath href="#sp">LOCAL REPRESENTATIVE · SPAIN · CNMV ·</textPath></text></g>
+    <path d="M214 236l16 16 28-32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+  </article>
+  <article class="panel p3">
+   <div class="pn">03</div>
+   <div class="pb">
+    <h3><span data-es="Reporting A01">A01 Reporting</span></h3>
+    <p><span data-es="De la recopilación de datos a la coordinación de la presentación, gestionamos el estado estadístico A01 como un flujo operativo, dentro del esquema de delegación aplicable.">From data collection to filing coordination, we run the A01 statistical statement as an operating workflow, within the delegation scheme that applies.</span></p>
+    <ul>
+     <li><span data-es="Recopilación de datos y controles de consistencia">Data collection and consistency checks</span></li>
+     <li><span data-es="Preparación del fichero conforme a las especificaciones de la CNMV">File preparation to CNMV specifications</span></li>
+     <li><span data-es="Validación y presentación, o coordinación de la presentación">Validation and filing, or filing coordination</span></li>
+     <li><span data-es="Gestión de errores y reenvíos">Error handling and resubmissions</span></li>
+     <li><span data-es="Archivo de evidencias">Evidence archive</span></li>
+    </ul>
+   </div>
+   <svg class="art" viewBox="0 0 320 320" aria-hidden="true">
+    <path d="M48 28h150l64 64v200H48z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M198 28v64h64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <text x="68" y="132" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="currentColor">A01.xml</text>
+    <g fill="currentColor" opacity=".75"><rect x="68" y="150" width="120" height="8" rx="4"/><rect x="84" y="170" width="150" height="8" rx="4" opacity=".6"/><rect x="84" y="190" width="100" height="8" rx="4" opacity=".6"/><rect x="68" y="210" width="130" height="8" rx="4"/><rect x="84" y="230" width="120" height="8" rx="4" opacity=".6"/><rect x="68" y="250" width="80" height="8" rx="4"/></g>
+    <circle cx="246" cy="248" r="48" fill="var(--pc)" stroke="currentColor" stroke-width="2"/><path d="M224 248l16 16 30-34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="loop" d="M292 150a46 46 0 0 0-40-52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+   </svg>
+  </article>
+  <div class="panel note2"><p><span data-es="No damos por hecho que todos los fondos extranjeros tengan las mismas obligaciones. Una revisión de alcance inicial confirma qué módulo corresponde a su vehículo, su gestora y su modelo de distribución.">We do not assume that every foreign fund has the same obligations. A scope check at the start confirms which module applies to your vehicle, your manager and your distribution model.</span></p><a class="btn mag" href="#contact"><span data-es="Iniciar revisión de alcance">Start a scope check</span></a></div>
+ </div>
+ <div class="wrap"><div class="prog"><i id="mprog"></i></div></div>
+</div></section>
+
+
+<section class="dk one"><div class="wrap">
+ <div>
+  <div class="eyebrow"><span data-es="Un servicio, un contacto local">One service, one local contact</span></div>
+  <h2><span data-es="Tres obligaciones. <em>Un contacto senior</em> en España.">Three obligations. <em>One senior contact</em> in Spain.</span></h2>
+  <p class="lead"><span data-es="Usted mantiene una sola relación contractual. Nosotros coordinamos el calendario, la CNMV, el reporting y la documentación con el resto de proveedores de su fondo.">You keep one contractual relationship. We coordinate the calendar, the CNMV, the reporting and the paperwork with the rest of your fund’s service providers.</span></p>
+  <ul class="tick">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg><span><span data-es="Un único punto de contacto en España">Single point of contact in Spain</span></span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg><span><span data-es="Calendario regulatorio y control de plazos">Regulatory calendar and deadline monitoring</span></span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg><span><span data-es="Atención en inglés y en español">English-language servicing</span></span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg><span><span data-es="Coordinación con la AIFM/ManCo, el administrador y los distribuidores en España">Coordination with the AIFM/ManCo, administrator and Spanish distributors</span></span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg><span><span data-es="Trazabilidad de evidencias y archivo documental">Evidence trail and document retention</span></span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg><span><span data-es="Escalado de las consultas de la CNMV a asesoramiento regulatorio español">Escalation of CNMV queries to Spanish regulatory counsel</span></span></li>
+  </ul>
+ </div>
+ <div class="hub">
+  <svg viewBox="0 0 520 480" role="img" aria-label="Diagram: FundRep Spain at the centre, coordinating the manager, the administrator, Spanish distributors, the CNMV and Spanish regulatory counsel">
+   <g fill="none" stroke="#D3E6A7" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" class="flowg">
+    <path class="flow" d="M260 240 L260 82"/><path class="flow b" d="M260 240 L96 190"/><path class="flow" d="M260 240 L424 190"/><path class="flow b" d="M260 240 L130 392"/><path class="flow" d="M260 240 L390 392"/>
+   </g>
+   <circle cx="260" cy="240" r="64" fill="#276B54" stroke="#D3E6A7" stroke-width="1.5"/>
+   <text x="260" y="236" text-anchor="middle" font-family="Newsreader,serif" font-size="22" fill="#fff">fundrep</text>
+   <text x="260" y="260" text-anchor="middle" font-family="Newsreader,serif" font-size="22" fill="#D3E6A7">spain.</text>
+   <g font-family="Manrope,sans-serif" font-size="13" font-weight="600" fill="#F3F5F0" text-anchor="middle">
+    <rect x="190" y="44" width="140" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="260" y="71">CNMV</text>
+    <rect x="12" y="168" width="170" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="97" y="195"><tspan data-es="AIFM / ManCo">AIFM / ManCo</tspan></text>
+    <rect x="338" y="168" width="170" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="423" y="195"><tspan data-es="Administrador">Administrator</tspan></text>
+    <rect x="40" y="378" width="180" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="130" y="405"><tspan data-es="Distribuidores en España">Spanish distributors</tspan></text>
+    <rect x="300" y="378" width="190" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="395" y="405"><tspan data-es="Asesoría regulatoria">Spanish counsel</tspan></text>
+   </g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="proc" id="process"><div class="wrap">
+ <div class="sh">
+  <div class="eyebrow"><span data-es="Cómo trabajamos">How it works</span></div>
+  <h2><span data-es="De la revisión de alcance al <em>servicio anual</em>">From scope check to <em>annual servicing</em></span></h2>
+  <p class="lead"><span data-es="Cinco pasos, los mismos para un fondo o para un paraguas completo. Los plazos dependen del proceso KYC y de la recepción de la documentación del fondo.">Five steps, the same for one fund or for a full umbrella. Timing depends on the KYC process and on receiving the required fund documentation.</span></p>
+ </div>
+ <ol class="steps" id="steps">
+  <li><span class="n">01</span><div><h3><span data-es="Revisión de alcance">Scope assessment</span></h3><p><span data-es="Vehículo, domicilio, condición de UCITS o FIA, gestora, comercializadores y su situación actual ante la CNMV.">Vehicle, domicile, UCITS or AIF status, manager, distributors and your current position before the CNMV.</span></p></div></li>
+  <li><span class="n">02</span><div><h3><span data-es="Encargo y KYC">Engagement and KYC</span></h3><p><span data-es="Carta de encargo, identificación y poderes y documentos necesarios.">Engagement letter, identification and the powers and documents needed.</span></p></div></li>
+  <li><span class="n">03</span><div><h3><span data-es="Alta ante la CNMV">CNMV set-up</span></h3><p><span data-es="Formalización de la representación o del acceso y reporting que corresponda.">Formalisation of the representation, or the access and reporting set-up that applies.</span></p></div></li>
+  <li><span class="n">04</span><div><h3><span data-es="Servicio anual">Annual servicing</span></h3><p><span data-es="Calendario de tasas, reporting, comunicaciones y cambios de datos, con trazabilidad documental auditable.">Fee calendar, reporting, communications and data changes, with a document trail you can audit.</span></p></div></li>
+  <li><span class="n">05</span><div><h3><span data-es="Gestión de cambios">Change management</span></h3><p><span data-es="Altas y bajas de vehículos y distribuidores, cambios de ManCo o AIFM y desregistro.">New or closed vehicles and distributors, changes of ManCo or AIFM, and deregistration.</span></p></div></li>
+ </ol>
+</div></section>
+
+<section class="sup" id="support"><div class="wrap">
+ <div class="sh">
+  <div class="eyebrow"><span data-es="A quién servimos">Who we support</span></div>
+  <h2><span data-es="Pensado para la <em>industria de fondos internacional</em>">Built for the <em>international fund industry</em></span></h2>
+ </div>
+ <div class="grid3">
+  <div class="tile"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg><h3><span data-es="ManCos y AIFM de Luxemburgo e Irlanda">Luxembourg and Irish ManCos and AIFMs</span></h3><p><span data-es="Sociedades gestoras y gestores de fondos alternativos con fondos comercializados en España.">Management companies and alternative fund managers with funds marketed in Spain.</span></p></div>
+  <div class="tile"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.500"/><circle cx="15" cy="12" r="1.500"/><circle cx="10" cy="17" r="1.500"/></svg><h3><span data-es="ManCos de terceros">Third-party ManCos</span></h3><p><span data-es="Sociedades gestoras que actúan por cuenta de promotores internacionales.">Management companies acting for international sponsors.</span></p></div>
+  <div class="tile"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><h3><span data-es="Promotores de activos alternativos">Alternative sponsors</span></h3><p><span data-es="Capital riesgo, deuda privada, infraestructuras, inmobiliario y venture capital.">Private equity, private debt, infrastructure, real estate and venture capital.</span></p></div>
+  <div class="tile"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3><span data-es="Gestoras internacionales">International asset managers</span></h3><p><span data-es="Grupos que distribuyen UCITS en España.">Groups distributing UCITS in Spain.</span></p></div>
+  <div class="tile"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><h3><span data-es="Administradores de fondos">Fund administrators</span></h3><p><span data-es="Administradores y proveedores globales de servicios regulatorios que buscan un socio local en España.">Administrators and global regulatory service providers looking for a Spanish local partner.</span></p></div>
+  <div class="tile"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg><h3><span data-es="Un mandato, varios fondos">One mandate, several funds</span></h3><p><span data-es="Alta y presupuesto por promotor o ManCo más vehículos, pensado para estructuras paraguas y promotores con varios fondos.">Onboarding and pricing per sponsor or ManCo plus vehicles, built for umbrellas and multi-fund sponsors.</span></p></div>
+ </div>
+ <div class="band dk">
+  <div><h3><span data-es="¿Cambia de representante ante la CNMV?">Changing your CNMV representative?</span></h3><p><span data-es="Si sus fondos ya se comercializan en España, gestionamos el traspaso: documentación, trámites de nombramiento y continuidad del servicio.">If your funds are already marketed in Spain, we manage the handover: documentation, appointment formalities and continuity of the service.</span></p><a class="btn" href="#contact"><span data-es="Hablar de un cambio">Discuss a transition</span></a></div>
+  <div><h3><span data-es="Colabore con nosotros">Partner with us</span></h3><p><span data-es="Administradores, ManCos y plataformas regulatorias pueden incorporar la representación en España a su oferta mediante modelos externalizados o de marca blanca, sujetos a la normativa aplicable.">Administrators, ManCos and regulatory platforms can add Spanish representation to their offer through outsourced or white-label arrangements, subject to the applicable rules.</span></p><a class="btn" href="#contact"><span data-es="Explorar una colaboración">Explore a partnership</span></a></div>
+ </div>
+</div></section>
+
+<section class="dk" id="framework"><div class="wrap">
+ <div class="sh">
+  <div class="eyebrow"><span data-es="Marco normativo">Regulatory framework</span></div>
+  <h2><span data-es="La norma detrás de <em>cada módulo</em>">The rules behind <em>each module</em></span></h2>
+  <p class="lead"><span data-es="El marco normativo respalda el servicio, pero no sustituye el análisis de cada caso. Estas son las fuentes primarias con las que trabajamos.">The framework supports the service; it does not replace a case-by-case review. These are the primary sources we work from.</span></p>
+ </div>
+ <div class="fw">
+  <a href="https://internet.cnmv.es/portal/Legislacion/ModelosN/ModelosN?id=IICEX&lang=es" target="_blank" rel="noopener"><span class="k">CNMV</span><h3><span data-es="Modelos normalizados de IIC extranjeras">Standard forms for foreign CIS</span></h3><p><span data-es="La CNMV publica formularios separados para el acuerdo de representación a efectos de tasas y para la identificación del representante estadístico.">The CNMV publishes separate forms for the fee representation agreement and for identifying the statistical representative.</span></p><span class="go"><span data-es="Abrir en cnmv.es">Open on cnmv.es</span> →</span></a>
+  <a href="https://www.boe.es/buscar/pdf/2014/BOE-A-2014-9895-consolidado.pdf" target="_blank" rel="noopener"><span class="k"><span data-es="Tasas">Fees</span></span><h3><span data-es="Ley 16/2014">Law 16/2014</span></h3><p><span data-es="Régimen de las tasas de la CNMV. Las IIC extranjeras comercializadas en España están dentro de su ámbito; comprobamos las reglas de representación y responsabilidad aplicables antes de cualquier nombramiento.">Regime of the CNMV fees. Foreign funds marketed in Spain are within its scope; we check the representation and liability rules that apply before any appointment.</span></p><span class="go"><span data-es="Abrir en boe.es">Open on boe.es</span> →</span></a>
+  <a href="https://www.cnmv.es/portal/gpage.aspx?id=LegIIC_B&lang=es" target="_blank" rel="noopener"><span class="k">A01</span><h3><span data-es="Circular 2/2017">Circular 2/2017</span></h3><p><span data-es="Información estadística de las IIC, incluido el estado A01, con el manual de cumplimentación y los requisitos técnicos de la CNMV.">Statistical information of collective investment schemes, including A01, with the CNMV completion manual and technical requirements.</span></p><span class="go"><span data-es="Abrir en cnmv.es">Open on cnmv.es</span> →</span></a>
+ </div>
+ <p class="warn"><span data-es="Esta página es información general. Las obligaciones aplicables se determinan tras revisar el vehículo, la gestora, la jurisdicción y el modelo de comercialización.">This page is general information. The obligations that apply are determined after reviewing the vehicle, the manager, the jurisdiction and the distribution model.</span></p>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+ <div class="sh">
+  <div class="eyebrow">FAQ</div>
+  <h2><span data-es="Las preguntas que <em>se hacen primero</em>">Questions managers <em>ask first</em></span></h2>
+ </div>
+ <div>
+  <details open><summary><span><span data-es="¿Un UCITS o FIA extranjero necesita un representante en España?">Does a foreign UCITS or AIF need a representative in Spain?</span></span><i></i></summary><div class="a"><span data-es="Depende del vehículo y del régimen que se le aplique. La representación de tasas, la representación estadística y el reporting A01 son cuestiones distintas y cada una se analiza por separado. Una revisión rápida de alcance indica cuáles corresponden a su fondo.">It depends on the vehicle and on the regime that applies to it. Fee representation, statistical representation and A01 reporting are separate matters and each is assessed on its own. A quick scope check tells you which ones apply to your fund.</span></div></details>
+  <details><summary><span><span data-es="¿Puede la misma firma ser representante de tasas y estadístico?">Can the same firm act as fee and statistical representative?</span></span><i></i></summary><div class="a"><span data-es="Cuando la normativa lo permite, sí. Son funciones distintas, pero pueden gestionarse conjuntamente con un único mandato y un único contacto.">Where the rules allow it, yes. The two functions are different, but they can be run together under one mandate and one point of contact.</span></div></details>
+  <details><summary><span><span data-es="¿Quién responde de las tasas de la CNMV?">Who is responsible for CNMV fees?</span></span><i></i></summary><div class="a"><span data-es="Las IIC extranjeras comercializadas en España son sujetos pasivos de las tasas según la Ley 16/2014. Revisamos quién responde en su caso, gestionamos las liquidaciones y, cuando proceda, explicamos el régimen de responsabilidad del representante y de la gestora antes de acordar un nombramiento.">Foreign funds marketed in Spain are taxable persons for the fees under Law 16/2014. We review who is responsible in your case, manage the assessments and, where it applies, explain the liability regime of the representative and the manager before an appointment is agreed.</span></div></details>
+  <details><summary><span><span data-es="¿Quién presenta el estado A01?">Who files the A01 statement?</span></span><i></i></summary><div class="a"><span data-es="Depende de a quién corresponda la obligación y de cómo se delegue. La normativa de la CNMV permite externalizar determinadas tareas de preparación y presentación; confirmamos el esquema antes de iniciar el mandato.">It depends on who the reporting obligation falls on and how it is delegated. The CNMV rules allow certain preparation and filing tasks to be outsourced; we confirm the set-up before the mandate starts.</span></div></details>
+  <details><summary><span><span data-es="¿Pueden atender varios fondos con un solo mandato?">Can you support several funds under one mandate?</span></span><i></i></summary><div class="a"><span data-es="Sí. Trabajamos por promotor o ManCo más vehículos, algo especialmente útil para estructuras paraguas y promotores con varios FIA.">Yes. We work per sponsor or ManCo plus vehicles, which suits umbrella structures and sponsors with several AIFs.</span></div></details>
+  <details><summary><span><span data-es="¿Pueden trabajar con nuestra ManCo o administrador de Luxemburgo?">Can you work with our Luxembourg ManCo or administrator?</span></span><i></i></summary><div class="a"><span data-es="Sí. Nos coordinamos directamente con su ManCo o AIFM, su administrador y sus distribuidores en España.">Yes. We coordinate directly with your ManCo or AIFM, your administrator and your Spanish distributors.</span></div></details>
+  <details><summary><span><span data-es="¿Con qué rapidez podemos empezar?">How quickly can we onboard?</span></span><i></i></summary><div class="a"><span data-es="El plazo depende de la revisión de alcance y de la documentación que recibamos del fondo. Está sujeto al KYC y a la recepción de la documentación requerida, y confirmamos un calendario cuando la tengamos.">Timing depends on the scope assessment and on the documents we receive from the fund. It is subject to KYC and receipt of the required fund documentation, and we confirm a timetable once those are in.</span></div></details>
+  <details><summary><span><span data-es="¿También gestionan cambios y desregistros?">Do you also support deregistration and changes?</span></span><i></i></summary><div class="a"><span data-es="Sí: cambios de datos, altas y bajas de distribuidores, cambios de ManCo o AIFM y desregistro, dentro del alcance del mandato.">Yes: data changes, additions and removals of distributors, changes of ManCo or AIFM and deregistration, within the scope of the mandate.</span></div></details>
+ </div>
+</div></section>
+
+<section class="ct" id="contact"><canvas id="map2" aria-hidden="true"></canvas><div class="wrap">
+ <div>
+  <div class="eyebrow"><span data-es="Revisión de alcance">Scope assessment</span></div>
+  <h2><span data-es="Solicite una revisión de alcance ante la <em>CNMV</em>">Request a Spanish CNMV <em>scope assessment</em></span></h2>
+  <p class="lead"><span data-es="Cuéntenos el fondo, su jurisdicción de origen, la gestora y su situación en España. Identificaremos las líneas de representación y reporting que conviene revisar y le enviaremos una propuesta a medida.">Tell us about the fund, its home jurisdiction, the manager and where you stand in Spain. We will identify the representation and reporting workstreams to review and send you a tailored proposal.</span></p>
+  <div class="ml"><span>Madrid, Spain</span><span>English / Español</span><span><span data-es="Honorarios anuales según número de fondos, compartimentos y alcance">Annual fees by number of funds, sub-funds and scope</span></span></div>
+ </div>
+ <form id="f" novalidate>
+  <h3><span data-es="Solicitar una propuesta">Request a proposal</span></h3>
+  <div class="f"><label for="fn"><span data-es="Nombre">Name</span></label><input type="text" id="fn" name="name" autocomplete="name" required></div>
+  <div class="f"><label for="fc"><span data-es="Empresa">Company</span></label><input type="text" id="fc" name="company" autocomplete="organization" required></div>
+  <div class="f"><label for="fe"><span data-es="Correo profesional">Business email</span></label><input type="email" id="fe" name="email" autocomplete="email" required></div>
+  <div class="f"><label for="fj"><span data-es="Domicilio del fondo">Fund domicile</span></label><select id="fj" name="jurisdiction" required><option value="" data-es="Seleccione">Select</option><option value="LU" data-es="Luxemburgo">Luxembourg</option><option value="IE" data-es="Irlanda">Ireland</option><option value="FR" data-es="Francia">France</option><option value="DE" data-es="Alemania">Germany</option><option value="OT" data-es="Otra">Other</option></select></div>
+  <div class="f"><label for="ft"><span data-es="Tipo de fondo">Fund type</span></label><select id="ft" name="type" required><option value="" data-es="Seleccione">Select</option><option value="UCITS">UCITS</option><option value="AIF">AIF / FIA</option><option value="OT" data-es="Otro">Other</option></select></div>
+  <div class="f"><label for="fnn"><span data-es="Número de fondos o compartimentos">Number of funds or sub-funds</span></label><input type="text" id="fnn" name="count" inputmode="numeric"></div>
+  <div class="f w"><label for="fs"><span data-es="Situación actual en España">Current status in Spain</span></label><select id="fs" name="status"><option value="" data-es="Seleccione">Select</option><option value="new" data-es="Todavía no comercializamos en España">Not yet marketed in Spain</option><option value="rep" data-es="Comercializado, con representante">Marketed, representative in place</option><option value="chg" data-es="Comercializado, queremos cambiar de proveedor">Marketed, looking to change provider</option><option value="nk" data-es="No estoy seguro">Not sure</option></select></div>
+  <fieldset><legend><span data-es="Servicios de interés">Services of interest</span></legend>
+   <div class="opts">
+    <label class="opt"><input type="checkbox" name="svc" value="fee"><span><span data-es="Representación de tasas">Fee Representation</span></span></label>
+    <label class="opt"><input type="checkbox" name="svc" value="stat"><span><span data-es="Representante estadístico">Statistical Representative</span></span></label>
+    <label class="opt"><input type="checkbox" name="svc" value="a01"><span><span data-es="Reporting A01">A01 Reporting</span></span></label>
+    <label class="opt"><input type="checkbox" name="svc" value="pw"><span><span data-es="Colaboración / marca blanca">Partnership / white label</span></span></label>
+   </div>
+  </fieldset>
+  <div class="f w"><label for="fm"><span data-es="Información adicional">Additional information</span></label><textarea id="fm" name="msg"></textarea></div>
+  <label class="ck"><input type="checkbox" id="fk" name="checklist"><span><span data-es="Envíenme la checklist CNMV para fondos extranjeros">Send me the Spain CNMV checklist for foreign funds</span></span></label>
+  <label class="ck"><input type="checkbox" id="fp" name="privacy" required><span><span data-es="He leído el aviso de privacidad.">I have read the privacy notice.</span></span></label>
+  <button class="btn dark" type="submit"><span data-es="Solicitar revisión de alcance">Request a scope assessment</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <p class="status" id="st" role="status" hidden><span data-es="Este formulario es un prototipo y todavía no está conectado. Cuando la web esté publicada, las solicitudes llegarán a su bandeja de entrada.">This form is a prototype and is not connected yet. Once the site is live, requests will reach your inbox.</span></p>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="top"><a class="logo" href="#top">fundrep <b>spain.</b></a><div class="ln"><a href="#top"><span data-es="Aviso legal">Legal notice</span></a><a href="#top"><span data-es="Privacidad">Privacy</span></a><a href="#top">Cookies</a></div><span>Madrid, Spain</span></div>
+ <p><span data-es="Información de carácter general. No constituye asesoramiento jurídico, y las obligaciones aplicables se determinan tras revisar el vehículo, la gestora, la jurisdicción y el modelo de comercialización. El aviso legal identificará a la entidad que presta los servicios.">General information only. It is not legal advice, and the obligations that apply are determined after reviewing the vehicle, the manager, the jurisdiction and the distribution model. The legal notice will identify the entity providing the services.</span></p>
+</div></footer>
+
+<script>
+(function(){
+
+document.documentElement.classList.add('js');
+var MAP={"w": 18.76, "h": 21.5, "dots": [[4.0, 0.0], [4.5, 0.0], [5.0, 0.0], [5.5, 0.0], [6.0, 0.0], [14.0, 0.0], [14.5, 0.0], [15.0, 0.0], [17.0, 0.0], [17.5, 0.0], [18.0, 0.0], [18.5, 0.0], [4.25, 0.5], [4.75, 0.5], [5.25, 0.5], [5.75, 0.5], [13.75, 0.5], [14.25, 0.5], [14.75, 0.5], [16.25, 0.5], [17.25, 0.5], [17.75, 0.5], [5.0, 1.0], [5.5, 1.0], [6.0, 1.0], [6.5, 1.0], [14.0, 1.0], [14.5, 1.0], [16.0, 1.0], [16.5, 1.0], [17.0, 1.0], [17.5, 1.0], [2.75, 1.5], [3.25, 1.5], [4.75, 1.5], [5.25, 1.5], [5.75, 1.5], [6.25, 1.5], [6.75, 1.5], [14.25, 1.5], [14.75, 1.5], [16.25, 1.5], [2.5, 2.0], [3.0, 2.0], [3.5, 2.0], [4.0, 2.0], [6.0, 2.0], [6.5, 2.0], [7.0, 2.0], [7.5, 2.0], [14.0, 2.0], [14.5, 2.0], [15.0, 2.0], [1.75, 2.5], [2.25, 2.5], [2.75, 2.5], [3.25, 2.5], [3.75, 2.5], [6.25, 2.5], [6.75, 2.5], [7.25, 2.5], [7.75, 2.5], [14.25, 2.5], [14.75, 2.5], [15.25, 2.5], [15.75, 2.5], [16.25, 2.5], [16.75, 2.5], [17.25, 2.5], [18.25, 2.5], [18.75, 2.5], [1.5, 3.0], [2.0, 3.0], [2.5, 3.0], [3.0, 3.0], [3.5, 3.0], [6.0, 3.0], [6.5, 3.0], [7.0, 3.0], [7.5, 3.0], [8.0, 3.0], [13.0, 3.0], [13.5, 3.0], [14.0, 3.0], [14.5, 3.0], [15.0, 3.0], [15.5, 3.0], [16.0, 3.0], [16.5, 3.0], [17.0, 3.0], [17.5, 3.0], [18.0, 3.0], [18.5, 3.0], [1.75, 3.5], [2.25, 3.5], [2.75, 3.5], [3.25, 3.5], [4.75, 3.5], [5.25, 3.5], [5.75, 3.5], [6.25, 3.5], [6.75, 3.5], [7.25, 3.5], [7.75, 3.5], [8.25, 3.5], [11.25, 3.5], [11.75, 3.5], [12.25, 3.5], [12.75, 3.5], [13.25, 3.5], [13.75, 3.5], [14.25, 3.5], [14.75, 3.5], [15.25, 3.5], [15.75, 3.5], [16.25, 3.5], [16.75, 3.5], [17.25, 3.5], [17.75, 3.5], [18.25, 3.5], [18.75, 3.5], [1.5, 4.0], [2.0, 4.0], [2.5, 4.0], [3.0, 4.0], [5.0, 4.0], [5.5, 4.0], [6.0, 4.0], [6.5, 4.0], [7.0, 4.0], [7.5, 4.0], [8.0, 4.0], [8.5, 4.0], [9.0, 4.0], [11.5, 4.0], [12.0, 4.0], [12.5, 4.0], [13.0, 4.0], [13.5, 4.0], [14.0, 4.0], [14.5, 4.0], [15.0, 4.0], [15.5, 4.0], [16.0, 4.0], [16.5, 4.0], [17.0, 4.0], [17.5, 4.0], [18.0, 4.0], [18.5, 4.0], [1.25, 4.5], [1.75, 4.5], [2.25, 4.5], [4.75, 4.5], [5.25, 4.5], [5.75, 4.5], [6.25, 4.5], [6.75, 4.5], [7.25, 4.5], [7.75, 4.5], [8.25, 4.5], [8.75, 4.5], [11.25, 4.5], [11.75, 4.5], [12.25, 4.5], [12.75, 4.5], [13.25, 4.5], [13.75, 4.5], [14.25, 4.5], [14.75, 4.5], [15.25, 4.5], [15.75, 4.5], [16.25, 4.5], [16.75, 4.5], [17.25, 4.5], [17.75, 4.5], [18.25, 4.5], [18.75, 4.5], [5.5, 5.0], [6.0, 5.0], [6.5, 5.0], [7.0, 5.0], [7.5, 5.0], [8.0, 5.0], [8.5, 5.0], [10.5, 5.0], [11.0, 5.0], [11.5, 5.0], [12.0, 5.0], [12.5, 5.0], [13.0, 5.0], [13.5, 5.0], [14.0, 5.0], [14.5, 5.0], [15.0, 5.0], [15.5, 5.0], [16.0, 5.0], [16.5, 5.0], [17.0, 5.0], [17.5, 5.0], [18.0, 5.0], [18.5, 5.0], [5.25, 5.5], [5.75, 5.5], [6.25, 5.5], [6.75, 5.5], [7.25, 5.5], [7.75, 5.5], [8.25, 5.5], [9.75, 5.5], [10.25, 5.5], [10.75, 5.5], [11.25, 5.5], [11.75, 5.5], [12.25, 5.5], [12.75, 5.5], [13.25, 5.5], [13.75, 5.5], [14.25, 5.5], [14.75, 5.5], [15.25, 5.5], [15.75, 5.5], [16.25, 5.5], [16.75, 5.5], [17.25, 5.5], [17.75, 5.5], [18.25, 5.5], [18.75, 5.5], [4.5, 6.0], [5.0, 6.0], [5.5, 6.0], [9.5, 6.0], [10.0, 6.0], [10.5, 6.0], [11.0, 6.0], [11.5, 6.0], [12.0, 6.0], [12.5, 6.0], [13.0, 6.0], [13.5, 6.0], [14.0, 6.0], [14.5, 6.0], [15.0, 6.0], [15.5, 6.0], [16.0, 6.0], [16.5, 6.0], [17.0, 6.0], [17.5, 6.0], [18.0, 6.0], [18.5, 6.0], [8.75, 6.5], [9.25, 6.5], [9.75, 6.5], [10.25, 6.5], [10.75, 6.5], [11.25, 6.5], [11.75, 6.5], [12.25, 6.5], [12.75, 6.5], [13.25, 6.5], [13.75, 6.5], [14.25, 6.5], [14.75, 6.5], [15.25, 6.5], [15.75, 6.5], [16.25, 6.5], [16.75, 6.5], [17.25, 6.5], [17.75, 6.5], [18.25, 6.5], [18.75, 6.5], [7.0, 7.0], [8.0, 7.0], [8.5, 7.0], [9.0, 7.0], [9.5, 7.0], [10.0, 7.0], [10.5, 7.0], [11.0, 7.0], [11.5, 7.0], [12.0, 7.0], [12.5, 7.0], [13.0, 7.0], [13.5, 7.0], [14.0, 7.0], [14.5, 7.0], [15.0, 7.0], [15.5, 7.0], [16.0, 7.0], [16.5, 7.0], [17.0, 7.0], [17.5, 7.0], [18.0, 7.0], [18.5, 7.0], [7.25, 7.5], [7.75, 7.5], [8.25, 7.5], [8.75, 7.5], [9.25, 7.5], [9.75, 7.5], [10.25, 7.5], [10.75, 7.5], [11.25, 7.5], [11.75, 7.5], [12.25, 7.5], [12.75, 7.5], [13.25, 7.5], [13.75, 7.5], [14.25, 7.5], [14.75, 7.5], [15.25, 7.5], [15.75, 7.5], [16.25, 7.5], [16.75, 7.5], [17.25, 7.5], [17.75, 7.5], [18.25, 7.5], [18.75, 7.5], [5.0, 8.0], [5.5, 8.0], [6.0, 8.0], [6.5, 8.0], [7.0, 8.0], [7.5, 8.0], [8.0, 8.0], [8.5, 8.0], [9.0, 8.0], [9.5, 8.0], [10.0, 8.0], [10.5, 8.0], [11.0, 8.0], [11.5, 8.0], [12.0, 8.0], [12.5, 8.0], [13.0, 8.0], [13.5, 8.0], [14.0, 8.0], [14.5, 8.0], [15.0, 8.0], [15.5, 8.0], [16.0, 8.0], [16.5, 8.0], [17.0, 8.0], [17.5, 8.0], [18.0, 8.0], [18.5, 8.0], [5.25, 8.5], [5.75, 8.5], [6.25, 8.5], [6.75, 8.5], [7.25, 8.5], [7.75, 8.5], [8.25, 8.5], [8.75, 8.5], [9.25, 8.5], [9.75, 8.5], [10.25, 8.5], [10.75, 8.5], [11.25, 8.5], [11.75, 8.5], [12.25, 8.5], [12.75, 8.5], [13.25, 8.5], [13.75, 8.5], [14.25, 8.5], [14.75, 8.5], [15.25, 8.5], [15.75, 8.5], [16.25, 8.5], [16.75, 8.5], [17.25, 8.5], [17.75, 8.5], [18.25, 8.5], [18.75, 8.5], [6.5, 9.0], [7.0, 9.0], [7.5, 9.0], [8.0, 9.0], [8.5, 9.0], [9.0, 9.0], [9.5, 9.0], [10.0, 9.0], [10.5, 9.0], [11.0, 9.0], [11.5, 9.0], [12.0, 9.0], [12.5, 9.0], [13.0, 9.0], [13.5, 9.0], [14.0, 9.0], [14.5, 9.0], [15.0, 9.0], [15.5, 9.0], [16.0, 9.0], [16.5, 9.0], [17.0, 9.0], [17.5, 9.0], [18.0, 9.0], [18.5, 9.0], [6.75, 9.5], [7.25, 9.5], [7.75, 9.5], [8.25, 9.5], [8.75, 9.5], [9.25, 9.5], [9.75, 9.5], [10.25, 9.5], [10.75, 9.5], [11.25, 9.5], [11.75, 9.5], [12.25, 9.5], [12.75, 9.5], [13.25, 9.5], [13.75, 9.5], [14.25, 9.5], [14.75, 9.5], [15.25, 9.5], [15.75, 9.5], [16.25, 9.5], [16.75, 9.5], [17.25, 9.5], [17.75, 9.5], [18.25, 9.5], [18.75, 9.5], [7.0, 10.0], [7.5, 10.0], [8.0, 10.0], [8.5, 10.0], [9.0, 10.0], [9.5, 10.0], [10.0, 10.0], [10.5, 10.0], [11.0, 10.0], [11.5, 10.0], [12.0, 10.0], [12.5, 10.0], [13.0, 10.0], [13.5, 10.0], [14.0, 10.0], [14.5, 10.0], [15.0, 10.0], [15.5, 10.0], [16.0, 10.0], [16.5, 10.0], [17.0, 10.0], [17.5, 10.0], [18.0, 10.0], [18.5, 10.0], [7.25, 10.5], [7.75, 10.5], [8.25, 10.5], [8.75, 10.5], [9.25, 10.5], [9.75, 10.5], [10.25, 10.5], [10.75, 10.5], [11.25, 10.5], [11.75, 10.5], [12.25, 10.5], [12.75, 10.5], [13.25, 10.5], [13.75, 10.5], [14.25, 10.5], [14.75, 10.5], [15.25, 10.5], [15.75, 10.5], [16.25, 10.5], [16.75, 10.5], [17.25, 10.5], [17.75, 10.5], [18.25, 10.5], [18.75, 10.5], [7.5, 11.0], [8.0, 11.0], [8.5, 11.0], [9.0, 11.0], [9.5, 11.0], [10.0, 11.0], [10.5, 11.0], [11.0, 11.0], [11.5, 11.0], [12.0, 11.0], [12.5, 11.0], [13.0, 11.0], [13.5, 11.0], [14.0, 11.0], [14.5, 11.0], [15.0, 11.0], [15.5, 11.0], [16.0, 11.0], [16.5, 11.0], [18.0, 11.0], [18.5, 11.0], [7.25, 11.5], [7.75, 11.5], [8.25, 11.5], [8.75, 11.5], [9.25, 11.5], [9.75, 11.5], [10.25, 11.5], [10.75, 11.5], [11.25, 11.5], [11.75, 11.5], [12.25, 11.5], [12.75, 11.5], [13.25, 11.5], [13.75, 11.5], [14.25, 11.5], [14.75, 11.5], [15.25, 11.5], [15.75, 11.5], [16.25, 11.5], [17.75, 11.5], [18.75, 11.5], [7.5, 12.0], [8.0, 12.0], [8.5, 12.0], [9.0, 12.0], [9.5, 12.0], [10.0, 12.0], [10.5, 12.0], [11.0, 12.0], [11.5, 12.0], [12.0, 12.0], [12.5, 12.0], [13.0, 12.0], [13.5, 12.0], [14.0, 12.0], [14.5, 12.0], [15.0, 12.0], [15.5, 12.0], [16.0, 12.0], [16.5, 12.0], [7.25, 12.5], [7.75, 12.5], [8.25, 12.5], [8.75, 12.5], [9.25, 12.5], [9.75, 12.5], [10.25, 12.5], [10.75, 12.5], [11.25, 12.5], [11.75, 12.5], [12.25, 12.5], [12.75, 12.5], [13.25, 12.5], [15.25, 12.5], [15.75, 12.5], [16.25, 12.5], [16.75, 12.5], [18.75, 12.5], [2.5, 13.0], [3.0, 13.0], [3.5, 13.0], [4.0, 13.0], [4.5, 13.0], [7.0, 13.0], [7.5, 13.0], [8.0, 13.0], [8.5, 13.0], [9.0, 13.0], [9.5, 13.0], [10.0, 13.0], [10.5, 13.0], [11.0, 13.0], [11.5, 13.0], [12.0, 13.0], [12.5, 13.0], [15.5, 13.0], [16.0, 13.0], [16.5, 13.0], [17.0, 13.0], [1.75, 13.5], [2.25, 13.5], [2.75, 13.5], [3.25, 13.5], [3.75, 13.5], [4.25, 13.5], [4.75, 13.5], [5.25, 13.5], [5.75, 13.5], [6.25, 13.5], [6.75, 13.5], [7.25, 13.5], [7.75, 13.5], [8.25, 13.5], [8.75, 13.5], [9.25, 13.5], [9.75, 13.5], [15.75, 13.5], [16.25, 13.5], [16.75, 13.5], [17.25, 13.5], [2.0, 14.0], [2.5, 14.0], [3.0, 14.0], [3.5, 14.0], [4.0, 14.0], [4.5, 14.0], [5.0, 14.0], [5.5, 14.0], [6.0, 14.0], [6.5, 14.0], [7.0, 14.0], [7.5, 14.0], [8.0, 14.0], [8.5, 14.0], [9.0, 14.0], [9.5, 14.0], [10.0, 14.0], [14.5, 14.0], [16.0, 14.0], [16.5, 14.0], [17.0, 14.0], [17.5, 14.0], [1.75, 14.5], [2.25, 14.5], [2.75, 14.5], [3.25, 14.5], [3.75, 14.5], [4.25, 14.5], [4.75, 14.5], [5.25, 14.5], [5.75, 14.5], [6.25, 14.5], [6.75, 14.5], [7.25, 14.5], [7.75, 14.5], [8.25, 14.5], [8.75, 14.5], [9.25, 14.5], [9.75, 14.5], [14.25, 14.5], [16.25, 14.5], [16.75, 14.5], [17.25, 14.5], [17.75, 14.5], [18.25, 14.5], [2.0, 15.0], [2.5, 15.0], [3.0, 15.0], [3.5, 15.0], [4.0, 15.0], [4.5, 15.0], [5.0, 15.0], [5.5, 15.0], [6.0, 15.0], [6.5, 15.0], [7.0, 15.0], [7.5, 15.0], [8.0, 15.0], [8.5, 15.0], [9.0, 15.0], [9.5, 15.0], [17.0, 15.0], [17.5, 15.0], [18.0, 15.0], [18.5, 15.0], [2.25, 15.5], [2.75, 15.5], [3.25, 15.5], [3.75, 15.5], [4.25, 15.5], [4.75, 15.5], [5.25, 15.5], [5.75, 15.5], [6.25, 15.5], [6.75, 15.5], [7.25, 15.5], [7.75, 15.5], [8.25, 15.5], [14.25, 15.5], [17.75, 15.5], [18.25, 15.5], [18.75, 15.5], [2.0, 16.0], [2.5, 16.0], [3.0, 16.0], [3.5, 16.0], [4.0, 16.0], [4.5, 16.0], [5.0, 16.0], [5.5, 16.0], [6.0, 16.0], [6.5, 16.0], [7.0, 16.0], [7.5, 16.0], [8.0, 16.0], [14.0, 16.0], [14.5, 16.0], [18.5, 16.0], [1.75, 16.5], [2.25, 16.5], [2.75, 16.5], [3.25, 16.5], [3.75, 16.5], [4.25, 16.5], [4.75, 16.5], [5.25, 16.5], [5.75, 16.5], [6.25, 16.5], [6.75, 16.5], [7.25, 16.5], [7.75, 16.5], [14.25, 16.5], [14.75, 16.5], [18.75, 16.5], [2.0, 17.0], [2.5, 17.0], [3.0, 17.0], [3.5, 17.0], [4.0, 17.0], [4.5, 17.0], [5.0, 17.0], [5.5, 17.0], [6.0, 17.0], [6.5, 17.0], [7.0, 17.0], [7.5, 17.0], [14.0, 17.0], [14.5, 17.0], [1.75, 17.5], [2.25, 17.5], [2.75, 17.5], [3.25, 17.5], [3.75, 17.5], [4.25, 17.5], [4.75, 17.5], [5.25, 17.5], [5.75, 17.5], [6.25, 17.5], [6.75, 17.5], [7.25, 17.5], [7.75, 17.5], [1.5, 18.0], [2.0, 18.0], [2.5, 18.0], [3.0, 18.0], [3.5, 18.0], [4.0, 18.0], [4.5, 18.0], [5.0, 18.0], [5.5, 18.0], [6.0, 18.0], [6.5, 18.0], [7.0, 18.0], [7.5, 18.0], [2.25, 18.5], [2.75, 18.5], [3.25, 18.5], [3.75, 18.5], [4.25, 18.5], [4.75, 18.5], [5.25, 18.5], [5.75, 18.5], [6.25, 18.5], [6.75, 18.5], [7.25, 18.5], [16.75, 18.5], [17.25, 18.5], [17.75, 18.5], [18.25, 18.5], [2.0, 19.0], [2.5, 19.0], [3.0, 19.0], [3.5, 19.0], [4.0, 19.0], [4.5, 19.0], [5.0, 19.0], [5.5, 19.0], [6.0, 19.0], [6.5, 19.0], [7.0, 19.0], [17.0, 19.0], [17.5, 19.0], [18.0, 19.0], [18.5, 19.0], [2.25, 19.5], [3.25, 19.5], [3.75, 19.5], [4.25, 19.5], [4.75, 19.5], [5.25, 19.5], [5.75, 19.5], [6.25, 19.5], [12.25, 19.5], [12.75, 19.5], [14.25, 19.5], [14.75, 19.5], [18.25, 19.5], [4.0, 20.0], [4.5, 20.0], [9.0, 20.0], [9.5, 20.0], [10.0, 20.0], [10.5, 20.0], [11.0, 20.0], [11.5, 20.0], [12.0, 20.0], [12.5, 20.0], [13.0, 20.0], [13.5, 20.0], [14.0, 20.0], [14.5, 20.0], [15.0, 20.0], [4.25, 20.5], [8.25, 20.5], [8.75, 20.5], [9.25, 20.5], [9.75, 20.5], [10.25, 20.5], [10.75, 20.5], [11.25, 20.5], [11.75, 20.5], [12.25, 20.5], [12.75, 20.5], [13.25, 20.5], [13.75, 20.5], [14.25, 20.5], [14.75, 20.5], [15.25, 20.5], [4.0, 21.0], [4.5, 21.0], [7.0, 21.0], [7.5, 21.0], [8.0, 21.0], [8.5, 21.0], [9.0, 21.0], [9.5, 21.0], [10.0, 21.0], [10.5, 21.0], [11.0, 21.0], [11.5, 21.0], [12.0, 21.0], [12.5, 21.0], [13.0, 21.0], [13.5, 21.0], [14.0, 21.0], [14.5, 21.0], [15.0, 21.0], [15.5, 21.0], [3.75, 21.5], [4.25, 21.5], [4.75, 21.5], [5.25, 21.5], [5.75, 21.5], [6.25, 21.5], [6.75, 21.5], [7.25, 21.5], [7.75, 21.5], [8.25, 21.5], [8.75, 21.5], [9.25, 21.5], [9.75, 21.5], [10.25, 21.5], [10.75, 21.5], [11.25, 21.5], [11.75, 21.5], [12.25, 21.5], [12.75, 21.5], [13.25, 21.5], [13.75, 21.5], [14.25, 21.5], [14.75, 21.5], [15.25, 21.5]], "cities": {"Madrid": [5.42, 16.08], "Luxembourg": [12.25, 6.89], "Dublin": [3.64, 3.15], "Paris": [9.62, 7.64], "Frankfurt": [14.02, 6.39], "London": [7.9, 4.99], "Zurich": [13.92, 9.12], "Milan": [14.37, 11.04]}};
+/* preloader */
+(function(){var pre=document.getElementById('pre');setTimeout(function(){pre.classList.add('go')},1100);setTimeout(function(){pre.classList.add('done')},2300)})();
+/* marquee */
+(function(){var m=document.getElementById('mq');m.innerHTML+=m.innerHTML})();
+/* reveal */
+(function(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+ document.querySelectorAll('.tile,.fw a,.card,details,.steps li,.band>div,.chip,.tick li,form').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+})();
+/* statement scrub */
+var sc=document.getElementById('scrub');
+function wrapWords(el){
+ var walk=function(n){[].slice.call(n.childNodes).forEach(function(c){
+  if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t))}else{var sp=document.createElement('span');sp.className='w';sp.textContent=t;f.appendChild(sp)}});n.replaceChild(f,c)}
+  else if(c.nodeType===1){walk(c)}})};
+ walk(el);
+}
+function rewrapScrub(){var span=sc.querySelector('[data-es]');if(span){var h=span.innerHTML;wrapWordsInto(span)}}
+function wrapWordsInto(el){wrapWords(el)}
+wrapWords(sc);
+/* language */
+var lang='en';
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-es]').forEach(function(el){
+  if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;
+  el.innerHTML=l==='es'?el.dataset.es:el.dataset.en;
+ });
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+ document.title=l==='es'?'FundRep Spain · Representación de fondos extranjeros ante la CNMV':'FundRep Spain · CNMV representation for foreign funds';
+ wrapWords(sc);words=sc.querySelectorAll('.w');
+}
+var words=sc.querySelectorAll('.w');
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+/* ---- dot map ---- */
+function MapView(cv,opt){
+ var ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0,s=1,ox=0,oy=0,t0=performance.now();
+ var C=MAP.cities,mad=C.Madrid;
+ var src=opt.src.map(function(n){return {n:n,p:C[n]}});
+ function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.min(W/MAP.w,H/MAP.h)*(opt.zoom||1);ox=(W-MAP.w*s)/2+(opt.dx||0);oy=(H-MAP.h*s)/2+(opt.dy||0)}
+ function P(p){return [ox+p[0]*s,oy+p[1]*s]}
+ function curve(a,b){var A=P(a),B=P(b),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);return {A:A,B:B,C:[mx-dy*.28,my+dx*.28-d*.12]}}
+ function at(c,t){var u=1-t;return [u*u*c.A[0]+2*u*t*c.C[0]+t*t*c.B[0],u*u*c.A[1]+2*u*t*c.C[1]+t*t*c.B[1]]}
+ var mouse={x:0,y:0};
+ window.addEventListener('mousemove',function(e){mouse.x=(e.clientX/innerWidth-.5);mouse.y=(e.clientY/innerHeight-.5)},{passive:true});
+ function frame(now){
+  var t=(now-t0)/1000;
+  ctx.clearRect(0,0,W,H);
+  var px=mouse.x*-14*(opt.par||1),py=mouse.y*-10*(opt.par||1);
+  ctx.save();ctx.translate(px,py);
+  var mp=P(mad),R=s*.5;
+  for(var i=0;i<MAP.dots.length;i++){
+   var d=MAP.dots[i],p=P(d),dist=Math.hypot(p[0]-mp[0],p[1]-mp[1])/ (s*8);
+   var base=.2+.12*Math.sin(t*.8+i*.37);
+   var lit=Math.max(0,1-dist)*.5;
+   ctx.fillStyle='rgba(243,245,240,'+Math.min(.85,base+lit).toFixed(3)+')';
+   ctx.beginPath();ctx.arc(p[0],p[1],s*.105,0,6.283);ctx.fill();
+  }
+  var cs=src.map(function(o){return curve(o.p,mad)});
+  cs.forEach(function(c,i){
+   ctx.strokeStyle='rgba(211,230,167,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c.A[0],c.A[1]);ctx.quadraticCurveTo(c.C[0],c.C[1],c.B[0],c.B[1]);ctx.stroke();
+   for(var k=0;k<2;k++){
+    var u=((t*.16+i*.19+k*.5)%1);
+    for(var tr=0;tr<10;tr++){var q=Math.max(0,u-tr*.012),pp=at(c,q);ctx.fillStyle='rgba(211,230,167,'+(0.9-tr*.09).toFixed(2)+')';ctx.beginPath();ctx.arc(pp[0],pp[1],Math.max(.6,2.6-tr*.22),0,6.283);ctx.fill()}
+   }
+  });
+  src.forEach(function(o,i){
+   var p=P(o.p);
+   ctx.strokeStyle='rgba(211,230,167,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(p[0],p[1],7+2*Math.sin(t*2+i),0,6.283);ctx.stroke();
+   ctx.fillStyle='#D3E6A7';ctx.beginPath();ctx.arc(p[0],p[1],3,0,6.283);ctx.fill();
+   if(opt.labels){ctx.font='600 11px Manrope,sans-serif';ctx.fillStyle='rgba(243,245,240,.9)';ctx.textAlign=(o.n==='Dublin'||o.n==='London')?'right':'left';var off=(o.n==='Dublin'||o.n==='London')?-14:14;ctx.fillText(o.n.toUpperCase(),p[0]+off,p[1]+4)}
+  });
+  /* Madrid */
+  var ph=(t%2.4)/2.4;
+  ctx.strokeStyle='rgba(211,230,167,'+(1-ph).toFixed(2)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(mp[0],mp[1],10+ph*46,0,6.283);ctx.stroke();
+  ctx.fillStyle='#D3E6A7';ctx.beginPath();ctx.arc(mp[0],mp[1],8,0,6.283);ctx.fill();
+  ctx.fillStyle='#102F29';ctx.beginPath();ctx.arc(mp[0],mp[1],3,0,6.283);ctx.fill();
+  if(opt.labels){
+   var bx=mp[0]+22,by=mp[1]+34;
+   ctx.fillStyle='#D3E6A7';ctx.font='500 22px Newsreader,Georgia,serif';ctx.textAlign='left';ctx.fillText('fundrep spain.',bx,by);
+   ctx.fillStyle='rgba(243,245,240,.78)';ctx.font='600 10px Manrope,sans-serif';ctx.fillText('MADRID · LOCAL MANDATE · CNMV',bx,by+18);
+  }
+  ctx.restore();
+  requestAnimationFrame(frame);
+ }
+ size();window.addEventListener('resize',size);requestAnimationFrame(frame);
+}
+MapView(document.getElementById('map'),{src:['Luxembourg','Dublin','Paris','Frankfurt','London','Zurich'],labels:true,zoom:1.0,dy:0});
+MapView(document.getElementById('map2'),{src:['Luxembourg','Dublin','Paris','Frankfurt'],labels:false,zoom:1.05,par:0});
+/* hero spotlight + magnetic */
+(function(){
+ var hero=document.querySelector('.hero'),sp=document.getElementById('spot');
+ hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();sp.style.setProperty('--mx',(e.clientX-r.left)+'px');sp.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.mag').forEach(function(b){
+   b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3-2)+'px)'});
+   b.addEventListener('mouseleave',function(){b.style.transform=''});
+  });
+  document.querySelectorAll('.tile').forEach(function(t){
+   t.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='perspective(700px) rotateY('+x*7+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'});
+   t.addEventListener('mouseleave',function(){t.style.transform=''});
+  });
+ }
+})();
+/* pinned modules + progress + steps */
+var mods=document.querySelector('.mods'),mtrack=document.getElementById('mtrack'),mprog=document.getElementById('mprog'),bar=document.getElementById('bar');
+var stepsEl=document.getElementById('steps'),stepItems=[].slice.call(stepsEl.children);
+function mob(){return innerWidth<=980}
+function sizeMods(){if(mob()){mods.style.height='';mtrack.style.transform='';return}mods.style.height=(mtrack.scrollWidth-innerWidth+innerHeight*1.1)+'px'}
+addEventListener('resize',sizeMods);addEventListener('load',sizeMods);sizeMods();
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function onScroll(){
+ var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+ bar.style.transform='scaleX('+(H>0?y/H:0)+')';
+ var nav=document.querySelector('nav');nav.classList.toggle('s',y>20);
+ var r=sc.getBoundingClientRect(),p=clamp((innerHeight*.85-r.top)/(innerHeight*.45+r.height),0,1),n=Math.round(p*words.length*1.04);
+ for(var i=0;i<words.length;i++)words[i].classList.toggle('on',i<n);
+ if(!mob()){var hr=mods.getBoundingClientRect(),t=clamp(-hr.top/(mods.offsetHeight-innerHeight),0,1),mx=mtrack.scrollWidth-innerWidth+ (innerWidth-Math.min(innerWidth,1200))/2*0;mtrack.style.transform='translateX('+(-(mtrack.scrollWidth-innerWidth)*t)+'px)';mprog.style.transform='scaleX('+t+')'}
+ var mid=innerHeight*.6;stepItems.forEach(function(li){li.classList.toggle('on',li.getBoundingClientRect().top<mid)});
+}
+setLang('es');
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target;
+ if(!f.checkValidity()){f.reportValidity();return}
+ document.getElementById('st').hidden=false;
+});
+})();
+</script>
+</body>
+</html>
