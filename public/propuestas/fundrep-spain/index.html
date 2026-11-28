@@ -337,6 +337,27 @@ h1 em,h2 em{font-style:italic;font-weight:400}
 .af p{font:500 11.5px/1.5 var(--m);opacity:.55;max-width:60ch}.afb{display:flex;gap:8px;align-items:center}
 .afb .btn{padding:13px 22px;font-size:14px}.afb .btn:disabled{opacity:.35;cursor:default;box-shadow:none;background:var(--lime)}
 @media(max-width:1020px){.ag{grid-template-columns:1fr}.an{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.st{min-width:150px}.ar{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.ao{grid-template-columns:1fr}.tool .th{grid-template-columns:1fr}.af{flex-direction:column;align-items:stretch}.afb{flex-wrap:wrap}}
+
+.nr{fill:#1a4a3f;stroke:rgba(255,255,255,.3);transition:fill .3s,stroke .3s}
+.nd{transform-box:fill-box;animation:nf 6s ease-in-out infinite;cursor:default}.nd:hover .nr{fill:rgba(205,235,139,.2);stroke:#CDEB8B}
+@keyframes nf{50%{transform:translateY(-5px)}}
+.nn{font:600 14.5px 'IBM Plex Sans',sans-serif;fill:#fff}.nc{font:500 10px 'IBM Plex Mono',monospace;fill:rgba(255,255,255,.62);letter-spacing:.08em;text-transform:uppercase}
+.ct1{font:500 22px 'Source Serif 4',serif;fill:#fff}.ct2{font:italic 400 22px 'Source Serif 4',serif;fill:#CDEB8B}.ct3{font:600 8.5px 'IBM Plex Mono',monospace;fill:rgba(255,255,255,.7);letter-spacing:.2em}
+.orb{transform-origin:230px 270px;animation:rot 18s linear infinite}.orb2{transform-origin:230px 270px;animation:rot 26s linear infinite reverse}
+.hub{background:radial-gradient(circle at 50% 50%,rgba(205,235,139,.12),transparent 65%),linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.ml>span{display:inline-block}.ml span span,.opt span span,.chip span span{all:unset}
+.chip span span{font:inherit}
+.ml span{border:0;background:none;padding:0}.ml>span{padding:9px 15px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);border-radius:999px}
+.opt>span{display:block}.opt span span{display:inline}
+@media(max-width:980px){
+ .pill{top:14px;width:calc(100% - 28px);padding:6px 6px 6px 18px}.pill .logo{font-size:20px}
+ .ab{flex-wrap:wrap;padding:12px 14px}.abl em{display:none}.abr .ghost{padding:8px 13px;font-size:12px}
+ .an{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;padding:12px}.st{min-width:0;padding:10px}.sn{width:24px;height:24px}
+ .aq{padding:24px 18px}.ar{padding:20px 14px}.af{padding:14px}.afb .btn{flex:1 1 100%;justify-content:center;order:3}
+ .hub{padding:6px}.one .wrap{gap:44px}
+ .mods .pin .mh2 h2{font-size:34px}
+ .tool .th{margin-bottom:24px}
+}
 </style></head><body>
 <div id="bar"></div><div class="cur" id="cur"></div>
 <div class="pre" id="pre"><div><div class="lg">fundrep <b>spain.</b></div><div class="cnt"><span id="cnt">0</span> %</div></div></div>
@@ -442,21 +463,17 @@ h1 em,h2 em{font-style:italic;font-weight:400}
   </ul>
  </div>
  <div class="hub glass">
-  <svg viewBox="0 0 520 480" role="img" aria-label="Diagram: FundRep Spain at the centre, coordinating the manager, the administrator, Spanish distributors, the CNMV and Spanish regulatory counsel">
-   <g fill="none" stroke="#D3E6A7" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" class="flowg">
-    <path class="flow" d="M260 240 L260 82"/><path class="flow b" d="M260 240 L96 190"/><path class="flow" d="M260 240 L424 190"/><path class="flow b" d="M260 240 L130 392"/><path class="flow" d="M260 240 L390 392"/>
-   </g>
-   <circle cx="260" cy="240" r="64" fill="#276B54" stroke="#D3E6A7" stroke-width="1.5"/>
-   <text x="260" y="236" text-anchor="middle" font-family="Source Serif 4,serif" font-size="21" font-weight="700" fill="#fff">fundrep</text>
-   <text x="260" y="260" text-anchor="middle" font-family="Source Serif 4,serif" font-size="21" font-weight="700" fill="#D3E6A7">spain.</text>
-   <g font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="600" fill="#F3F5F0" text-anchor="middle">
-    <rect x="190" y="44" width="140" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="260" y="71">CNMV</text>
-    <rect x="12" y="168" width="170" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="97" y="195"><tspan data-es="AIFM / ManCo">AIFM / ManCo</tspan></text>
-    <rect x="338" y="168" width="170" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="423" y="195"><tspan data-es="Administrador">Administrator</tspan></text>
-    <rect x="40" y="378" width="180" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="130" y="405"><tspan data-es="Distribuidores en España">Spanish distributors</tspan></text>
-    <rect x="300" y="378" width="190" height="44" rx="22" fill="#17413a" stroke="rgba(243,245,240,.3)"/><text x="395" y="405"><tspan data-es="Asesoría regulatoria">Spanish counsel</tspan></text>
-   </g>
-  </svg>
+  <svg viewBox="0 6 460 484" role="img" aria-label="Diagram: FundRep Spain at the centre, coordinating the manager, the administrator, Spanish distributors, the CNMV and Spanish regulatory counsel">
+<defs><radialGradient id="cg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#4a9577"/><stop offset="1" stop-color="#1b5a47"/></radialGradient><filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.500"/></filter><path id="pa" d="M94 180 Q150 230 230 270"/><path id="pb" d="M366 180 Q310 230 230 270"/><path id="pc" d="M94 430 Q150 330 230 270"/><path id="pd" d="M230 270 L230 84"/><path id="pe" d="M230 270 Q310 330 366 430"/></defs>
+<g fill="none" stroke="rgba(205,235,139,.28)" stroke-width="1.5"><path d="M94 180 Q150 230 230 270"/><path d="M366 180 Q310 230 230 270"/><path d="M94 430 Q150 330 230 270"/><path d="M230 270 L230 84"/><path d="M230 270 Q310 330 366 430"/></g>
+<g fill="none" stroke="#CDEB8B" stroke-width="2.200" stroke-dasharray="1 11" stroke-linecap="round"><path class="flow" d="M94 180 Q150 230 230 270"/><path class="flow" d="M366 180 Q310 230 230 270"/><path class="flow" d="M94 430 Q150 330 230 270"/><path class="flow" d="M230 270 L230 84"/><path class="flow" d="M230 270 Q310 330 366 430"/></g>
+<circle cx="230" cy="270" r="62" fill="none" stroke="#CDEB8B" stroke-width="1.500"><animate attributeName="r" values="62;118" dur="3.200s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0" dur="3.200s" repeatCount="indefinite"/></circle>
+<circle cx="230" cy="270" r="62" fill="none" stroke="#CDEB8B" stroke-width="1.500"><animate attributeName="r" values="62;118" dur="3.200s" begin="1.600s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0" dur="3.200s" begin="1.600s" repeatCount="indefinite"/></circle>
+<g class="orb"><circle cx="230" cy="270" r="92" fill="none" stroke="rgba(205,235,139,.45)" stroke-dasharray="2 8"/><circle cx="322" cy="270" r="5" fill="#CDEB8B"/></g>
+<g class="orb2"><circle cx="230" cy="270" r="78" fill="none" stroke="rgba(255,255,255,.18)"/><circle cx="152" cy="270" r="3.500" fill="#fff"/></g>
+<circle cx="230" cy="270" r="62" fill="url(#cg)" stroke="#CDEB8B" stroke-width="1.500"/>
+<text x="230" y="266" text-anchor="middle" class="ct1">fundrep</text><text x="230" y="291" text-anchor="middle" class="ct2">spain.</text><text x="230" y="311" text-anchor="middle" class="ct3">MADRID</text>
+<circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="0.0s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#pb"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="2.2s" repeatCount="indefinite"><mpath href="#pb"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="1.0s" repeatCount="indefinite"><mpath href="#pc"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="2.7s" repeatCount="indefinite"><mpath href="#pc"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="1.5s" repeatCount="indefinite"><mpath href="#pd"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="3.2s" repeatCount="indefinite"><mpath href="#pd"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="2.0s" repeatCount="indefinite"><mpath href="#pe"/></animateMotion></circle><circle r="4" fill="#CDEB8B" filter="url(#gl)"><animateMotion dur="3.4s" begin="3.7s" repeatCount="indefinite"><mpath href="#pe"/></animateMotion></circle><g class="nd" style="animation-delay:0s"><rect x="142" y="24" width="176" height="60" rx="30" class="nr"/><circle cx="172" cy="54" r="19" fill="rgba(205,235,139,.2)"/><g transform="translate(161,43) scale(.92)" fill="none" stroke="#CDEB8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></g><text x="200" y="51" class="nn">CNMV</text><text x="200" y="70" class="nc"><tspan data-es="Regulador">Regulator</tspan></text></g><g class="nd" style="animation-delay:0.8s"><rect x="6" y="150" width="176" height="60" rx="30" class="nr"/><circle cx="36" cy="180" r="19" fill="rgba(205,235,139,.2)"/><g transform="translate(25,169) scale(.92)" fill="none" stroke="#CDEB8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></g><text x="64" y="177" class="nn"><tspan data-es="Gestora">Manager</tspan></text><text x="64" y="196" class="nc">AIFM / ManCo</text></g><g class="nd" style="animation-delay:1.6s"><rect x="278" y="150" width="176" height="60" rx="30" class="nr"/><circle cx="308" cy="180" r="19" fill="rgba(205,235,139,.2)"/><g transform="translate(297,169) scale(.92)" fill="none" stroke="#CDEB8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></g><text x="336" y="177" class="nn"><tspan data-es="Administrador">Administrator</tspan></text><text x="336" y="196" class="nc"><tspan data-es="Su proveedor">Your provider</tspan></text></g><g class="nd" style="animation-delay:2.4s"><rect x="6" y="400" width="176" height="60" rx="30" class="nr"/><circle cx="36" cy="430" r="19" fill="rgba(205,235,139,.2)"/><g transform="translate(25,419) scale(.92)" fill="none" stroke="#CDEB8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g><text x="64" y="427" class="nn"><tspan data-es="Distribuidores">Distributors</tspan></text><text x="64" y="446" class="nc"><tspan data-es="En España">In Spain</tspan></text></g><g class="nd" style="animation-delay:3.2s"><rect x="278" y="400" width="176" height="60" rx="30" class="nr"/><circle cx="308" cy="430" r="19" fill="rgba(205,235,139,.2)"/><g transform="translate(297,419) scale(.92)" fill="none" stroke="#CDEB8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2.500 2.500L16 10"/></g><text x="336" y="427" class="nn"><tspan data-es="Asesoría">Counsel</tspan></text><text x="336" y="446" class="nc"><tspan data-es="Regulatoria">Regulatory</tspan></text></g></svg>
  </div>
 </div></section>
 
