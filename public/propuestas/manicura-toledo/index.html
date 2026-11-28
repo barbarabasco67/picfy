@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Manicura Toledo · Centro de belleza y estética en Toledo (propuesta de diseño)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#14b8ae;--ac-d:#0b7f78;--ink:#10302f;--bg:#fbf8f3;--bg2:#f2ece2;--mut:#5d7472;--line:rgba(16,48,47,.14);--serif:'Bodoni Moda',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--almond:50% 50% 46% 46%/62% 62% 38% 38%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ac);color:#fff}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ac-d)}
+.eyebrow:before{content:"";width:38px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.015em}
+h2{font-size:clamp(40px,5.6vw,88px)}
+em{font-style:italic;color:var(--ac)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:99px;background:var(--ink);color:#fff;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .35s,transform .35s}
+.btn:hover{background:var(--ac);transform:translateY(-2px)}
+.btn.ac{background:var(--ac)}.btn.ac:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--ac);transform-origin:0 0;transform:scaleX(0);z-index:120}
+/* preloader */
+.pre{position:fixed;inset:0;z-index:200;background:var(--ac);display:grid;place-items:center;color:#fff;transition:transform 1.1s cubic-bezier(.77,0,.18,1);border-radius:0 0 50% 50%/0 0 14vh 14vh}
+.pre .lg{font:italic 400 clamp(34px,6vw,76px)/1 var(--serif);text-align:center;opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+.pre .lg small{display:block;margin-top:18px;font:500 12px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase}
+.pre.in .lg{opacity:1;transform:none}
+.pre.go{transform:translateY(-104%)}
+.pre.done{display:none}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:background .4s,padding .4s,box-shadow .4s}
+nav.s{background:rgba(251,248,243,.88);backdrop-filter:blur(14px);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:italic 500 24px/1 var(--serif)}.logo b{font-style:normal;font-weight:500;color:var(--ac)}
+nav ul{display:flex;gap:34px;list-style:none;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+nav ul a{position:relative;padding:6px 0}
+nav ul a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav ul a:hover:after{transform:scaleX(1)}
+nav .btn{padding:13px 22px}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:130px 0 70px;display:flex;align-items:center;overflow:hidden}
+.hero:before{content:"";position:absolute;left:0;top:0;width:42%;height:62%;background:var(--ac);opacity:.16;transition:background .5s}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(64px,10.4vw,168px);line-height:.88}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hero h1 span:nth-child(2) i{transition-delay:.12s;font-style:italic;color:var(--ac)}
+body.ready .hero h1 i{transform:none}
+.hero p.lead{max-width:470px;margin:34px 0 36px;color:var(--mut);font-size:19px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hours{margin-top:42px;display:flex;gap:26px;flex-wrap:wrap;font:400 14px/1.5 var(--sans);color:var(--mut)}
+.hours b{display:block;color:var(--ink);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
+.stage{position:relative;height:min(78vh,680px)}
+.arch{position:absolute;left:50%;top:0;width:68%;height:100%;transform:translateX(-50%);border-radius:var(--almond);overflow:hidden;box-shadow:0 40px 80px -30px rgba(16,48,47,.45)}
+.arch img{width:100%;height:122%;object-fit:cover;will-change:transform}
+.fl{position:absolute;overflow:hidden;border:5px solid var(--bg);box-shadow:0 24px 50px -20px rgba(16,48,47,.4)}
+.fl img{width:100%;height:100%;object-fit:cover}
+.fl.a{left:0;bottom:8%;width:34%;aspect-ratio:1;border-radius:50%}
+.fl.b{right:-2%;top:12%;width:30%;aspect-ratio:3/4;border-radius:var(--almond)}
+.badge{position:absolute;right:6%;bottom:2%;width:128px;height:128px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:#fff;transition:background .5s}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge text{font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;fill:#fff}
+.badge b{font:italic 400 30px/1 var(--serif)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* marquee */
+.mq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font:italic 400 clamp(26px,3.4vw,44px)/1 var(--serif)}
+.mq span{margin:0 26px;color:var(--ac);font-style:normal;transition:color .5s}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* intro */
+.intro{padding:150px 0 130px}
+.intro .wrap{max-width:1100px}
+.intro p{font:400 clamp(30px,4.3vw,62px)/1.14 var(--serif);margin-top:34px}
+.intro p span{opacity:.16;transition:opacity .25s}
+.intro p span.on{opacity:1}
+/* horizontal gallery */
+.hs{position:relative;background:var(--bg2)}
+.hs .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:38px}
+.hs .hd h2{max-width:11ch}
+.hs .hd p{max-width:340px;color:var(--mut)}
+.track{display:flex;gap:26px;padding:0 4vw;will-change:transform;width:max-content}
+.card{position:relative;flex:none;height:min(54vh,480px);overflow:hidden;border-radius:var(--almond)}
+.card img{height:100%;width:auto;min-width:100%;object-fit:cover}
+.card:nth-child(odd){margin-top:26px}
+.card.w img{aspect-ratio:4/3}.card.t img{aspect-ratio:3/4}
+.card .cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.prog{margin-top:34px;height:2px;background:var(--line)}.prog i{display:block;height:100%;width:100%;background:var(--ac);transform-origin:0 0;transform:scaleX(0)}
+/* services */
+.svc{padding:140px 0}
+.svc .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px}
+.svc .hd p{max-width:360px;color:var(--mut)}
+.row{display:grid;grid-template-columns:70px 1fr 1.2fr 40px;gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--line);transition:padding .4s,color .3s;cursor:default}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .n{font:italic 400 18px/1 var(--serif);color:var(--ac-d)}
+.row h3{font-size:clamp(28px,3.4vw,50px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.row p{color:var(--mut);font-size:16px}
+.row .ar{width:30px;height:30px;stroke:var(--ac);fill:none;stroke-width:1.5;opacity:0;transform:translateX(-12px);transition:all .4s}
+.row:hover{padding-left:20px}.row:hover h3{transform:translateX(8px);color:var(--ac-d)}.row:hover .ar{opacity:1;transform:none}
+#peek{position:fixed;left:0;top:0;width:230px;height:300px;border-radius:var(--almond);overflow:hidden;z-index:60;pointer-events:none;opacity:0;transform:translate(-999px,-999px) scale(.6);transition:opacity .3s,scale .3s;box-shadow:0 30px 60px -20px rgba(16,48,47,.5);border:5px solid var(--bg)}
+#peek img{width:100%;height:100%;object-fit:cover}
+#peek.on{opacity:1}
+/* pestañas */
+.lash{background:var(--ink);color:#fff;padding:140px 0;overflow:hidden}
+.lash .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.lash .eyebrow{color:var(--ac)}
+.lash h2 em{color:var(--ac)}
+.lash p{color:rgba(255,255,255,.72);margin:30px 0 34px;max-width:470px}
+.lash ul{list-style:none;display:grid;gap:12px;margin-bottom:38px}
+.lash li{display:flex;gap:14px;align-items:center;font-size:16px}
+.lash li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.mos{position:relative;height:640px}
+.mos div{position:absolute;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.mos img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.mos .m1{left:0;top:0;width:46%;height:60%;border-radius:var(--almond)}
+.mos .m2{right:0;top:8%;width:48%;height:48%;border-radius:200px 200px 24px 24px}
+.mos .m3{left:12%;bottom:0;width:38%;height:36%;border-radius:24px}
+.mos .m4{right:4%;bottom:2%;width:42%;height:40%;border-radius:var(--almond)}
+/* proceso */
+.proc{padding:140px 0}
+.proc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.proc .ph{position:relative;height:560px}
+.proc .ph div{position:absolute;overflow:hidden;box-shadow:0 30px 60px -25px rgba(16,48,47,.4)}
+.proc .ph img{width:100%;height:100%;object-fit:cover}
+.proc .p1{left:0;top:0;width:64%;height:78%;border-radius:var(--almond)}
+.proc .p2{right:0;bottom:0;width:52%;height:58%;border-radius:24px;border:6px solid var(--bg)}
+.proc p{color:var(--mut);margin:28px 0 34px;max-width:480px}
+.stats{display:flex;gap:44px;flex-wrap:wrap}
+.stats b{display:block;font:400 54px/1 var(--serif);color:var(--ac)}
+.stats span{font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+/* equipo */
+.team{background:var(--bg2);padding:140px 0}
+.team .hd{max-width:700px;margin-bottom:70px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tc{background:var(--bg);border-radius:200px 200px 28px 28px;padding:56px 34px 44px;text-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.tc:hover{transform:translateY(-10px);box-shadow:0 40px 60px -35px rgba(16,48,47,.4)}
+.mono{width:112px;height:112px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;background:var(--ac);color:#fff;font:italic 400 48px/1 var(--serif);transition:background .5s}
+.tc h3{font-size:34px}
+.tc small{display:block;margin:10px 0 18px;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ac-d)}
+.tc p{color:var(--mut);font-size:16px}
+/* academy */
+.acad{padding:130px 0}
+.ab{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;background:var(--ac);color:#fff;border-radius:44px;padding:80px 70px;transition:background .5s;position:relative;overflow:hidden}
+.ab:after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 80px rgba(255,255,255,.04)}
+.ab h2{font-size:clamp(38px,5vw,72px)}.ab h2 em{color:#fff}
+.ab p{margin:22px 0 0;max-width:480px;color:rgba(255,255,255,.88)}
+.ab .btn{background:#fff;color:var(--ink);justify-self:start;position:relative;z-index:2}
+.ab .btn:hover{background:var(--ink);color:#fff}
+.brands{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 56px;padding:70px 0 0;font:italic 400 28px/1 var(--serif);color:var(--mut)}
+.brands small{flex-basis:100%;text-align:center;font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;margin-bottom:8px}
+/* contacto */
+.ct{background:var(--ink);color:#fff;padding:130px 0 40px;overflow:hidden}
+.ct .big{font:400 clamp(54px,11vw,190px)/.9 var(--serif);letter-spacing:-.025em}
+.ct .big em{color:var(--ac)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin:80px 0 70px;padding-top:50px;border-top:1px solid rgba(255,255,255,.18)}
+.cg h4{font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ac);margin-bottom:18px}
+.cg p,.cg a{color:rgba(255,255,255,.82);font-size:17px;display:block}
+.cg a:hover{color:var(--ac)}
+.cta2{display:flex;gap:14px;flex-wrap:wrap}
+.cta2 .btn{background:var(--ac)}.cta2 .btn:hover{background:#fff;color:var(--ink)}
+.cta2 .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.cta2 .btn.ghost:hover{background:#fff;color:var(--ink)}
+footer{margin-top:80px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.5)}
+/* esmaltes */
+.dock{position:fixed;right:22px;bottom:22px;z-index:110;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 18px;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 14px 40px -12px rgba(16,48,47,.45)}
+.dock span{font:500 10px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);max-width:70px}
+.dock button{width:26px;height:26px;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;background:var(--c);box-shadow:inset 0 -4px 6px rgba(0,0,0,.18),inset 0 3px 4px rgba(255,255,255,.55);transition:transform .3s}
+.dock button:hover{transform:translateY(-4px) scale(1.12)}
+.dock button.on{outline:2px solid var(--ink);outline-offset:3px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ body{font-size:16px}
+ nav ul{display:none}
+ .hero{padding:110px 0 60px}.hero .wrap{grid-template-columns:1fr;gap:50px}.stage{height:480px}
+ .row{grid-template-columns:44px 1fr;gap:6px 14px}.row p{grid-column:2}.row .ar{display:none}
+ .lash .wrap,.proc .wrap,.ab{grid-template-columns:1fr}.lash .wrap{gap:50px}.mos{height:520px}.proc .ph{height:440px}
+ .tg{grid-template-columns:1fr}.ab{padding:50px 30px}.cg{grid-template-columns:1fr 1fr}
+ .hs{background:var(--bg2);padding:90px 0}.hs .pin{position:static;height:auto}.hs .hd{flex-direction:column;align-items:flex-start;padding:0 4vw}
+ .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.card{scroll-snap-align:center;height:420px}.prog{display:none}
+ #peek{display:none}.dock span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 i{transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="pre" id="pre"><div class="lg">Manicura Toledo<small>Centro de belleza y estética</small></div></div>
+
+<nav id="nav"><div class="wrap">
+ <a href="#top" class="logo">Manicura <b>Toledo</b></a>
+ <ul><li><a href="#nailart">Nail art</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+ <a class="btn ac" href="https://wa.link/w6xyqp">Pide cita</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="eyebrow" style="margin-bottom:30px">Centro de belleza y estética · Toledo</div>
+  <h1><span><i>Manicura</i></span><span><i>Toledo</i></span></h1>
+  <p class="lead">Uñas, pestañas, micropigmentación y tratamientos de estética con profesionales cualificadas. Tu sitio de belleza en Toledo.</p>
+  <div class="cta"><a class="btn" href="https://wa.link/w6xyqp">Reservar por WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#nailart">Ver nail art</a></div>
+  <div class="hours"><div><b>Lunes a viernes</b>10:00 a 14:00<br>15:00 a 20:00</div><div><b>Sábados</b>10:00 a 14:00</div></div>
+ </div>
+ <div class="stage">
+  <div class="arch"><img id="heroimg" src="https://manicuratoledo.es/web/image/2543-2bd69216/image00035.jpeg" alt="Nail art con mariposa y cristales"></div>
+  <div class="fl a"><img src="https://manicuratoledo.es/web/image/2587-869a1d20/image00041.jpeg" alt="Uñas rosas con cristales"></div>
+  <div class="fl b"><img src="https://manicuratoledo.es/web/image/2548-718c3f5a/image00037.jpeg" alt="Uñas con flores"></div>
+  <div class="badge"><svg viewBox="0 0 128 128"><defs><path id="cp" d="M64 64m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text><textPath href="#cp">Nail art · Toledo · Nail art · Toledo ·</textPath></text></svg><b>MT</b></div>
+ </div>
+</div></header>
+
+<div class="mq"><div id="mq"><span>✦</span>Manicura<span>✦</span>Pedicura<span>✦</span>Nail art<span>✦</span>Uñas de gel<span>✦</span>Pestañas<span>✦</span>Microblading<span>✦</span>Tratamientos faciales<span>✦</span>Depilación<span>✦</span></div></div>
+
+<section class="intro"><div class="wrap">
+ <div class="eyebrow">Quiénes somos</div>
+ <p id="scrub">Somos un centro de belleza y estética en Toledo donde cada detalle importa: manos cuidadas, miradas con carácter y tratamientos hechos por profesionales cualificadas.</p>
+</div></section>
+
+<section class="hs" id="nailart"><div class="pin">
+ <div class="wrap hd"><h2>Nail art <em>a mano</em></h2><p>Diseños pintados uno a uno: mariposas, flores, cristales y acabados que no se ven en ningún otro sitio.</p></div>
+ <div class="track" id="track">
+  <div class="card t"><img loading="lazy" src="https://manicuratoledo.es/web/image/2544-aac72593/image00039.jpeg" alt=""><span class="cap">Neón y glitter</span></div>
+  <div class="card w"><img loading="lazy" src="https://manicuratoledo.es/web/image/2545-df3ae4fc/image00034.jpeg" alt=""><span class="cap">Flores pintadas</span></div>
+  <div class="card t"><img loading="lazy" src="https://manicuratoledo.es/web/image/2546-241a758a/image00038.jpeg" alt=""><span class="cap">Mariposa y degradado</span></div>
+  <div class="card t"><img loading="lazy" src="https://manicuratoledo.es/web/image/2548-718c3f5a/image00037.jpeg" alt=""><span class="cap">Rosa floral</span></div>
+  <div class="card t"><img loading="lazy" src="https://manicuratoledo.es/web/image/2542-27381ca6/image00036.jpeg" alt=""><span class="cap">Colores vivos</span></div>
+  <div class="card w"><img loading="lazy" src="https://manicuratoledo.es/web/image/2587-869a1d20/image00041.jpeg" alt=""><span class="cap">Cristales y 3D</span></div>
+  <div class="card t"><img loading="lazy" src="https://manicuratoledo.es/web/image/2589-23e34d8b/image00020%281%29.jpeg" alt=""><span class="cap">Dorado</span></div>
+  <div class="card w"><img loading="lazy" src="https://manicuratoledo.es/web/image/2588-3d2aed0d/image00044.jpeg" alt=""><span class="cap">Francesa y oro</span></div>
+  <div class="card w"><img loading="lazy" src="https://manicuratoledo.es/web/image/2501-bac37eac/image00031.jpeg" alt=""><span class="cap">Mariposas azules</span></div>
+ </div>
+ <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
+</div></section>
+
+<section class="svc" id="servicios"><div class="wrap">
+ <div class="hd"><div><div class="eyebrow" style="margin-bottom:22px">Servicios</div><h2>Todo lo que <em>necesitas</em></h2></div><p>Pasa el cursor por cada servicio. Y si tienes dudas, te asesoramos por WhatsApp.</p></div>
+ <div class="row" data-img="https://manicuratoledo.es/web/image/2546-241a758a/image00038.jpeg"><span class="n">01</span><h3>Manicura</h3><p>Manicura clásica y manicura rusa, con acabado limpio y duradero.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row"><span class="n">02</span><h3>Pedicura</h3><p>Cuidado completo de pies, para estrenar sandalias todo el año.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row" data-img="https://manicuratoledo.es/web/image/2545-df3ae4fc/image00034.jpeg"><span class="n">03</span><h3>Nail art</h3><p>Diseños a mano alzada, cristales, mariposas, flores y 3D.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row" data-img="https://manicuratoledo.es/web/image/2589-23e34d8b/image00020%281%29.jpeg"><span class="n">04</span><h3>Uñas de gel y reconstrucción</h3><p>Alargamiento, refuerzo y reconstrucción con acabado natural.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row" data-img="https://manicuratoledo.es/web/image/533-0cefefc8/137269089_126703305946313_2293884898725038771_n.jpg"><span class="n">05</span><h3>Pestañas</h3><p>Lash lifting y extensiones clásicas y de volumen ruso.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row" data-img="https://manicuratoledo.es/web/image/530-fd78afbd/Microshading.jpg"><span class="n">06</span><h3>Microblading y microshading</h3><p>Cejas definidas y naturales con técnica de micropigmentación.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row" data-img="https://manicuratoledo.es/web/image/2594-5caa4355/image00047.jpeg"><span class="n">07</span><h3>Micropigmentación</h3><p>Labios y reconstrucción de areola, de la mano de nuestra fundadora.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row"><span class="n">08</span><h3>Tratamientos faciales</h3><p>Limpiezas y tratamientos personalizados según tu piel.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row"><span class="n">09</span><h3>Depilación</h3><p>Cera fría y cera caliente, con láser avanzado facial y corporal.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+ <div class="row"><span class="n">10</span><h3>Tatuajes y carbón</h3><p>Eliminación de tatuajes y manchas, y tratamientos con carbón.</p><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</div></section>
+<div id="peek"><img alt="" src=""></div>
+
+<section class="lash"><div class="wrap">
+ <div class="rv">
+  <div class="eyebrow" style="margin-bottom:26px">Pestañas, cejas y labios</div>
+  <h2>Una mirada <em>que habla</em></h2>
+  <p>Extensiones de pestañas, lash lifting, cejas con microblading y microshading, y labios con micropigmentación. Resultados naturales, trabajados con calma y precisión.</p>
+  <ul><li>Extensiones clásicas y volumen ruso</li><li>Lash lifting</li><li>Microblading y microshading</li><li>Micropigmentación de labios</li></ul>
+  <a class="btn ac" href="https://wa.link/w6xyqp">Pedir cita <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div>
+ <div class="mos">
+  <div class="m1"><img data-p="0.06" src="https://manicuratoledo.es/web/image/533-0cefefc8/137269089_126703305946313_2293884898725038771_n.jpg" alt="Pestañas de volumen"></div>
+  <div class="m2"><img data-p="-0.05" src="https://manicuratoledo.es/web/image/2593-5f42872f/image00046.jpeg" alt="Cejas"></div>
+  <div class="m3"><img data-p="0.04" src="https://manicuratoledo.es/web/image/527-c9120803/Pesta%C3%B1as%202.jpg" alt="Aplicación de pestañas"></div>
+  <div class="m4"><img data-p="-0.06" src="https://manicuratoledo.es/web/image/2594-5caa4355/image00047.jpeg" alt="Labios"></div>
+ </div>
+</div></section>
+
+<section class="proc"><div class="wrap">
+ <div class="ph rv"><div class="p1"><img loading="lazy" src="https://manicuratoledo.es/web/image/2590-68d00fc0/EKA03173%281%29.jpg" alt="Manicura en proceso"></div><div class="p2"><img loading="lazy" src="https://manicuratoledo.es/web/image/2591-e59abe94/EKA03201%20-%20copia.jpg" alt="Esmaltado"></div></div>
+ <div class="rv">
+  <div class="eyebrow" style="margin-bottom:26px">El trabajo bien hecho</div>
+  <h2>Cuidado <em>en cada paso</em></h2>
+  <p>Higiene, buenos productos y manos expertas. Trabajamos con marcas de referencia y con un equipo formado para cada técnica.</p>
+  <div class="stats"><div><b>10</b><span>servicios<br>de belleza</span></div><div><b>3</b><span>profesionales<br>especialistas</span></div><div><b>6</b><span>marcas<br>profesionales</span></div></div>
+ </div>
+</div></section>
+
+<section class="team" id="equipo"><div class="wrap">
+ <div class="hd rv"><div class="eyebrow" style="margin-bottom:22px">El equipo</div><h2>Manos <em>expertas</em></h2></div>
+ <div class="tg">
+  <div class="tc rv"><div class="mono">L</div><h3>Liliia</h3><small>Fundadora</small><p>Especialista en microblading, microshading y reconstrucción de areola.</p></div>
+  <div class="tc rv"><div class="mono">Y</div><h3>Yuliia</h3><small>Top Master</small><p>Manicura rusa, lash lifting y extensiones de pestañas clásicas y de volumen ruso.</p></div>
+  <div class="tc rv"><div class="mono">S</div><h3>Sara</h3><small>Top Master</small><p>Manicurista y esteticista, con tratamientos láser faciales y corporales avanzados.</p></div>
+ </div>
+</div></section>
+
+<section class="acad" id="cursos"><div class="wrap">
+ <div class="ab rv">
+  <div><div class="eyebrow" style="color:#fff;margin-bottom:24px">Academy &amp; Studio</div><h2>Aprende con <em>quien lo hace</em></h2><p>Cursos de formación para quienes quieren dedicarse a la belleza, impartidos en el propio estudio.</p></div>
+  <a class="btn" href="https://manicuratoledo.es/cursos">Ver cursos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div>
+ <div class="brands"><small>Trabajamos con</small><span>Magnetic</span><span>Kodi</span><span>Swarovski</span><span>Koto</span><span>Creative Nail Design</span><span>Naomi</span></div>
+</div></section>
+
+<section class="ct" id="contacto"><div class="wrap">
+ <div class="eyebrow" style="color:var(--ac);margin-bottom:30px">Contacto</div>
+ <div class="big">Reserva<br>tu <em>cita</em></div>
+ <div class="cg">
+  <div><h4>WhatsApp</h4><a href="https://wa.link/w6xyqp">+34 676 244 948</a></div>
+  <div><h4>Teléfono</h4><a href="tel:+34925489773">925 489 773</a></div>
+  <div><h4>Horario</h4><p>L a V · 10:00 a 14:00 y 15:00 a 20:00<br>Sábados · 10:00 a 14:00</p></div>
+  <div><h4>Redes</h4><a href="https://www.instagram.com/manicura_toledo/">Instagram · manicura_toledo</a><a href="https://www.instagram.com/royal_urban_stetic">Royal Urban Stetic</a></div>
+ </div>
+ <div class="cta2"><a class="btn" href="https://wa.link/w6xyqp">Escríbenos por WhatsApp</a><a class="btn ghost" href="tel:+34925489773">Llamar ahora</a></div>
+ <footer><span>Manicura Toledo · Toledo</span><span>Propuesta de diseño de ejemplo · Bedigy</span></footer>
+</div></section>
+
+<div class="dock" id="dock"><span>Elige tu esmalte</span>
+ <button style="--c:#14b8ae" class="on" data-c="#14b8ae" data-d="#0b7f78" aria-label="Turquesa"></button>
+ <button style="--c:#e0357f" data-c="#e0357f" data-d="#a81857" aria-label="Fucsia"></button>
+ <button style="--c:#2f6fd6" data-c="#2f6fd6" data-d="#1b4aa0" aria-label="Azul mariposa"></button>
+ <button style="--c:#c9a24a" data-c="#c9a24a" data-d="#8d6c1c" aria-label="Oro"></button>
+ <button style="--c:#ff6f59" data-c="#ff6f59" data-d="#c4412c" aria-label="Coral"></button>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const mob=()=>innerWidth<=900;
+/* preloader */
+const pre=$('#pre');
+requestAnimationFrame(()=>pre.classList.add('in'));
+setTimeout(()=>{pre.classList.add('go');document.body.classList.add('ready')},1300);
+setTimeout(()=>pre.classList.add('done'),2600);
+/* marquee duplicate */
+const mq=$('#mq');mq.innerHTML+=mq.innerHTML;
+/* scrub words */
+const sc=$('#scrub');const words=sc.textContent.split(' ');
+sc.innerHTML=words.map(w=>'<span>'+w+'</span>').join(' ');
+const ws=$$('#scrub span');
+/* reveal */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
+/* swatches */
+$$('#dock button').forEach(b=>b.addEventListener('click',()=>{
+ document.documentElement.style.setProperty('--ac',b.dataset.c);
+ document.documentElement.style.setProperty('--ac-d',b.dataset.d);
+ $$('#dock button').forEach(x=>x.classList.toggle('on',x===b));
+}));
+/* hover image */
+const peek=$('#peek'),pi=peek.querySelector('img');let px=0,py=0,tx=0,ty=0;
+$$('.row').forEach(r=>{
+ r.addEventListener('mouseenter',()=>{if(r.dataset.img){pi.src=r.dataset.img;peek.classList.add('on')}});
+ r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+ r.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+});
+/* horizontal pin */
+const hs=$('.hs'),track=$('#track'),prog=$('#prog');
+function size(){ if(mob()){hs.style.height='';return}
+ hs.style.height=(track.scrollWidth-innerWidth+innerHeight*1.05)+'px'}
+addEventListener('resize',size);addEventListener('load',size);size();
+/* loop */
+const nav=$('#nav'),bar=$('#bar'),hero=$('#heroimg');
+function tick(){
+ const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+ bar.style.transform='scaleX('+(H>0?y/H:0)+')';
+ nav.classList.toggle('s',y>40);
+ if(y<innerHeight*1.2)hero.style.transform='translateY('+(-y*.08)+'px) scale(1.02)';
+ // scrub
+ const r=sc.getBoundingClientRect();
+ const p=cl((innerHeight*.82-r.top)/(innerHeight*.55+r.height),0,1);
+ const n=Math.round(p*ws.length*1.05);
+ ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+ // pin
+ if(!mob()){
+  const hr=hs.getBoundingClientRect();
+  const t=cl(-hr.top/(hs.offsetHeight-innerHeight),0,1);
+  const mx=track.scrollWidth-innerWidth;
+  track.style.transform='translateX('+(-mx*t)+'px)';
+  prog.style.transform='scaleX('+t+')';
+ }
+ // parallax imgs
+ $$('[data-p]').forEach(im=>{const b=im.parentElement.getBoundingClientRect();
+  const c=(b.top+b.height/2-innerHeight/2);im.style.transform='translateY('+(-c*parseFloat(im.dataset.p)-30)+'px)'});
+ // peek follow
+ px+=(tx-px)*.18;py+=(ty-py)*.18;
+ peek.style.transform='translate('+(px+30)+'px,'+(py-150)+'px) scale('+(peek.classList.contains('on')?1:.6)+')';
+ requestAnimationFrame(tick);
+}
+tick();
+})();
+</script>
+</body>
+</html>
