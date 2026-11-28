@@ -300,6 +300,43 @@ h1 em,h2 em{font-style:italic;font-weight:400}
 .ct{background:radial-gradient(900px 600px at 90% 20%,#1d5144,transparent 65%),var(--deep2)}.ct:before{display:none}
 .ct .mapbg{left:-10%;top:0;width:60%;height:100%;opacity:.22}
 @media(max-width:980px){.hero{grid-template-columns:1fr;padding-top:130px}.docw{justify-self:start;margin:10px 20px 20px 0}.hero .mapbg{width:100%;right:0}}
+
+.tool .th{display:grid;grid-template-columns:1fr auto;gap:20px 50px;align-items:end;margin-bottom:34px}
+.tool .th h2{margin-top:20px}.tool .th .lead{max-width:44ch;font-size:16px}
+.app{border-radius:28px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.2);box-shadow:0 50px 100px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.ab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.14);background:rgba(4,16,13,.35)}
+.abl{display:flex;align-items:center;gap:12px}.abm{width:30px;height:30px;border-radius:9px;background:var(--lime);color:var(--deep);display:grid;place-items:center;font:600 15px var(--d);font-style:italic}
+.abl b{font:600 16px var(--d)}.abl em{font:500 10.5px var(--m);letter-spacing:.12em;text-transform:uppercase;font-style:normal;opacity:.6;padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.abr{display:flex;gap:8px}
+.ghost{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 16px;font:500 12.5px var(--b);cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.ghost:hover:not(:disabled){background:#fff;color:var(--deep)}.ghost:disabled{opacity:.3;cursor:default}
+.ag{display:grid;grid-template-columns:230px 1fr 340px;min-height:430px}
+.an{padding:18px 14px;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px;background:rgba(4,16,13,.2)}
+.st{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent;background:none;color:#fff;cursor:pointer;transition:background .25s,border-color .25s}
+.st:hover{background:rgba(255,255,255,.07)}.st.act{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.sn{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font:600 12px var(--m)}
+.st.ok .sn{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.sl small{display:block;font:500 10px var(--m);letter-spacing:.1em;text-transform:uppercase;opacity:.6}.sl b{font:500 13.5px var(--b);display:block;line-height:1.25}
+.aq{padding:30px 32px;display:flex;flex-direction:column;gap:16px}
+.aq .mono{opacity:.65}.aq h3{font-size:clamp(24px,2.5vw,34px)}
+.ao{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.oc{display:flex;align-items:center;gap:12px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:500 15px/1.25 var(--b);cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.oc i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);position:relative}
+.oc:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.oc.sel{background:rgba(205,235,139,.18);border-color:var(--lime)}.oc.sel i{border-color:var(--lime)}.oc.sel i:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--lime)}
+.ar{padding:24px 22px;border-left:1px solid rgba(255,255,255,.12);background:rgba(4,16,13,.3);display:flex;flex-direction:column;gap:16px}
+.rh{display:flex;align-items:center;gap:14px}.rh b{font:600 24px var(--d);display:block;line-height:1}.rh small{font:500 10px var(--m);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.ring{width:58px;height:58px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5}.rb{stroke:rgba(255,255,255,.15)}.rf{stroke:var(--lime);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+.mc{display:grid;gap:8px}
+.mcd{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);opacity:.6;transition:all .4s}
+.mcd.on{opacity:1;background:rgba(205,235,139,.12);border-color:rgba(205,235,139,.45)}
+.mcd .mn{font:600 11px var(--m);color:var(--lime)}.mcd b{font:600 14.5px/1.2 var(--d);display:block}.mcd small{font-size:12px;opacity:.72;line-height:1.35;display:block;margin-top:2px}
+.mcd em{font-style:normal;font:700 9.5px var(--m);letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);white-space:nowrap}.mcd.on em{background:var(--lime);color:var(--deep)}
+.xs{display:flex;flex-wrap:wrap;gap:6px}.xs span{font:500 11.5px var(--b);padding:6px 11px;border-radius:999px;border:1px dashed rgba(205,235,139,.6);color:var(--lime)}
+.af{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 20px;border-top:1px solid rgba(255,255,255,.14);background:rgba(4,16,13,.35)}
+.af p{font:500 11.5px/1.5 var(--m);opacity:.55;max-width:60ch}.afb{display:flex;gap:8px;align-items:center}
+.afb .btn{padding:13px 22px;font-size:14px}.afb .btn:disabled{opacity:.35;cursor:default;box-shadow:none;background:var(--lime)}
+@media(max-width:1020px){.ag{grid-template-columns:1fr}.an{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.st{min-width:150px}.ar{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.ao{grid-template-columns:1fr}.tool .th{grid-template-columns:1fr}.af{flex-direction:column;align-items:stretch}.afb{flex-wrap:wrap}}
 </style></head><body>
 <div id="bar"></div><div class="cur" id="cur"></div>
 <div class="pre" id="pre"><div><div class="lg">fundrep <b>spain.</b></div><div class="cnt"><span id="cnt">0</span> %</div></div></div>
@@ -381,17 +418,14 @@ h1 em,h2 em{font-style:italic;font-weight:400}
  <div class="wrap"><div class="prog"><i id="mprog"></i></div></div>
 </div></section>
 
-<section class="tool" id="tool">
- <div class="wrap tg">
-  <div>
-   <div class="eyebrow"><span data-es="Herramienta gratuita">Free tool</span></div>
-   <h2><span data-es="¿Qué aplica <em>a su fondo?</em>">What applies <em>to your fund?</em></span></h2>
-   <p class="lead"><span data-es="Cuatro preguntas, treinta segundos. Obtiene las líneas a revisar en España y una solicitud de propuesta ya rellenada.">Four questions, thirty seconds. You get the workstreams to review in Spain and a proposal request already filled in.</span></p>
-   <p class="tnote"><span data-es="Solo orientativo. No es asesoramiento jurídico ni determina sus obligaciones; eso requiere un análisis caso por caso.">Orientative only. It is not legal advice and does not decide your obligations; that needs a case-by-case review.</span></p>
-  </div>
-  <div class="chk glass" id="chk" aria-live="polite"></div>
+<section class="tool" id="tool"><div class="wrap">
+ <div class="th">
+  <div><div class="eyebrow"><span data-es="Herramienta gratuita">Free tool</span></div>
+  <h2><span data-es="¿Qué aplica <em>a su fondo?</em>">What applies <em>to your fund?</em></span></h2></div>
+  <p class="lead"><span data-es="Cuatro respuestas y obtiene las líneas a revisar en España, con una solicitud de propuesta ya rellenada.">Four answers and you get the workstreams to review in Spain, plus a proposal request already filled in.</span></p>
  </div>
-</section>
+ <div class="app" id="app" aria-live="polite"></div>
+</div></section>
 
 <section class="one"><div class="wrap">
  <div>
@@ -549,42 +583,63 @@ var Q=[
  {k:'dom',t:['Where is it domiciled?','¿Dónde está domiciliado?'],o:[['LU','Luxembourg','Luxemburgo'],['IE','Ireland','Irlanda'],['FR','France','Francia'],['DE','Germany','Alemania'],['OT','Other','Otro']]},
  {k:'st',t:['Where do you stand in Spain?','¿En qué punto está en España?'],o:[['new','Not marketed yet','Aún no comercializa'],['rep','Marketed, representative in place','Comercializado, con representante'],['chg','Marketed, want to change provider','Comercializado, quiere cambiar de proveedor'],['nk','Not sure','No estoy seguro']]},
  {k:'n',t:['How many funds or sub-funds?','¿Cuántos fondos o compartimentos?'],o:[['1','One','Uno'],['few','2 to 5','De 2 a 5'],['many','More than 5','Más de 5']]}];
-var ans={},step=0,chk=$('#chk');
+var ans={},qi=0,app=$('#app'),copied=false;
 function T(a){return a[lang==='es'?1:0]}
-function renderTool(){
- var h='',i;
- if(step<Q.length){var q=Q[step];
-  h+='<div class="top"><span>'+T(['Scope check','Comprobador'])+' · '+(step+1)+'/4</span><div class="dots">';
-  for(i=0;i<4;i++)h+='<i class="'+(i<=step?'on':'')+'"></i>';
-  h+='</div></div><h3>'+T(q.t)+'</h3><div class="ops">';
-  q.o.forEach(function(o){h+='<button type="button" class="op" data-v="'+o[0]+'">'+(lang==='es'?o[2]:o[1])+'</button>'});
-  h+='</div>';if(step>0)h+='<button type="button" class="back" id="bk">← '+T(['Back','Atrás'])+'</button>';
- }else{
-  var st=ans.st,f=[];
-  var feeD={new:['Review before you start marketing in Spain.','Revisar antes de empezar a comercializar en España.'],rep:['Check the current representation and its terms.','Comprobar la representación vigente y sus condiciones.'],chg:['Plan the handover from your current representative.','Planificar el traspaso desde su representante actual.'],nk:['Confirm what is in place today.','Confirmar qué hay vigente hoy.']};
-  var tag=['To review','A revisar'];
-  f.push([T(['CNMV fee representation','Representación de tasas CNMV']),T(feeD[st]),T(tag)]);
-  f.push([T(['Statistical representative','Representante estadístico']),T(['Check whether the regime for your vehicle requires one.','Comprobar si el régimen de su vehículo lo exige.']),T(tag)]);
-  f.push([T(['A01 reporting','Reporting A01']),T(['Confirm who files and how it is delegated.','Confirmar quién presenta y cómo se delega.']),T(tag)]);
-  if(ans.dom==='OT')f.push([T(['Jurisdiction check','Revisión de jurisdicción']),T(['We confirm the regime for your domicile first.','Confirmamos primero el régimen de su domicilio.']),T(['First','Primero'])]);
-  if(ans.n==='many'||ans.type==='MC')f.push([T(['One mandate, several funds','Un mandato, varios fondos']),T(['Priced per sponsor or ManCo plus vehicles.','Presupuesto por promotor o ManCo más vehículos.']),T(['Option','Opción'])]);
-  h+='<div class="top"><span>'+T(['Your result','Su resultado'])+'</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h3>'+T(['Lines to review in Spain','Líneas a revisar en España'])+'</h3><div class="res">';
-  f.forEach(function(x,j){h+='<div class="it" style="animation-delay:'+(j*.12)+'s"><span class="n">0'+(j+1)+'</span><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><em>'+x[2]+'</em></div>'});
-  h+='</div><div class="ops"><button type="button" class="btn" id="go">'+T(['Request a proposal with this result','Pedir propuesta con este resultado'])+'</button><button type="button" class="back" id="rs" style="margin:0 0 0 8px">↺ '+T(['Start again','Empezar de nuevo'])+'</button></div>';
- }
- chk.innerHTML=h;
+var SN=[['Vehicle','Vehículo'],['Domicile','Domicilio'],['Status in Spain','Situación en España'],['Funds','Fondos']];
+function lab(i){var q=Q[i],v=ans[q.k];if(v===undefined)return null;for(var j=0;j<q.o.length;j++)if(q.o[j][0]===v)return lang==='es'?q.o[j][2]:q.o[j][1];return v}
+function doneN(){return Q.filter(function(q){return ans[q.k]!==undefined}).length}
+function results(){
+ var P=T(['Pending','Pendiente']),R=T(['To review','A revisar']);
+ var feeD={new:['Review before you start marketing in Spain.','Revisar antes de empezar a comercializar en España.'],rep:['Check the current representation and its terms.','Comprobar la representación vigente y sus condiciones.'],chg:['Plan the handover from your current representative.','Planificar el traspaso desde su representante actual.'],nk:['Confirm what is in place today.','Confirmar qué hay vigente hoy.']};
+ var m=[
+  {n:T(['CNMV fee representation','Representación de tasas CNMV']),ok:!!ans.st,d:ans.st?T(feeD[ans.st]):T(['Needs your status in Spain.','Necesita su situación en España.'])},
+  {n:T(['Statistical representative','Representante estadístico']),ok:!!ans.type,d:ans.type?T(['Check whether the regime for your vehicle requires one.','Comprobar si el régimen de su vehículo lo exige.']):T(['Needs your vehicle type.','Necesita el tipo de vehículo.'])},
+  {n:T(['A01 reporting','Reporting A01']),ok:!!ans.type,d:ans.type?T(['Confirm who files and how it is delegated.','Confirmar quién presenta y cómo se delega.']):T(['Needs your vehicle type.','Necesita el tipo de vehículo.'])}];
+ m.forEach(function(x){x.s=x.ok?R:P});
+ var x=[];
+ if(ans.dom==='OT')x.push(T(['Jurisdiction check first','Primero, revisión de jurisdicción']));
+ if(ans.n==='many'||ans.type==='MC')x.push(T(['One mandate, several funds','Un mandato, varios fondos']));
+ if(ans.st==='chg')x.push(T(['Representative handover','Traspaso de representante']));
+ return {m:m,x:x};
 }
-chk.addEventListener('click',function(e){
- var b=e.target.closest('button');if(!b)return;
- if(b.classList.contains('op')){ans[Q[step].k]=b.dataset.v;step++;renderTool()}
- else if(b.id==='bk'){step--;renderTool()}
- else if(b.id==='rs'){ans={};step=0;renderTool()}
+function summary(){
+ var r=results(),t=T(['FundRep Spain · Scope check (orientative)','FundRep Spain · Comprobador de alcance (orientativo)'])+'\n';
+ for(var i=0;i<4;i++)t+='- '+T(SN[i])+': '+(lab(i)||'-')+'\n';
+ t+='\n'+T(['Lines to review in Spain:','Líneas a revisar en España:'])+'\n';
+ r.m.forEach(function(m){if(m.ok)t+='- '+m.n+': '+m.d+'\n'});
+ r.x.forEach(function(x){t+='- '+x+'\n'});
+ return t+'\n'+T(['Orientative only; not legal advice.','Solo orientativo; no es asesoramiento jurídico.']);
+}
+function renderTool(){
+ var q=Q[qi],r=results(),n=doneN(),C=2*Math.PI*26,i,h='';
+ h+='<div class="ab"><div class="abl"><span class="abm">fr</span><b>Scope Check</b><em>'+T(['Orientative · v1','Orientativo · v1'])+'</em></div><div class="abr"><button type="button" class="ghost" id="rs">↺ '+T(['Restart','Reiniciar'])+'</button><button type="button" class="ghost" id="cp">'+(copied?T(['Copied ✓','Copiado ✓']):T(['Copy summary','Copiar resumen']))+'</button></div></div>';
+ h+='<div class="ag"><ol class="an">';
+ for(i=0;i<4;i++){var l=lab(i);h+='<li><button type="button" class="st'+(i===qi?' act':'')+(l?' ok':'')+'" data-s="'+i+'"><span class="sn">'+(l?'✓':(i+1))+'</span><span class="sl"><small>'+T(SN[i])+'</small><b>'+(l||'—')+'</b></span></button></li>'}
+ h+='</ol><div class="aq"><div class="mono">'+T(['Step','Paso'])+' '+(qi+1)+' / 4</div><h3>'+T(q.t)+'</h3><div class="ao">';
+ q.o.forEach(function(o){h+='<button type="button" class="oc'+(ans[q.k]===o[0]?' sel':'')+'" data-v="'+o[0]+'"><i></i><span>'+(lang==='es'?o[2]:o[1])+'</span></button>'});
+ h+='</div></div><div class="ar"><div class="rh"><svg viewBox="0 0 64 64" class="ring"><circle cx="32" cy="32" r="26" class="rb"/><circle cx="32" cy="32" r="26" class="rf" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-n/4)).toFixed(1)+'"/></svg><div><b>'+n+'/4</b><small>'+T(['answers','respuestas'])+'</small></div></div><div class="mc">';
+ r.m.forEach(function(m,k){h+='<div class="mcd'+(m.ok?' on':'')+'"><span class="mn">0'+(k+1)+'</span><div><b>'+m.n+'</b><small>'+m.d+'</small></div><em>'+m.s+'</em></div>'});
+ h+='</div>';
+ if(r.x.length){h+='<div class="xs">';r.x.forEach(function(x){h+='<span>+ '+x+'</span>'});h+='</div>'}
+ h+='</div></div><div class="af"><p>'+T(['Orientative only. Not legal advice; your obligations need a case-by-case review.','Solo orientativo. No es asesoramiento jurídico; sus obligaciones requieren un análisis caso por caso.'])+'</p><div class="afb">';
+ h+='<button type="button" class="ghost" id="pv"'+(qi===0?' disabled':'')+'>←</button><button type="button" class="ghost" id="nx"'+(qi===3?' disabled':'')+'>→</button>';
+ h+='<button type="button" class="btn" id="go"'+(n<4?' disabled':'')+'>'+T(['Request a proposal with this result','Pedir propuesta con este resultado'])+'</button></div></div>';
+ app.innerHTML=h;
+}
+app.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.classList.contains('oc')){ans[Q[qi].k]=b.dataset.v;var nx=-1,i;for(i=qi+1;i<4;i++)if(ans[Q[i].k]===undefined){nx=i;break}if(nx<0)for(i=0;i<4;i++)if(ans[Q[i].k]===undefined){nx=i;break}qi=nx>=0?nx:Math.min(qi+1,3);renderTool()}
+ else if(b.classList.contains('st')){qi=+b.dataset.s;renderTool()}
+ else if(b.id==='pv'){qi--;renderTool()}
+ else if(b.id==='nx'){qi++;renderTool()}
+ else if(b.id==='rs'){ans={};qi=0;renderTool()}
+ else if(b.id==='cp'){try{navigator.clipboard.writeText(summary())}catch(er){}copied=true;renderTool();setTimeout(function(){copied=false;renderTool()},1600)}
  else if(b.id==='go'){
   var map={UCITS:'UCITS',AIF:'AIF',MC:'OT',NK:'OT'};
   $('#ft').value=map[ans.type]||'';$('#fj').value=ans.dom;$('#fs').value=ans.st;
   $('#fnn').value={'1':'1',few:'2-5',many:'>5'}[ans.n];
   $$('input[name=svc]').forEach(function(c){c.checked=(c.value!=='pw')});
-  $('#fm').value=(lang==='es'?'Resultado del comprobador: ':'Scope check result: ')+ans.type+' / '+ans.dom+' / '+ans.st+' / '+ans.n;
+  $('#fm').value=summary();
   $('#contact').scrollIntoView({behavior:'smooth'});
  }
 });
