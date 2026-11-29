@@ -406,13 +406,20 @@ html{scroll-padding-top:96px}
 .ft{position:relative;overflow:hidden;background:var(--deep2);color:#fff;padding:110px 0 36px;border-top:0}
 .ft-top{display:grid;grid-template-columns:1.05fr 1.2fr;gap:70px;align-items:start}
 .ft-cta h2{font-size:clamp(32px,3.6vw,52px);margin:22px 0 30px;max-width:15ch}
-.ft-cols{display:grid;grid-template-columns:repeat(4,auto);gap:34px 40px;justify-content:space-between}
+.ft-cols{display:grid;grid-template-columns:repeat(3,auto);gap:34px 44px;justify-content:space-between}
 .ft-cols h4{font:600 11.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
 .ft-cols a,.ft-cols span{display:block;font-size:15px;line-height:1.35;margin-bottom:12px;opacity:.82;transition:opacity .25s,transform .25s}
 .ft-cols a{position:relative;width:max-content;max-width:100%}
 .ft-cols a:hover{opacity:1;transform:translateX(4px);color:var(--lime)}
 .ft-word{font:500 clamp(70px,17vw,270px)/.9 var(--d);letter-spacing:-.05em;white-space:nowrap;margin:90px 0 10px;text-align:center;color:transparent;background:linear-gradient(180deg,rgba(240,215,154,.5),rgba(240,215,154,.03) 85%);-webkit-background-clip:text;background-clip:text;user-select:none}
 .ft-word i{font-weight:400}
+.ft{background:var(--lime);color:#0c2a24;margin-top:-52px;border-radius:44px 44px 0 0;position:relative;z-index:3;padding-top:120px;box-shadow:0 -24px 60px rgba(0,0,0,.35)}
+.ft .eyebrow{color:#276B54}.ft-cta h2 em{color:#276B54}
+.ft .btn{background:#0c2a24;color:var(--lime)}
+.ft-cols h4{color:#276B54}.ft-cols a,.ft-cols span{opacity:.88}.ft-cols a:hover{color:#276B54}
+.ft-word{background:linear-gradient(180deg,rgba(12,42,36,.55),rgba(12,42,36,.06) 90%);-webkit-background-clip:text;background-clip:text}
+.ft-bot{border-top-color:rgba(12,42,36,.25)}.ft-bot p{opacity:.78}.ft-meta .ln{opacity:.9}.ft-meta small{opacity:.8}.ft-meta .ln a:hover{color:#276B54}
+.totop{border-color:rgba(12,42,36,.45)}.totop svg{stroke:#0c2a24}.totop:hover{background:#0c2a24}.totop:hover svg{stroke:var(--lime)}
 .ft-bot{border-top:1px solid rgba(255,255,255,.14);padding-top:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
 .ft-bot p{font-size:12.5px;line-height:1.65;opacity:.62;max-width:78ch}
 .ft-meta{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:flex-end;align-items:center}
@@ -671,6 +678,8 @@ html{scroll-padding-top:96px}
  <div class="ft-top">
   <div class="ft-cta"><div class="eyebrow"><span data-es="Siguiente paso">Next step</span></div><h2><span data-es="Revisemos qué aplica <em>a su fondo.</em>">Let's check what applies <em>to your fund.</em></span></h2><a class="btn mag" href="#tool"><span data-es="Iniciar el comprobador">Start the scope check</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <nav class="ft-cols" aria-label="Footer">
+   <div><h4><span data-es="Servicios">Services</span></h4><a href="#services"><span data-es="Representación de tasas CNMV">CNMV fee representation</span></a><a href="#services"><span data-es="Representante estadístico">Statistical representative</span></a><a href="#services"><span data-es="Reporting A01">A01 reporting</span></a></div>
+   <div><h4><span data-es="Normativa">Framework</span></h4><a href="https://internet.cnmv.es/portal/Legislacion/ModelosN/ModelosN?id=IICEX&amp;lang=es" target="_blank" rel="noopener"><span data-es="Modelos CNMV">CNMV forms</span></a><a href="https://www.boe.es/buscar/pdf/2014/BOE-A-2014-9895-consolidado.pdf" target="_blank" rel="noopener">Ley 16/2014</a><a href="https://www.cnmv.es/portal/gpage.aspx?id=LegIIC_B&amp;lang=es" target="_blank" rel="noopener">Circular 2/2017</a></div>
    <div><h4><span data-es="Contacto">Contact</span></h4><span>Madrid, <span data-es="España">Spain</span></span><span>English / Español</span><a href="#contact"><span data-es="Solicitar propuesta">Request a proposal</span></a></div>
   </nav>
  </div>
