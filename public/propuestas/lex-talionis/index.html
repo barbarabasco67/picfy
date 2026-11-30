@@ -374,6 +374,24 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 .ckr .na{font-size:.76rem;color:var(--mud)}
 @media(max-width:900px){.nl .wrap,.ckb{grid-template-columns:1fr}.nl-li{grid-template-columns:1fr}.nl-f{grid-template-columns:1fr}.nl-cov{width:min(240px,60%)}}
 
+
+.ckr{gap:1.1rem;position:relative;overflow:hidden}
+.ckr:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(136,80,248,.35),transparent 70%);pointer-events:none}
+.ckh{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ckseg{display:flex;gap:6px;flex:1;max-width:140px}.ckseg i{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .4s}.ckseg i.on{background:var(--vio2)}
+.ckrows{display:grid;gap:.55rem}
+.ckrow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:12px;border:1px solid rgba(166,123,255,.18);background:rgba(255,255,255,.03);transition:all .4s}
+.ckrow .ckn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;border:1px solid rgba(166,123,255,.4);color:var(--lav)}
+.ckrow .ckn svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ckrow .ckl{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mud);font-weight:700}
+.ckrow b{font-weight:500;font-size:.9rem;color:rgba(245,242,252,.45);text-align:right}
+.ckrow.cur{border-color:var(--vio2);background:rgba(136,80,248,.14)}
+.ckrow.on{border-color:rgba(166,123,255,.5);background:rgba(136,80,248,.18);animation:ckin .5s}
+.ckrow.on .ckn{background:var(--vio2);border-color:var(--vio2)}.ckrow.on b{color:#fff}
+@keyframes ckin{from{opacity:.4;transform:translateX(10px)}to{opacity:1;transform:none}}
+.ckhint{font-size:.9rem;color:var(--lav)}
+.ckv{border-top:1px solid rgba(166,123,255,.3);padding-top:1.1rem;animation:ckin .6s}
+.ckv h4{font-size:1.2rem;margin-bottom:.4rem}.ckv.ok h4{color:#fff}.ckv p{margin-bottom:.8rem}
 </style>
 <body>
 <div id="pre"><img src="logo.png" alt="Lex Talionis Abogados"><div class="ld"><i></i></div></div>
@@ -620,8 +638,9 @@ onS();
  ],A=[],box=q('#ckq'),res=q('#ckr'),bar=q('#ckbar'),bk=q('#ckback');
  if(!box)return;
  function wa(txt){return 'https://wa.me/34600872226?text='+encodeURIComponent(txt)}
- function result(){
-  var s=A[0],p=A[1],d=A[2],v=A[3],h,t,l=[],ok=true;
+ var LB=['Situación','Pagos','Deudas','Vivienda'];
+ function verdict(){
+  var s=A[0],p=A[1],d=A[2],v=A[3],h,t,l=[];
   if(s===2){h='Probablemente, otra vía';t='Las empresas y sociedades no siguen esta ley, sino el procedimiento concursal.';l=['Revisar si procede el concurso de acreedores','Estudiar la situación del autónomo o socio, si lo hubiera']}
   else if(p===2){h='Por ahora, quizá no es el momento';t='Si todavía puedes afrontar los pagos, suele haber otras opciones antes de acudir a esta ley.';l=['Revisar si hay cláusulas o intereses abusivos','Valorar una reunificación o negociación de deudas','Volver a comprobarlo si tu situación empeora']}
   else{h='Tu caso podría encajar';t='Con lo que nos cuentas, conviene un estudio previo para confirmarlo.';
@@ -631,13 +650,23 @@ onS();
    if(v===0)l.push('Estudiar cómo afecta la hipoteca a tu vivienda y al plan de pagos');
    if(v===1)l.push('Analizar el efecto sobre tu vivienda en propiedad');
    if(s===1)l.push('Separar las deudas personales de las de la actividad')}
-  res.innerHTML='<small>Resultado orientativo</small><h4>'+h+'</h4><p>'+t+'</p><ul>'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><a class="btn g" href="'+wa('Hola, he hecho el comprobador de la web y me gustaría consultar mi caso de segunda oportunidad.')+'" target="_blank" rel="noopener">Consulta gratuita por WhatsApp</a><div class="na">Es una orientación general, no asesoramiento jurídico.</div>'}
- function idle(){res.innerHTML='<small>Tu resultado</small><h4>Responde a las preguntas</h4><p>Al terminar verás si tu caso suele encajar y qué conviene revisar primero.</p><div class="na">Es una orientación general, no asesoramiento jurídico.</div>'}
- function draw(){var i=A.length;bar.style.width=(i/Q.length*100)+'%';bk.hidden=!i;
-  if(i>=Q.length){box.innerHTML='<small>Completado</small><h3>Gracias por responder</h3><div class="cko"><button type="button" id="ckre">Empezar de nuevo</button></div>';q('#ckre').onclick=function(){A=[];idle();draw()};result();return}
+  return {h:h,t:t,l:l,ok:(s!==2&&p!==2)}}
+ function wa(txt){return 'https://wa.me/34600872226?text='+encodeURIComponent(txt)}
+ function panel(){
+  var n=A.length,done=n>=Q.length,seg='',rows='';
+  for(var i=0;i<4;i++)seg+='<i class="'+(i<n?'on':'')+'"></i>';
+  for(var i=0;i<4;i++){var on=i<n;rows+='<div class="ckrow'+(on?' on':'')+(i===n&&!done?' cur':'')+'"><span class="ckn">'+(on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':(i+1))+'</span><span class="ckl">'+LB[i]+'</span><b>'+(on?Q[i].o[A[i]]:'—')+'</b></div>'}
+  var out='<div class="ckh"><small>Tu ficha</small><div class="ckseg">'+seg+'</div></div><div class="ckrows">'+rows+'</div>';
+  if(done){var r=verdict();
+   out+='<div class="ckv'+(r.ok?' ok':'')+'"><h4>'+r.h+'</h4><p>'+r.t+'</p><ul>'+r.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><a class="btn g" href="'+wa('Hola, he hecho el comprobador de la web y me gustaría consultar mi caso de segunda oportunidad.')+'" target="_blank" rel="noopener">Consulta gratuita por WhatsApp</a>'}
+  else out+='<p class="ckhint">'+(n?'Faltan '+(Q.length-n)+(Q.length-n>1?' preguntas':' pregunta')+' para ver tu resultado.':'Tu ficha se va completando según respondes.')+'</p>';
+  out+='<div class="na">Orientación general, no asesoramiento jurídico.</div>';
+  res.innerHTML=out}
+ function draw(){var i=A.length;bar.style.width=(i/Q.length*100)+'%';bk.hidden=!i;panel();
+  if(i>=Q.length){box.innerHTML='<small>Completado</small><h3>Gracias por responder</h3><div class="cko"><button type="button" id="ckre">Empezar de nuevo</button></div>';q('#ckre').onclick=function(){A=[];draw()};return}
   box.innerHTML='<small>Pregunta '+(i+1)+' de '+Q.length+'</small><h3>'+Q[i].t+'</h3><div class="cko">'+Q[i].o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>'}).join('')+'</div>';
   qa('#ckq .cko button').forEach(function(b){b.onclick=function(){A.push(+b.dataset.k);draw()}})}
- bk.onclick=function(){A.pop();idle();draw()};idle();draw();
+ bk.onclick=function(){A.pop();draw()};draw();
 })();
 </script>
 </body>
