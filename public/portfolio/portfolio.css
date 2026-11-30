@@ -167,7 +167,15 @@ main,footer,.nav{position:relative;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .chips li{font:600 .66rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--line);color:var(--gold2);transition:background .3s,color .3s}
 .chips li:hover{background:var(--gold);color:var(--bg)}
-.browsers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,34px)}
+.browsers{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 26px;margin:-10px 0 0;overscroll-behavior-x:contain}
+.browsers::-webkit-scrollbar{display:none}
+.browsers .bw{flex:none;width:clamp(270px,29vw,400px);scroll-snap-align:start}
+.car-ctl{display:flex;align-items:center;gap:18px;margin-top:6px}
+.car-bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.car-bar i{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--gold);transition:left .15s linear,width .3s}
+.car-b{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);color:var(--gold2);font-size:1.1rem;transition:background .3s,color .3s,border-color .3s}
+.car-b:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.car-b[disabled]{opacity:.3;pointer-events:none}
 .bw{display:flex;flex-direction:column;border:1px solid var(--line);background:#0d0c0b;transition:transform .6s var(--ease),border-color .4s,box-shadow .6s,opacity .9s var(--ease) var(--d,0s)}
 .bw:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 40px 70px -30px rgba(214,173,120,.35)}
 .bw-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#1b1917;border-bottom:1px solid var(--line)}
@@ -276,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.74rem;letter-s
   .two,.head.split,.app,.app.pcf,.vwide{grid-template-columns:1fr}
   .sticky-l{position:static}
   .app.pcf .app-vis{order:-1}
-  .browsers{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .browsers .bw{width:82vw}
   .masonry{columns:2 150px;column-gap:10px}.ph{margin-bottom:10px}
   .mdgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mdgrid::before{top:35%;height:30%}

@@ -231,12 +231,15 @@ export function portfolioPage() {
         <ul class="chips" data-r><li>Dominio y hosting</li><li>Diseño web</li><li>Contenido y textos</li><li>SEO y optimización</li><li>Mantenimiento</li></ul>
       </div>
     </div>
-    <div class="browsers">
+    <div class="bws" data-car>
+    <div class="browsers" data-track tabindex="0" aria-label="Webs realizadas, desliza para ver más">
       ${WEBS.map((w, i) => `<a class="bw" href="${w[3]}" target="_blank" rel="noopener" data-r style="--d:${i * 0.12}s" aria-label="Visitar ${w[2]}">
         <div class="bw-bar"><i></i><i></i><i></i><span>${w[2]}</span></div>
-        <div class="bw-v"><img src="${P}/ui/${w[4]}.webp?v=${v}" width="${D.ui[w[4]][0]}" height="${D.ui[w[4]][1]}" alt="Captura completa de la web de ${w[1]}" loading="lazy" decoding="async" style="--s:${[26, 30, 24][i]}s"></div>
+        <div class="bw-v"><img src="${P}/ui/${w[4]}.webp?v=${v}" width="${D.ui[w[4]][0]}" height="${D.ui[w[4]][1]}" alt="Captura completa de la web de ${w[1]}" loading="lazy" decoding="async" style="--s:${20 + ((i * 7) % 11)}s"></div>
         <div class="bw-meta"><b>${w[1]}</b><span>${w[5]}</span><em>Visitar web ↗</em></div>
       </a>`).join('')}
+    </div>
+    <div class="car-ctl" aria-hidden="false"><button type="button" class="car-b" data-prev aria-label="Webs anteriores">←</button><span class="car-bar"><i data-bar></i></span><button type="button" class="car-b" data-next aria-label="Webs siguientes">→</button></div>
     </div>
   </div>
 </section>

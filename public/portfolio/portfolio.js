@@ -228,3 +228,17 @@
   lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
 })();
+
+/* carrusel de webs */
+document.querySelectorAll('[data-car]').forEach((car) => {
+  const tr = car.querySelector('[data-track]'), bar = car.querySelector('[data-bar]'), pv = car.querySelector('[data-prev]'), nx = car.querySelector('[data-next]');
+  const upd = () => {
+    const max = tr.scrollWidth - tr.clientWidth, w = Math.max(12, tr.clientWidth / tr.scrollWidth * 100);
+    bar.style.width = w + '%'; bar.style.left = (max > 0 ? tr.scrollLeft / max * (100 - w) : 0) + '%';
+    pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft > max - 4;
+  };
+  const step = () => (tr.querySelector('.bw').offsetWidth + 24) * (innerWidth > 800 ? 2 : 1);
+  pv.addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
+  nx.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
+  tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+});
