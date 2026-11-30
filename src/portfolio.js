@@ -81,6 +81,7 @@ const SERVICES = [
 
 const WEBS = [
   ['krown', 'Krown Fitness', 'krownfitness.es', 'w-krown', 'Web corporativa de un gimnasio boutique, con centros, clases y promociones.'],
+  ['pintxo', 'Pintxopote', 'gastrobarpintxopote.com', 'w-pintxo', 'Web de un gastrobar con carta, galería y reservas online.'],
   ['bbi', 'Behind the Bench Institute', 'behindthebench.institute', 'w-bbi', 'Landing de venta de un curso bonificado para clubes de baloncesto.'],
   ['lashes', 'Lashes & Beauty', 'Propuesta de diseño', 'w-lashes', 'Web de un centro de estética, con tarifas y reserva por WhatsApp.'],
   ['jublan', 'Jublan Peluqueros', 'Propuesta de diseño', 'w-jublan', 'Web de una peluquería con más de 60 años y tres centros en Madrid.'],
