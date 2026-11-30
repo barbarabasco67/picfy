@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nogti Nails · Salón de manicura y pedicura en Ciudad Lineal, Madrid</title>
+<meta name="description" content="Manicura, pedicura y uñas de diseño en Ciudad Lineal (Madrid). Monta tu cita y reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0f0f10;--bg:#f3efe8;--pk:#ff2e93;--lil:#e6d8ff;--mut:#6d6a66;--ln:rgba(15,15,16,.14);--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Manrope',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}main{overflow-x:clip}
+body{background:var(--bg);color:var(--bk);font-family:var(--b);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1280px,91vw);margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:.95;letter-spacing:-.035em}
+h2{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+.mk{background:linear-gradient(transparent 58%,var(--pk) 58% 92%,transparent 92%);padding:0 .08em}
+.tag{display:inline-flex;gap:.6rem;align-items:center;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;border:1px solid var(--bk);padding:.45rem .9rem;border-radius:99px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pk)}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 1.7rem;border-radius:99px;font-weight:700;font-size:.95rem;transition:transform .25s,background .3s,color .3s;position:relative;overflow:hidden}
+.btn.k{background:var(--bk);color:var(--bg)}.btn.k:hover{background:var(--pk);color:#fff}
+.btn.o{border:1.5px solid var(--bk)}.btn.o:hover{background:var(--bk);color:var(--bg)}
+.btn.k:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}.btn.k:hover:before{transform:translateX(120%)}
+.btn svg{width:16px;height:16px;transition:transform .3s}.btn:hover svg{transform:translateX(4px)}
+/* pre */
+#pre{position:fixed;inset:0;z-index:1000;background:var(--bk);display:grid;place-items:center;color:var(--bg);transition:clip-path 1s .1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+#pre.out{clip-path:inset(0 0 100% 0)}
+#pre b{font-family:var(--d);font-weight:800;font-size:clamp(3.5rem,14vw,10rem);letter-spacing:-.05em;display:flex;overflow:hidden}
+#pre b i{font-style:normal;display:inline-block;transform:translateY(110%);animation:lt .8s cubic-bezier(.2,.8,.2,1) forwards}
+#pre b i:nth-child(1){animation-delay:.05s}#pre b i:nth-child(2){animation-delay:.12s}#pre b i:nth-child(3){animation-delay:.19s}#pre b i:nth-child(4){animation-delay:.26s}#pre b i:nth-child(5){animation-delay:.33s;color:var(--pk)}
+@keyframes lt{to{transform:none}}
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pk);z-index:950}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 0;transition:background .4s,padding .4s}
+header.s{background:rgba(243,239,232,.85);backdrop-filter:blur(14px);padding:.65rem 0;box-shadow:0 1px 0 var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{font-family:var(--d);font-weight:800;font-size:1.7rem;letter-spacing:-.05em}.logo i{font-style:normal;color:var(--pk)}
+nav{display:flex;gap:.4rem;background:#fff;padding:.35rem;border-radius:99px;box-shadow:0 0 0 1px var(--ln)}
+nav a{padding:.55rem 1.1rem;border-radius:99px;font-size:.88rem;font-weight:700;transition:.25s}nav a:hover{background:var(--bk);color:var(--bg)}
+.hb{display:none;width:46px;height:46px;border-radius:50%;background:var(--bk);place-items:center}.hb span{display:block;width:16px;height:1.5px;background:var(--bg);box-shadow:0 5px 0 var(--bg),0 -5px 0 var(--bg)}
+.mnav{position:fixed;inset:0;z-index:99;background:var(--bk);color:var(--bg);display:none;flex-direction:column;justify-content:center;gap:1rem;padding:2rem;font-family:var(--d);font-weight:800;font-size:3rem;letter-spacing:-.04em}.mnav.on{display:flex}
+/* hero */
+.hero{min-height:100svh;padding:8.5rem 0 3rem;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center;min-height:calc(100svh - 11rem)}
+.hero h1 .pd{font-style:normal;color:var(--pk)}.hero h1{font-size:clamp(2.6rem,7.4vw,7.6rem);margin:1.6rem 0 1.8rem}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 span>i{display:inline-block;font-style:normal;transform:translateY(108%) rotate(3deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+body.go .hero h1 span>i{transform:none}.hero h1 span:nth-child(2)>i{transition-delay:.1s}.hero h1 span:nth-child(3)>i{transition-delay:.2s}
+.hero p.l{max-width:44ch;font-size:1.1rem;color:var(--mut)}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.shp{display:flex;gap:.6rem;margin-top:2.6rem;align-items:flex-end}
+.shp svg{height:64px;width:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.shp svg:hover{transform:translateY(-12px) rotate(-6deg)}
+.col{position:relative;height:min(640px,70vh);min-height:460px}
+.col .p{position:absolute;border-radius:22px;overflow:hidden;background:var(--lil);box-shadow:0 30px 60px rgba(15,15,16,.2);clip-path:inset(100% 0 0 0 round 22px);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+body.go .col .p{clip-path:inset(0 0 0 0 round 22px)}
+.col .p img{width:100%;height:100%;object-fit:cover}
+.col .p1{width:62%;height:62%;left:0;top:4%;transform:rotate(-4deg);transition-delay:.3s}.col .p2{width:55%;height:50%;right:0;top:28%;transform:rotate(5deg);transition-delay:.5s;z-index:2}.col .p3{width:46%;height:36%;left:12%;bottom:0;transform:rotate(-2deg);transition-delay:.7s;z-index:3}
+.stk{position:absolute;right:-2%;top:-2%;z-index:4;width:120px;height:120px;border-radius:50%;background:var(--pk);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--d);font-weight:800;font-size:1rem;line-height:1;letter-spacing:-.02em;animation:sp 14s linear infinite;box-shadow:0 14px 30px rgba(255,46,147,.4)}
+.stk b{display:block;font-size:2rem}
+@keyframes sp{to{transform:rotate(1turn)}}
+/* marquee */
+.mq{background:var(--bk);color:var(--bg);overflow:hidden;padding:1.2rem 0;white-space:nowrap;transform:rotate(-1.2deg);margin:2rem -2vw;position:relative;z-index:5}
+.mq div{display:inline-flex;gap:2rem;animation:mq 30s linear infinite;font-family:var(--d);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;text-transform:uppercase}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px var(--bg)}
+.mq span:after{content:"✦";margin-left:2rem;color:var(--pk);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(5rem,10vw,9rem) 0;position:relative}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* calculadora */
+.cal{background:var(--lil)}
+.cal .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.cal h2{margin:1.4rem 0 1.2rem}.cal p.l{max-width:38ch;color:#4b4560}
+.tk{background:#fff;border-radius:28px;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 30px 70px rgba(70,40,120,.15)}
+.tk h4{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:1.4rem 0 .7rem}.tk h4:first-child{margin-top:0}
+.ch{display:flex;flex-wrap:wrap;gap:.5rem}
+.ch button{padding:.7rem 1rem;border:1.5px solid var(--ln);border-radius:14px;text-align:left;font-weight:700;font-size:.9rem;line-height:1.25;transition:.2s;background:#fff}
+.ch button small{display:block;font-weight:500;color:var(--mut);font-size:.76rem}
+.ch button:hover{border-color:var(--bk);transform:translateY(-2px)}
+.ch button.on{background:var(--bk);color:#fff;border-color:var(--bk)}.ch button.on small{color:rgba(255,255,255,.7)}
+.ttl{margin-top:1.6rem;padding-top:1.4rem;border-top:2px dashed var(--ln);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.ttl .n{font-family:var(--d);font-weight:800;font-size:3.6rem;letter-spacing:-.05em;line-height:1}.ttl .n small{font-size:1rem;letter-spacing:0;color:var(--mut);font-weight:600;margin-left:.3rem}
+.ttl .m{font-size:.9rem;color:var(--mut)}
+.tk .btn{margin-top:1.2rem;width:100%;justify-content:center}.tk .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+/* galeria */
+.gl{background:var(--bk);color:var(--bg);padding:0}
+.gl .pin{height:360vh;position:relative}
+.gl .sx{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2.4rem}
+.gl h2{padding:0 4.5vw}.gl h2 .mk{background:linear-gradient(transparent 58%,var(--pk) 58% 92%,transparent 92%)}
+.gl .tr{display:flex;gap:1.4rem;padding:0 4.5vw;will-change:transform}
+.gl .tr figure{flex:none;width:min(30vw,380px);aspect-ratio:.8;border-radius:22px;overflow:hidden;background:#232325;position:relative}
+.gl .tr figure:nth-child(even){transform:translateY(34px)}
+.gl .tr img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.gl .tr figure:hover img{transform:scale(1.06)}
+.gl figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--d);font-weight:800;font-size:1.1rem;color:#fff;mix-blend-mode:difference}
+.gl .hint{padding:0 4.5vw;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,239,232,.55)}
+/* servicios */
+.sv .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.sv .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.cd{background:#fff;border-radius:30px;padding:clamp(1.6rem,3vw,2.6rem);box-shadow:0 0 0 1px var(--ln);transition:transform .4s,box-shadow .4s}
+.cd:hover{box-shadow:0 30px 60px rgba(15,15,16,.12)}
+.cd h3{font-size:clamp(2.2rem,4vw,3.2rem);display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}.cd h3 svg{height:46px;width:auto}
+.cd ul{list-style:none}
+.cd li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:1rem 0;border-top:1px solid var(--ln);transition:padding .3s,background .3s}
+.cd li:hover{padding-left:.8rem}
+.cd li b{font-family:var(--d);font-weight:600;font-size:1.3rem;letter-spacing:-.02em}.cd li .pr{font-family:var(--d);font-weight:800;font-size:1.3rem}
+.cd li small{grid-column:1/3;color:var(--mut);font-size:.82rem}
+.cd .ex{margin-top:1rem;padding:1rem 1.2rem;background:var(--bg);border-radius:16px;font-size:.88rem;color:#4b4a47}
+.also{margin-top:1.6rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.also span{padding:.55rem 1rem;border-radius:99px;border:1.5px solid var(--bk);font-weight:700;font-size:.85rem}
+/* porque */
+.pq{background:#fff}
+.pq .g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border-top:1.5px solid var(--bk)}
+.pq .it{padding:2rem 1.8rem 2.4rem;border-bottom:1.5px solid var(--bk);border-right:1.5px solid var(--bk);transition:background .35s,color .35s}.pq .it:nth-child(3n){border-right:0}
+.pq .it:hover{background:var(--bk);color:var(--bg)}
+.pq .it i{font-family:var(--d);font-weight:800;font-style:normal;font-size:.9rem;color:var(--pk)}
+.pq .it h3{font-size:1.9rem;margin:2.2rem 0 .6rem;line-height:1}
+.pq .it p{font-size:.92rem;color:var(--mut)}.pq .it:hover p{color:rgba(243,239,232,.75)}
+/* reseñas */
+.rs .top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:1.2rem;background:var(--bk);color:var(--bg);padding:1.1rem 1.6rem;border-radius:99px}
+.score b{font-family:var(--d);font-weight:800;font-size:2.4rem;letter-spacing:-.04em;line-height:1}.score small{display:block;font-size:.78rem;color:rgba(243,239,232,.7)}
+.st{display:flex;gap:3px}.st svg{width:18px;height:18px;fill:var(--pk)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.rc{background:#fff;border-radius:26px;padding:1.8rem;box-shadow:0 0 0 1px var(--ln);display:flex;flex-direction:column;gap:1rem;will-change:transform;transition:box-shadow .4s}
+.rc:hover{box-shadow:0 30px 60px rgba(15,15,16,.14)}
+.rc p{font-family:var(--d);font-weight:600;font-size:1.45rem;line-height:1.15;letter-spacing:-.02em}.rc b{font-size:.84rem;color:var(--mut);margin-top:auto}
+/* faq + reserva */
+.fq{background:var(--lil)}
+.fq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem)}
+.fq details{border-bottom:1.5px solid var(--bk);padding:1.3rem 0}.fq details:first-child{border-top:1.5px solid var(--bk)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-family:var(--d);font-weight:600;font-size:1.4rem;letter-spacing:-.02em}
+.fq summary::-webkit-details-marker{display:none}.fq summary:after{content:"+";font-size:1.8rem;line-height:1;transition:transform .3s}.fq details[open] summary:after{transform:rotate(45deg)}
+.fq details p{margin-top:.8rem;color:#4b4560;max-width:56ch}
+.ct{background:var(--bk);color:var(--bg);border-radius:44px 44px 0 0}
+.ct .w{padding-top:1rem}
+.ct h2{font-size:clamp(3.4rem,12vw,11rem);line-height:.88;margin-bottom:2.6rem}.ct h2 i{font-style:normal;color:var(--pk)}
+.ct .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.4rem 0;border-top:1px solid rgba(243,239,232,.2)}
+.ct h4{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pk);margin-bottom:.9rem}.ct .gr a,.ct .gr span{display:block;margin-bottom:.4rem;font-size:1rem}.ct .gr a:hover{color:var(--pk)}
+.ct .fb{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0 2rem;border-top:1px solid rgba(243,239,232,.2);font-size:.8rem;color:rgba(243,239,232,.55)}
+.ct .cta{margin:0 0 2.4rem}.ct .btn.k{background:var(--pk);color:#fff}.ct .btn.k:hover{background:var(--bg);color:var(--bk)}.ct .btn.o{border-color:var(--bg)}.ct .btn.o:hover{background:var(--bg);color:var(--bk)}
+.wa{position:fixed;right:1.2rem;bottom:1.2rem;z-index:120;display:flex;align-items:center;gap:.7rem;background:var(--pk);color:#fff;padding:.9rem 1.3rem;border-radius:99px;font-weight:700;box-shadow:0 14px 34px rgba(255,46,147,.4);transition:transform .3s}.wa:hover{transform:translateY(-3px) rotate(-2deg)}.wa svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+/* cursor */
+#ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--pk);border-radius:50%;pointer-events:none;z-index:1100;opacity:0;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s}
+#ring.h{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,46,147,.16)}
+#dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--pk);pointer-events:none;z-index:1100;opacity:0}
+@media(max-width:980px){nav{display:none}.hb{display:grid}.hero .w,.cal .w,.fq .w,.sv .grid,.rg{grid-template-columns:1fr}.col{height:420px;min-height:0}.pq .g{grid-template-columns:1fr}.pq .it{border-right:0}.ct .gr{grid-template-columns:1fr 1fr}.gl .pin{height:auto}.gl .sx{position:relative;height:auto;padding:4rem 0}.gl .tr{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}.gl .tr figure{width:70vw;scroll-snap-align:center}.stk{width:92px;height:92px;font-size:.8rem}.stk b{font-size:1.5rem}#ring,#dot{display:none}}
+@media(max-width:560px){.ct .gr{grid-template-columns:1fr}.wa span{display:none}.wa{padding:1rem}.ttl .n{font-size:2.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><b><i>N</i><i>O</i><i>G</i><i>T</i><i>I</i></b></div>
+<div id="prog"></div><div id="ring"></div><div id="dot"></div>
+<header id="hd"><div class="w"><a class="logo" href="#top">NOGTI<i>.</i></a>
+<nav><a href="#cita">Arma tu cita</a><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
+<a class="btn k" href="#cita" style="padding:.8rem 1.4rem">Reservar</a><button class="hb" id="hb" aria-label="Menú"><span></span></button></div></header>
+<div class="mnav" id="mn"><a href="#cita">Arma tu cita</a><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></div>
+
+<main id="top">
+<section class="hero"><div class="w">
+<div><span class="tag">Ciudad Lineal · Madrid</span>
+<h1><span><i>Uñas que</i></span><span><i>hablan por ti<em class="pd">.</em></i></span></h1>
+<p class="l">Salón de manicura y pedicura en Ciudad Lineal, a un paso de Arturo Soria. Manicura, pedicura, gel, acrílico y diseños a tu medida.</p>
+<div class="cta"><a class="btn k" href="#cita">Arma tu cita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#trabajos">Ver trabajos</a></div>
+<div class="shp" aria-hidden="true">
+<svg viewBox="0 0 40 64"><path d="M4 64V26C4 10 12 0 20 0s16 10 16 26v38z" fill="#ff2e93"/></svg>
+<svg viewBox="0 0 40 64"><path d="M4 64V6h32v58z" rx="4" fill="#0f0f10"/></svg>
+<svg viewBox="0 0 40 64"><path d="M4 64V30L14 0h12l10 30v34z" fill="#e6d8ff"/></svg>
+<svg viewBox="0 0 40 64"><path d="M4 64V20L12 0h16l8 20v44z" fill="#ff2e93" opacity=".55"/></svg>
+<svg viewBox="0 0 40 64"><path d="M4 64V22C4 8 12 0 20 0s16 8 16 22v42z" fill="#0f0f10" opacity=".85"/></svg></div>
+</div>
+<div class="col"><div class="stk"><div><b>34</b>reseñas<br>en Google</div></div>
+<div class="p p1" data-px="-22"><img src="https://salon-nogtinails.com/wp-content/uploads/2024/10/NOGTI-1.jpg" alt="Trabajo de uñas Nogti Nails" onerror="this.style.display='none'"></div>
+<div class="p p2" data-px="26"><img src="https://salon-nogtinails.com/wp-content/uploads/2024/10/NOGTI-2.jpg" alt="Diseño de uñas" onerror="this.style.display='none'"></div>
+<div class="p p3" data-px="-12"><img src="https://salon-nogtinails.com/wp-content/uploads/2024/10/NOGTI-3.jpg" alt="Manicura" onerror="this.style.display='none'"></div></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section class="cal" id="cita"><div class="w">
+<div><span class="tag rv">Reserva fácil</span><h2 class="rv">Arma tu <span class="mk">cita</span></h2><p class="l rv">Elige tu manicura, tu pedicura y los extras. Calculamos el precio y la duración al momento y te abrimos WhatsApp con todo escrito.</p></div>
+<div class="tk rv" id="tk"></div>
+</div></section>
+
+<section class="gl" id="trabajos"><div class="pin" id="pin"><div class="sx">
+<h2>Últimos <span class="mk">trabajos</span></h2>
+<div class="tr" id="tr"></div><div class="hint">Desliza · Sigue el scroll →</div></div></div></section>
+
+<section class="sv" id="servicios"><div class="w">
+<div class="hd"><div><span class="tag rv">Carta</span><h2 class="rv" style="margin-top:1.4rem">Servicios y <span class="mk">precios</span></h2></div><p class="rv" style="max-width:36ch;color:var(--mut)">Precios y duraciones reales del salón. Las decoraciones se presupuestan según el diseño.</p></div>
+<div class="grid">
+<div class="cd rv"><h3>Manicura <svg viewBox="0 0 40 64"><path d="M4 64V22C4 8 12 0 20 0s16 8 16 22v42z" fill="#ff2e93"/></svg></h3><ul>
+<li><b>Esmaltado Express</b><span class="pr">12,50 €</span><small>30 min</small></li>
+<li><b>Manicura Fresh</b><span class="pr">17,50 €</span><small>30 min</small></li>
+<li><b>Manicura Premium</b><span class="pr">20,50 €</span><small>45 min · con refuerzo 25,50 €</small></li>
+<li><b>Manicura NOGTI</b><span class="pr">30 €</span><small>1 h · nuestro servicio más completo</small></li></ul>
+<div class="ex">Manicura francesa: +2 € (excepto en la NOGTI). Decoraciones aparte, según diseño.</div></div>
+<div class="cd rv"><h3>Pedicura <svg viewBox="0 0 40 64"><path d="M4 64V6h32v58z" fill="#0f0f10"/></svg></h3><ul>
+<li><b>Fast Pedi</b><span class="pr">12,50 €</span><small>30 min</small></li>
+<li><b>Pedi Express</b><span class="pr">17,50 €</span><small>30 min</small></li>
+<li><b>Pedicura SPA Estética</b><span class="pr">30 €</span><small>45 min</small></li>
+<li><b>Pedicura Podo Spa</b><span class="pr">35 €</span><small>1 h</small></li></ul>
+<div class="ex">Extras: patucos de hidratación (3–5 €) y masaje de 10 min (5 €).</div></div></div>
+<div class="also rv"><b>También hacemos:</b><span>Uñas de gel</span><span>Acrílicas</span><span>Esculpidas</span><span>Baby boomer</span><span>Esmaltado permanente</span></div>
+</div></section>
+
+<section class="pq"><div class="w"><span class="tag rv">¿Por qué Nogti?</span><h2 class="rv" style="margin-top:1.4rem">Lo que <span class="mk">nos elige</span></h2>
+<div class="g">
+<div class="it rv"><i>01</i><h3>Trato cercano</h3><p>Atención amable y sin prisas desde que llegas.</p></div>
+<div class="it rv"><i>02</i><h3>Profesionales</h3><p>Un equipo que cuida cada detalle de tus manos y pies.</p></div>
+<div class="it rv"><i>03</i><h3>Diseños con estilo</h3><p>Desde un esmaltado limpio hasta un diseño muy trabajado.</p></div>
+<div class="it rv"><i>04</i><h3>Precio claro</h3><p>Desde 12,50 €, con duración y precio de cada servicio a la vista.</p></div>
+<div class="it rv"><i>05</i><h3>Bien situado</h3><p>En Ciudad Lineal, cerca de Arturo Soria, con fácil acceso.</p></div>
+<div class="it rv"><i>06</i><h3>Reserva en minutos</h3><p>Elige, calcula y pide tu hora por WhatsApp o reserva online.</p></div>
+</div></div></section>
+
+<section class="rs" id="opiniones"><div class="w"><div class="top"><div><span class="tag rv">Opiniones</span><h2 class="rv" style="margin-top:1.4rem">Clientas <span class="mk">contentas</span></h2></div>
+<div class="score rv"><div class="st" id="ss"></div><div><b>Excelente</b><small>34 reseñas en Google</small></div></div></div>
+<div class="rg">
+<div class="rc rv"><div class="st"></div><p>Atención amable y un trato que se agradece.</p><b>Lo que más destacan las clientas</b></div>
+<div class="rc rv"><div class="st"></div><p>Profesionalidad y diseños de mucha calidad.</p><b>Grace y Greys, citadas en las reseñas</b></div>
+<div class="rc rv"><div class="st"></div><p>Muy buena relación calidad-precio.</p><b>Opinión recurrente en Google</b></div>
+</div></div></section>
+
+<section class="fq"><div class="w">
+<div><span class="tag rv">Dudas</span><h2 class="rv" style="margin-top:1.4rem;font-size:clamp(2.4rem,5vw,4.4rem)">Preguntas <span class="mk" style="background:linear-gradient(transparent 58%,#fff 58% 92%,transparent 92%)">frecuentes</span></h2></div>
+<div class="rv">
+<details open><summary>¿Cómo reservo mi cita?</summary><p>Monta tu cita arriba y envíanosla por WhatsApp (602 670 192). Te confirmamos la hora. También puedes reservar online.</p></details>
+<details><summary>¿Cuánto dura cada servicio?</summary><p>Desde 30 minutos (esmaltado express o pedicura rápida) hasta 1 hora (manicura NOGTI o pedicura Podo Spa). Cada servicio indica su duración.</p></details>
+<details><summary>¿Se pueden añadir decoraciones?</summary><p>Sí. Las decoraciones no están incluidas en el precio y se presupuestan según la complejidad del diseño.</p></details>
+<details><summary>¿Hacéis uñas de gel o acrílicas?</summary><p>Sí: gel, acrílicas, esculpidas, baby boomer y esmaltado permanente. Escríbenos y te asesoramos.</p></details>
+<details><summary>¿Dónde estáis?</summary><p>Calle Juan Pérez Zúñiga 23, local B, 28027 Madrid, en Ciudad Lineal, con fácil acceso desde Arturo Soria.</p></details>
+</div></div></section>
+</main>
+
+<footer class="ct" id="contacto"><div class="w">
+<h2 style="padding-top:4rem">Reserva<br>tu <i>hora.</i></h2>
+<div class="cta"><a class="btn k" href="https://wa.me/34602670192" target="_blank" rel="noopener">Escribir por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="tel:+34919956967">919 956 967</a></div>
+<div class="gr"><div><h4>Salón</h4><span>Nogti Nails</span><span>Manicura y pedicura</span></div>
+<div><h4>Visítanos</h4><a href="https://www.google.com/maps/search/?api=1&query=Calle+Juan+P%C3%A9rez+Z%C3%BA%C3%B1iga+23+Madrid" target="_blank" rel="noopener">C. Juan Pérez Zúñiga 23, local B<br>28027 Madrid</a></div>
+<div><h4>Contacto</h4><a href="tel:+34919956967">919 956 967</a><a href="https://wa.me/34602670192">602 670 192 · WhatsApp</a></div>
+<div><h4>Síguenos</h4><a href="https://www.instagram.com/nogtinailsacademy/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nogtinailsacademy" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/nogtinailsacademy" target="_blank" rel="noopener">Facebook</a></div></div>
+<div class="fb"><span>© 2026 Nogti Nails</span><span>Propuesta de diseño: Bedigy · página de ejemplo</span></div></div></footer>
+
+<a class="wa" href="https://wa.me/34602670192" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg><span>602 670 192</span></a>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover)').matches&&!RM;
+setTimeout(function(){$('#pre').classList.add('out');document.body.classList.add('go')},RM?100:2000);
+$('#hb').onclick=function(){$('#mn').classList.toggle('on')};$$('#mn a').forEach(function(a){a.onclick=function(){$('#mn').classList.remove('on')}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.rv').forEach(function(e){io.observe(e)});
+var SV=['Manicura','Pedicura','Uñas de gel','Acrílicas','Baby boomer','Esmaltado permanente','Diseños'];
+$('#mqi').innerHTML=SV.concat(SV).concat(SV).concat(SV).map(function(s){return'<span>'+s+'</span>'}).join('');
+var STAR=new Array(6).join('<svg viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>');$$('.st').forEach(function(s){s.innerHTML=STAR});
+/* galeria */
+var NT=['Diseño 01','Diseño 02','Diseño 03','Diseño 04','Diseño 05','Diseño 06','Diseño 07','Diseño 08'];
+$('#tr').innerHTML=NT.map(function(t,i){return'<figure><img loading="lazy" src="https://salon-nogtinails.com/wp-content/uploads/2024/10/NOGTI-'+(i+1)+'.jpg" alt="Trabajo de uñas Nogti Nails '+(i+1)+'" onerror="this.style.display=\'none\'"><figcaption>'+t+'</figcaption></figure>'}).join('');
+/* calculadora */
+var MA=[['Esmaltado Express',12.5,30],['Manicura Fresh',17.5,30],['Manicura Premium',20.5,45],['Premium con refuerzo',25.5,45],['Manicura NOGTI',30,60]];
+var PE=[['Fast Pedi',12.5,30],['Pedi Express',17.5,30],['Pedicura SPA Estética',30,45],['Pedicura Podo Spa',35,60]];
+var EX=[['Francesa',2,0],['Patucos de hidratación (desde)',3,0],['Masaje 10 min',5,10],['Decoración (a consultar)',0,0]];
+var S={m:-1,p:-1,x:{}};
+function eur(n){return(Math.round(n*100)/100).toString().replace('.',',')}
+function tk(){var tot=0,min=0,txt=[];if(S.m>=0){tot+=MA[S.m][1];min+=MA[S.m][2];txt.push(MA[S.m][0])}if(S.p>=0){tot+=PE[S.p][1];min+=PE[S.p][2];txt.push(PE[S.p][0])}
+ EX.forEach(function(e,i){if(S.x[i]){tot+=e[1];min+=e[2];txt.push(e[0].replace(' (desde)','').replace(' (a consultar)',' (a consultar)'))}});
+ var has=S.m>=0||S.p>=0,h=Math.floor(min/60),mm=min%60;
+ var msg='Hola, quiero reservar cita en Nogti Nails: '+txt.join(' + ')+'. Total orientativo: '+eur(tot)+' €.';
+ $('#tk').innerHTML='<h4>1 · Manicura</h4><div class="ch" id="c1">'+MA.map(function(a,i){return'<button type="button" class="'+(S.m===i?'on':'')+'" data-i="'+i+'">'+a[0]+'<small>'+eur(a[1])+' € · '+a[2]+' min</small></button>'}).join('')+'</div>'+
+ '<h4>2 · Pedicura</h4><div class="ch" id="c2">'+PE.map(function(a,i){return'<button type="button" class="'+(S.p===i?'on':'')+'" data-i="'+i+'">'+a[0]+'<small>'+eur(a[1])+' € · '+a[2]+' min</small></button>'}).join('')+'</div>'+
+ '<h4>3 · Extras</h4><div class="ch" id="c3">'+EX.map(function(a,i){return'<button type="button" class="'+(S.x[i]?'on':'')+'" data-i="'+i+'">'+a[0]+'</button>'}).join('')+'</div>'+
+ '<div class="ttl"><div><div class="n">'+eur(tot)+'<small>€</small></div><div class="m">'+(has?'Duración aprox.: '+(h?h+' h ':'')+(mm?mm+' min':''):'Elige un servicio para empezar')+'</div></div></div>'+
+ '<a class="btn k" '+(has?'':'aria-disabled="true" ')+'target="_blank" rel="noopener" href="https://wa.me/34602670192?text='+encodeURIComponent(msg)+'">Enviar mi cita por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+ $$('#c1 button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.m=S.m===i?-1:i;tk()}});$$('#c2 button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.p=S.p===i?-1:i;tk()}});$$('#c3 button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.x[i]=!S.x[i];tk()}})}
+tk();
+/* scroll */
+var pin=$('#pin'),tr=$('#tr');
+function onS(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#hd').classList.toggle('s',y>40);$('#prog').style.transform='scaleX('+(y/h)+')';
+ if(innerWidth>980&&pin){var r=pin.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),max=tr.scrollWidth-innerWidth+innerWidth*.09;tr.style.transform='translateX('+(-p*max)+'px)'}
+ if(!RM)$$('.col .p').forEach(function(e){e.style.translate='0 '+(y*(+e.dataset.px)/100)+'px'})}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
+/* tilt + cursor */
+if(FINE){
+ $$('.rc,.cd,.tk').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-4px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})});
+ var ring=$('#ring'),dot=$('#dot'),rx=0,ry=0,mx=0,my=0;
+ addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;ring.style.opacity=1;dot.style.opacity=1;dot.style.transform='translate('+mx+'px,'+my+'px)'});
+ (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})();
+ document.addEventListener('mouseover',function(e){ring.classList.toggle('h',!!e.target.closest('a,button,summary'))});
+ var st=document.createElement('style');st.textContent='html,a,button,summary{cursor:none!important}';document.head.appendChild(st);
+ $$('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.26)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+}
+</script>
+</body>
+</html>
