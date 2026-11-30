@@ -334,7 +334,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 .nl-cov img{position:relative;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.55);transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .nl-cov:hover img{transform:rotate(-1deg) translateY(-6px)}
 .nl-cov span{position:absolute;right:-14px;top:18px;background:var(--gold);color:var(--ink);font-weight:900;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.55rem .9rem;border-radius:99px;z-index:2}
-.nl h2{font-size:clamp(1.9rem,3.8vw,3.4rem);margin:1.4rem 0 1rem}
+.nl h2{font-size:clamp(1.5rem,2.4vw,2.2rem);margin:1.2rem 0 1rem;line-height:1.12}.nl h2 .hl{display:inline;padding:.02em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .nl p.lead{color:var(--lav);max-width:52ch}
 .nl-li{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.6rem;margin:1.8rem 0 2rem}
 .nl-li li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:rgba(245,242,252,.9)}
@@ -343,18 +343,19 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 .nl-f input[type=text],.nl-f input[type=email]{width:100%;padding:1rem 1.2rem;border-radius:14px;border:1px solid rgba(166,123,255,.4);background:rgba(255,255,255,.06);color:#fff;font:inherit;outline:none;transition:border-color .25s,background .25s}
 .nl-f input::placeholder{color:rgba(205,188,255,.65)}
 .nl-f input:focus{border-color:var(--vio2);background:rgba(255,255,255,.1)}
-.nl-f .ck{grid-column:1/-1;display:flex;gap:.7rem;font-size:.82rem;color:var(--mud);line-height:1.5;align-items:flex-start}
-.nl-f .ck input{margin-top:.2rem;accent-color:var(--vio)}
+.nl-f .nlk{grid-column:1/-1;display:flex;gap:.8rem;align-items:flex-start;font-size:.82rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mud);line-height:1.5;cursor:pointer}
+.nl-f .nlk input{flex:none;width:18px;height:18px;margin-top:.15rem;accent-color:var(--vio)}
+.nl-f .nlk span{display:block;letter-spacing:0;text-transform:none}
 .nl-f .btn{grid-column:1/-1;justify-self:start;margin-top:.4rem}
 .nl-err{grid-column:1/-1;color:#ffb4c4;font-size:.85rem;min-height:1.2em}
 .nl-ok{display:none;max-width:560px;border:1px solid rgba(166,123,255,.5);border-radius:22px;padding:2rem;background:linear-gradient(160deg,rgba(136,80,248,.22),rgba(11,5,25,.3))}
 .nl-ok.on{display:block}.nl-f.off{display:none}
 .nl-ok h3{font-size:1.5rem;text-transform:none;margin-bottom:.5rem}.nl-ok p{color:var(--lav);margin-bottom:1.4rem}
 .nl small.tmp{display:block;margin-top:1.2rem;color:var(--mud);font-size:.76rem}
-.ck2{background:var(--paper);color:var(--tx)}
-.ck2 .hd{max-width:760px}.ck2 .hl{color:var(--gold3);background:rgba(136,80,248,.14);box-shadow:none}
-.ck2 h2{font-size:clamp(1.9rem,4vw,3.4rem);margin:1.4rem 0 1rem}
-.ck2 p.lead{color:var(--mu);max-width:58ch}
+.ck2{background:radial-gradient(800px 480px at 88% 8%,rgba(136,80,248,.22),transparent 65%),var(--ink);color:var(--iv)}
+.ck2 .hd{max-width:760px}
+.ck2 h2{font-size:clamp(1.6rem,2.8vw,2.5rem);margin:1.2rem 0 1rem;line-height:1.12}.ck2 h2 .hl{display:inline;padding:.02em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ck2 p.lead{color:var(--lav);max-width:58ch}
 .ckb{margin-top:2.6rem;background:#fff;border:1px solid rgba(23,15,51,.1);border-radius:28px;padding:clamp(1.6rem,3.5vw,3rem);box-shadow:0 30px 70px rgba(23,15,51,.1);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.6rem,4vw,4rem)}
 .ckp{height:4px;border-radius:4px;background:rgba(23,15,51,.1);overflow:hidden;margin-bottom:1.6rem}.ckp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--vio2));transition:width .5s}
 .ckq small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold3);font-weight:700}
@@ -380,7 +381,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 
 <header id="hd"><div class="wrap">
  <a class="logo" href="#top"><img src="logo.png" alt="Lex Talionis Abogados" width="153" height="46"></a>
- <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#comprobador">Comprobador</a><a href="#contacto">Contacto</a></nav>
+ <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#comprobador">Comprobador</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#contacto">Contacto</a></nav>
  <a class="tel" href="tel:600872226"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>600 872 226</a>
  <button id="bg" aria-label="Menú"><i></i><i></i></button>
 </div></header>
@@ -430,9 +431,23 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
  </div>
 </section>
 
+<section class="sp ck2" id="comprobador">
+ <div class="wrap">
+  <div class="hd">
+   <div class="sec rv"><i>§ 03</i> Herramienta</div>
+   <h2 class="rv">¿Puedo acogerme a la <em class="hl">segunda oportunidad</em>?</h2>
+   <p class="lead rv">Cuatro preguntas rápidas para saber si tu caso suele encajar y qué conviene revisar primero. Es orientativo: cada situación se estudia de forma individual.</p>
+  </div>
+  <div class="ckb rv">
+   <div><div class="ckp"><i id="ckbar"></i></div><div class="ckq" id="ckq"></div><button class="back" id="ckback" type="button" hidden>← Volver</button></div>
+   <div class="ckr" id="ckr"></div>
+  </div>
+ </div>
+</section>
+
 <section class="sp wzs" id="caso">
  <div class="wrap">
-  <div class="sec rv"><i>§ 03</i> Tu caso</div>
+  <div class="sec rv"><i>§ 04</i> Tu caso</div>
   <h2 class="wzt rv">Cuéntanos tu <em class="hl" style="color:#fff;background:var(--vio)">caso</em></h2>
   <div class="wz rv"><div class="stp" id="stp"><i class="on"><b>1</b>Tu situación</i><i><b>2</b>Tus datos</i><i><b>3</b>Enviar</i></div><div class="pb"><u id="pbu"></u></div><div id="wzb"></div></div>
  </div>
@@ -441,7 +456,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 <section class="sp proc light" id="proceso">
  <div class="wrap pw">
   <div>
-   <div class="sec rv"><i>§ 04</i> Cómo trabajamos</div>
+   <div class="sec rv"><i>§ 05</i> Cómo trabajamos</div>
    <h2 class="rv" style="margin-top:1.4rem;color:var(--tx)">De tu primera llamada <em class="hl" style="color:#fff;background:var(--vio)">a la solución</em></h2>
    <div class="tl" id="tl"><div class="fl" id="fl"></div>
     <div class="st"><div class="n">1</div><h3>Nos cuentas tu caso</h3><p>Por teléfono, por correo o en nuestro despacho, junto a Atocha. Te escuchamos con calma.</p></div>
@@ -457,7 +472,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 <section class="sp dig" id="digital">
  <div class="wrap g">
   <div>
-   <div class="sec rv"><i>§ 05</i> Compromiso</div>
+   <div class="sec rv"><i>§ 06</i> Compromiso</div>
    <h2 class="rv" style="margin:1.4rem 0">Comprometidos con la <em class="hl">excelencia digital</em></h2>
    <p class="rv">Hemos modernizado nuestros procesos para que el servicio sea más rápido y más cercano, sin perder el trato humano que cada caso necesita.</p>
    <div class="badge rv"><span>Despacho colaborador del grupo</span><img src="https://logotyp.us/file/atresmedia.svg" alt="Atresmedia" loading="lazy"></div>
@@ -471,14 +486,14 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
  <div class="wrap">
   <div class="nl-cov rv"><span>Gratis</span><img src="guia-cover.jpg" alt="Portada de la guía Ley de la Segunda Oportunidad" loading="lazy"></div>
   <div>
-   <div class="sec rv"><i>§ 06</i> Newsletter</div>
+   <div class="sec rv"><i>§ 07</i> Newsletter</div>
    <h2 class="rv">Descarga la guía de la <em class="hl">segunda oportunidad</em></h2>
    <p class="lead rv">Apúntate a la newsletter de Lex Talionis y recibe en tu correo la guía para empezar de cero sin deudas, explicada sin tecnicismos.</p>
    <ul class="nl-li rv"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quién puede acogerse y requisitos</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Qué deudas se cancelan</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Tu vivienda y el plan de pagos</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Embargos y herencias</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Documentos y fases del proceso</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Cuándo conviene dar el paso</li></ul>
    <form class="nl-f rv" id="nlf" novalidate>
     <input type="text" id="nln" placeholder="Tu nombre" autocomplete="given-name" aria-label="Nombre">
     <input type="email" id="nle" placeholder="Tu correo electrónico" autocomplete="email" aria-label="Correo electrónico">
-    <label class="ck"><input type="checkbox" id="nlc"><span>Acepto recibir la guía y comunicaciones de Lex Talionis Abogados. Puedo darme de baja cuando quiera.</span></label>
+    <label class="nlk"><input type="checkbox" id="nlc"><span>Acepto recibir la guía y comunicaciones de Lex Talionis Abogados. Puedo darme de baja cuando quiera.</span></label>
     <div class="nl-err" id="nlerr" role="alert"></div>
     <button class="btn g" type="submit">Descargar la guía gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
    </form>
@@ -488,19 +503,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
  </div>
 </section>
 
-<section class="sp ck2" id="comprobador">
- <div class="wrap">
-  <div class="hd">
-   <div class="sec rv"><i>§ 07</i> Herramienta</div>
-   <h2 class="rv">¿Puedo acogerme a la <em class="hl">segunda oportunidad</em>?</h2>
-   <p class="lead rv">Cuatro preguntas rápidas para saber si tu caso suele encajar y qué conviene revisar primero. Es orientativo: cada situación se estudia de forma individual.</p>
-  </div>
-  <div class="ckb rv">
-   <div><div class="ckp"><i id="ckbar"></i></div><div class="ckq" id="ckq"></div><button class="back" id="ckback" type="button" hidden>← Volver</button></div>
-   <div class="ckr" id="ckr"></div>
-  </div>
- </div>
-</section>
+
 
 <section class="sp ct" id="contacto">
  <div class="bgp" style="background-image:url(https://images.unsplash.com/photo-1593115057322-e94b77572f20?auto=format&fit=crop&w=1600&q=70)"></div>
