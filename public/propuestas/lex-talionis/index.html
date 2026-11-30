@@ -54,11 +54,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 .logo{display:flex;flex-direction:column;line-height:1;gap:.35rem}
 .logo b{font-family:var(--hd);font-weight:400;font-size:1.45rem;letter-spacing:.2em}
 .logo span{font-size:.58rem;letter-spacing:.55em;color:var(--gold);text-transform:uppercase;padding-left:.2em}
-nav{display:flex;gap:2.2rem;font-size:.86rem;letter-spacing:.04em}
+nav{display:flex;gap:2.2rem;white-space:nowrap;font-size:.86rem;letter-spacing:.04em}
 nav a{position:relative;padding:.3rem 0;color:rgba(246,242,234,.82);transition:color .3s}
 nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 nav a:hover{color:#fff}nav a:hover:after{transform:scaleX(1);transform-origin:left}
-.tel{display:flex;align-items:center;gap:.6rem;border:1px solid rgba(136,80,248,.5);padding:.6rem 1.2rem;border-radius:99px;font-size:.86rem;transition:background .3s,color .3s}
+.tel{white-space:nowrap;display:flex;align-items:center;gap:.6rem;border:1px solid rgba(136,80,248,.5);padding:.6rem 1.2rem;border-radius:99px;font-size:.86rem;transition:background .3s,color .3s}
 .tel:hover{background:var(--gold);color:var(--ink)}
 .tel svg{width:15px;height:15px}
 #bg{display:none;width:44px;height:44px;border:1px solid rgba(136,80,248,.5);border-radius:50%;position:relative}
@@ -437,6 +437,11 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 .mp .mapf{position:relative;min-height:420px;border-radius:26px;overflow:hidden;border:1px solid rgba(23,15,51,.12);box-shadow:0 40px 80px -45px rgba(60,24,140,.55);background:#e4def5}
 .mp .mapf iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85)}
 @media(max-width:900px){.mp .g{grid-template-columns:1fr}.mp .mapf{min-height:320px}}
+/* botones en claro */
+.light .btn.g,.mp .btn.g{background:linear-gradient(110deg,#6d37e0,#8850f8);color:#fff;box-shadow:0 14px 30px -14px rgba(109,55,224,.7)}
+.light .btn.g:hover,.mp .btn.g:hover{background:linear-gradient(110deg,#5b2bc9,#7a45e8)}
+.nl.light .nl-f{background:none;border:0;padding:0;border-radius:0}
+.nl.light .nl-f .btn{padding:1rem 1.8rem}
 </style>
 <body>
 <div id="pre"><img src="logo.png" alt="Lex Talionis Abogados"><div class="ld"><i></i></div></div>
@@ -444,7 +449,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 
 <header id="hd"><div class="wrap">
  <a class="logo" href="#top"><img src="logo.png" alt="Lex Talionis Abogados" width="153" height="46"></a>
- <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#comprobador">Comprobador</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#contacto">Contacto</a><a href="#mapa">Dónde estamos</a></nav>
+ <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#comprobador">Comprobador</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#contacto">Contacto</a></nav>
  <a class="tel" href="tel:600872226"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>600 872 226</a>
  <button id="bg" aria-label="Menú"><i></i><i></i></button>
 </div></header>
@@ -575,7 +580,6 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
   <div class="g">
    <div class="rv"><h2>Llámanos <em class="hl">ya</em></h2>
     <div class="inf">
-     <div><small>Despacho</small><a href="https://www.google.com/maps/search/?api=1&query=Calle+Rafael+de+Riego+8+Madrid" target="_blank" rel="noopener" style="font-weight:700;font-size:1.15rem">C/ Rafael de Riego, 8 · Primera planta<br>Junto a la estación de Atocha · Madrid</a></div>
      <div><small>Horario</small><div class="hrs"><div class="open" id="open"><i></i><span></span></div><div class="r" data-d="1,2,3,4"><span>Lunes a jueves</span><b>9:00 – 18:00</b></div><div class="r" data-d="5"><span>Viernes</span><b>9:00 – 14:00</b></div></div></div>
     </div>
     <div class="soc" style="margin-top:1.8rem"><a href="https://www.instagram.com/lextalionisabogados/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="https://www.facebook.com/share/1EAiEtZ2iA/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="https://es.linkedin.com/company/lex-talionis-abogados-s-l" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7.5v.01M12 16v-6M12 12.5c0-1.5 1-2.5 2.500-2.500S17 11 17 12.500V16"/></svg></a></div>
@@ -585,7 +589,6 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
     <a class="act" href="tel:912247396"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><small>Fijo</small><b>91 224 73 96</b></div></a>
     <a class="act" href="https://wa.me/34600872226" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a3.5 3.5 0 0 1-1.5-1.5l.8-.8-1-2z"/></svg><div><small>WhatsApp</small><b>Escríbenos</b></div></a>
     <a class="act" href="mailto:contacto@lextalionisabogados.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><div><small>Correo</small><b>contacto@lextalionis<wbr>abogados.com</b></div></a>
-    <a class="act" style="grid-column:1/-1" href="https://www.google.com/maps/search/?api=1&query=Calle+Rafael+de+Riego+8+Madrid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>Cómo llegar</small><b>C/ Rafael de Riego, 8 · Atocha</b></div></a>
    </div>
   </div>
  </div>
