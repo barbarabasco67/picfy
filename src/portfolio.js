@@ -80,9 +80,13 @@ const SERVICES = [
 ];
 
 const WEBS = [
-  ['krown', 'Krown Fitness', 'krownfitness.es', 'https://www.krownfitness.es', 'w-krown', 'Página corporativa de un gimnasio, con tarifas, espacios y reserva.'],
-  ['renta', 'Renta Élite', 'rentaelite.es', 'https://www.rentaelite.es', 'w-renta', 'Web corporativa con catálogo, servicios y formulario de contacto.'],
-  ['bbi', 'Behind the Bench Institute', 'behindthebench.institute', 'https://www.behindthebench.institute/landing-video', 'w-bbi', 'Landing de venta con vídeo para una escuela de entrenadores.'],
+  ['krown', 'Krown Fitness', 'krownfitness.es', 'w-krown', 'Web corporativa de un gimnasio boutique, con centros, clases y promociones.'],
+  ['bbi', 'Behind the Bench Institute', 'behindthebench.institute', 'w-bbi', 'Landing de venta de un curso bonificado para clubes de baloncesto.'],
+  ['lashes', 'Lashes & Beauty', 'Propuesta de diseño', 'w-lashes', 'Web de un centro de estética, con tarifas y reserva por WhatsApp.'],
+  ['jublan', 'Jublan Peluqueros', 'Propuesta de diseño', 'w-jublan', 'Web de una peluquería con más de 60 años y tres centros en Madrid.'],
+  ['ipef', 'Economía Eficiente', 'economiaeficiente.org', 'w-ipef', 'Web institucional de un instituto de investigación sobre gasto público.'],
+  ['chess', 'Open Chess La Roda', 'openchesslaroda.com', 'w-chess', 'Web de un torneo internacional de ajedrez, con cuenta atrás y galería.'],
+  ['renta', 'Renta Élite', 'rentaelite.es', 'w-renta', 'Web corporativa con catálogo, servicios y formulario de contacto.'],
 ];
 
 export function portfolioPage() {
@@ -233,11 +237,11 @@ export function portfolioPage() {
     </div>
     <div class="bws" data-car>
     <div class="browsers" data-track tabindex="0" aria-label="Webs realizadas, desliza para ver más">
-      ${WEBS.map((w, i) => `<a class="bw" href="${w[3]}" target="_blank" rel="noopener" data-r style="--d:${i * 0.12}s" aria-label="Visitar ${w[2]}">
+      ${WEBS.map((w, i) => `<div class="bw" data-r style="--d:${i * 0.12}s">
         <div class="bw-bar"><i></i><i></i><i></i><span>${w[2]}</span></div>
-        <div class="bw-v"><img src="${P}/ui/${w[4]}.webp?v=${v}" width="${D.ui[w[4]][0]}" height="${D.ui[w[4]][1]}" alt="Captura completa de la web de ${w[1]}" loading="lazy" decoding="async" style="--s:${20 + ((i * 7) % 11)}s"></div>
-        <div class="bw-meta"><b>${w[1]}</b><span>${w[5]}</span><em>Visitar web ↗</em></div>
-      </a>`).join('')}
+        <div class="bw-v"><img src="${P}/ui/${w[3]}.webp?v=${v}" width="${D.ui[w[3]][0]}" height="${D.ui[w[3]][1]}" alt="Captura completa de la web de ${w[1]}" loading="lazy" decoding="async" style="--s:${20 + ((i * 7) % 11)}s"></div>
+        <div class="bw-meta"><b>${w[1]}</b><span>${w[4]}</span></div>
+      </div>`).join('')}
     </div>
     <div class="car-ctl" aria-hidden="false"><button type="button" class="car-b" data-prev aria-label="Webs anteriores">←</button><span class="car-bar"><i data-bar></i></span><button type="button" class="car-b" data-next aria-label="Webs siguientes">→</button></div>
     </div>
