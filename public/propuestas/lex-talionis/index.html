@@ -325,6 +325,54 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 .devs img{width:100%;height:100%;object-fit:cover}
 .devs:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,5,25,0) 55%,rgba(11,5,25,.35))}
 .soc{display:flex;gap:.7rem}.soc a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}.soc a:hover{background:var(--vio);border-color:var(--vio);transform:translateY(-3px)}.soc svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- guía + comprobador ---- */
+.nl{background:radial-gradient(900px 500px at 15% 20%,rgba(136,80,248,.28),transparent 65%),var(--d1);overflow:hidden}
+.nl .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.nl-cov{position:relative;justify-self:center;width:min(340px,80%)}
+.nl-cov:before{content:"";position:absolute;inset:8% -10% -6% 12%;background:linear-gradient(140deg,rgba(166,123,255,.5),rgba(109,55,224,.2));border-radius:22px;transform:rotate(5deg)}
+.nl-cov img{position:relative;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.55);transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.nl-cov:hover img{transform:rotate(-1deg) translateY(-6px)}
+.nl-cov span{position:absolute;right:-14px;top:18px;background:var(--gold);color:var(--ink);font-weight:900;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.55rem .9rem;border-radius:99px;z-index:2}
+.nl h2{font-size:clamp(1.9rem,3.8vw,3.4rem);margin:1.4rem 0 1rem}
+.nl p.lead{color:var(--lav);max-width:52ch}
+.nl-li{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.6rem;margin:1.8rem 0 2rem}
+.nl-li li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:rgba(245,242,252,.9)}
+.nl-li svg{flex:none;width:18px;height:18px;margin-top:.2rem;stroke:var(--vio2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nl-f{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;max-width:620px}
+.nl-f input[type=text],.nl-f input[type=email]{width:100%;padding:1rem 1.2rem;border-radius:14px;border:1px solid rgba(166,123,255,.4);background:rgba(255,255,255,.06);color:#fff;font:inherit;outline:none;transition:border-color .25s,background .25s}
+.nl-f input::placeholder{color:rgba(205,188,255,.65)}
+.nl-f input:focus{border-color:var(--vio2);background:rgba(255,255,255,.1)}
+.nl-f .ck{grid-column:1/-1;display:flex;gap:.7rem;font-size:.82rem;color:var(--mud);line-height:1.5;align-items:flex-start}
+.nl-f .ck input{margin-top:.2rem;accent-color:var(--vio)}
+.nl-f .btn{grid-column:1/-1;justify-self:start;margin-top:.4rem}
+.nl-err{grid-column:1/-1;color:#ffb4c4;font-size:.85rem;min-height:1.2em}
+.nl-ok{display:none;max-width:560px;border:1px solid rgba(166,123,255,.5);border-radius:22px;padding:2rem;background:linear-gradient(160deg,rgba(136,80,248,.22),rgba(11,5,25,.3))}
+.nl-ok.on{display:block}.nl-f.off{display:none}
+.nl-ok h3{font-size:1.5rem;text-transform:none;margin-bottom:.5rem}.nl-ok p{color:var(--lav);margin-bottom:1.4rem}
+.nl small.tmp{display:block;margin-top:1.2rem;color:var(--mud);font-size:.76rem}
+.ck2{background:var(--paper);color:var(--tx)}
+.ck2 .hd{max-width:760px}.ck2 .hl{color:var(--gold3);background:rgba(136,80,248,.14);box-shadow:none}
+.ck2 h2{font-size:clamp(1.9rem,4vw,3.4rem);margin:1.4rem 0 1rem}
+.ck2 p.lead{color:var(--mu);max-width:58ch}
+.ckb{margin-top:2.6rem;background:#fff;border:1px solid rgba(23,15,51,.1);border-radius:28px;padding:clamp(1.6rem,3.5vw,3rem);box-shadow:0 30px 70px rgba(23,15,51,.1);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.6rem,4vw,4rem)}
+.ckp{height:4px;border-radius:4px;background:rgba(23,15,51,.1);overflow:hidden;margin-bottom:1.6rem}.ckp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--vio2));transition:width .5s}
+.ckq small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold3);font-weight:700}
+.ckq h3{font-size:clamp(1.3rem,2.2vw,1.8rem);text-transform:none;margin:.6rem 0 1.4rem;line-height:1.2;color:var(--tx)}
+.cko{display:grid;gap:.7rem}
+.cko button{text-align:left;padding:1rem 1.2rem;border:1px solid rgba(23,15,51,.18);border-radius:14px;font-weight:500;color:var(--tx);background:var(--iv);transition:border-color .2s,background .2s,transform .2s}
+.cko button:hover{border-color:var(--vio);background:#fff;transform:translateX(4px)}
+.cko button.on{border-color:var(--vio);background:rgba(136,80,248,.1)}
+.ckb .back{margin-top:1.2rem;font-size:.85rem;color:var(--mu);text-decoration:underline;text-underline-offset:3px}
+.ckr{background:var(--d1);color:var(--iv);border-radius:20px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
+.ckr small{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--vio2);font-weight:700}
+.ckr h4{font-family:var(--hd);font-weight:900;font-size:1.35rem;text-transform:uppercase;line-height:1.15}
+.ckr p{font-size:.92rem;color:var(--lav)}
+.ckr ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}.ckr li{display:flex;gap:.6rem;color:rgba(245,242,252,.9)}.ckr li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--vio2);margin-top:.55rem}
+.ckr .btn{margin-top:auto;justify-self:start}
+.ckr .na{font-size:.76rem;color:var(--mud)}
+@media(max-width:900px){.nl .wrap,.ckb{grid-template-columns:1fr}.nl-li{grid-template-columns:1fr}.nl-f{grid-template-columns:1fr}.nl-cov{width:min(240px,60%)}}
+
 </style>
 <body>
 <div id="pre"><img src="logo.png" alt="Lex Talionis Abogados"><div class="ld"><i></i></div></div>
@@ -332,7 +380,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 
 <header id="hd"><div class="wrap">
  <a class="logo" href="#top"><img src="logo.png" alt="Lex Talionis Abogados" width="153" height="46"></a>
- <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+ <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#comprobador">Comprobador</a><a href="#contacto">Contacto</a></nav>
  <a class="tel" href="tel:600872226"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>600 872 226</a>
  <button id="bg" aria-label="Menú"><i></i><i></i></button>
 </div></header>
@@ -418,10 +466,46 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
  </div>
 </section>
 
+
+<section class="sp nl" id="guia">
+ <div class="wrap">
+  <div class="nl-cov rv"><span>Gratis</span><img src="guia-cover.jpg" alt="Portada de la guía Ley de la Segunda Oportunidad" loading="lazy"></div>
+  <div>
+   <div class="sec rv"><i>§ 06</i> Newsletter</div>
+   <h2 class="rv">Descarga la guía de la <em class="hl">segunda oportunidad</em></h2>
+   <p class="lead rv">Apúntate a la newsletter de Lex Talionis y recibe en tu correo la guía para empezar de cero sin deudas, explicada sin tecnicismos.</p>
+   <ul class="nl-li rv"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quién puede acogerse y requisitos</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Qué deudas se cancelan</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Tu vivienda y el plan de pagos</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Embargos y herencias</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Documentos y fases del proceso</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Cuándo conviene dar el paso</li></ul>
+   <form class="nl-f rv" id="nlf" novalidate>
+    <input type="text" id="nln" placeholder="Tu nombre" autocomplete="given-name" aria-label="Nombre">
+    <input type="email" id="nle" placeholder="Tu correo electrónico" autocomplete="email" aria-label="Correo electrónico">
+    <label class="ck"><input type="checkbox" id="nlc"><span>Acepto recibir la guía y comunicaciones de Lex Talionis Abogados. Puedo darme de baja cuando quiera.</span></label>
+    <div class="nl-err" id="nlerr" role="alert"></div>
+    <button class="btn g" type="submit">Descargar la guía gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </form>
+   <div class="nl-ok" id="nlok" role="status"><h3>Revisa tu correo</h3><p>Te hemos enviado la guía. Si no la ves, mira en la carpeta de spam.</p><a class="btn g" href="../lex-segunda-oportunidad/" target="_blank" rel="noopener">Abrir la guía ahora</a></div>
+   <small class="tmp">Ejemplo de diseño: el formulario todavía no envía ni guarda datos.</small>
+  </div>
+ </div>
+</section>
+
+<section class="sp ck2" id="comprobador">
+ <div class="wrap">
+  <div class="hd">
+   <div class="sec rv"><i>§ 07</i> Herramienta</div>
+   <h2 class="rv">¿Puedo acogerme a la <em class="hl">segunda oportunidad</em>?</h2>
+   <p class="lead rv">Cuatro preguntas rápidas para saber si tu caso suele encajar y qué conviene revisar primero. Es orientativo: cada situación se estudia de forma individual.</p>
+  </div>
+  <div class="ckb rv">
+   <div><div class="ckp"><i id="ckbar"></i></div><div class="ckq" id="ckq"></div><button class="back" id="ckback" type="button" hidden>← Volver</button></div>
+   <div class="ckr" id="ckr"></div>
+  </div>
+ </div>
+</section>
+
 <section class="sp ct" id="contacto">
  <div class="bgp" style="background-image:url(https://images.unsplash.com/photo-1593115057322-e94b77572f20?auto=format&fit=crop&w=1600&q=70)"></div>
  <div class="wrap">
-  <div class="sec rv"><i>§ 06</i> Contrátanos</div>
+  <div class="sec rv"><i>§ 08</i> Contrátanos</div>
   <div class="g">
    <div class="rv"><h2>Llámanos <em class="hl">ya</em></h2>
     <div class="inf">
@@ -518,6 +602,40 @@ if(!st&&matchMedia('(hover:hover)').matches){
  dv.addEventListener('mouseleave',()=>qa('.win').forEach(w=>w.style.transform=''));
 }
 onS();
+
+(function(){
+ var f=q('#nlf');if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=q('#nln').value.trim(),m=q('#nle').value.trim(),er=q('#nlerr');
+  if(!n){er.textContent='Escribe tu nombre.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Revisa el correo electrónico.';return}
+  if(!q('#nlc').checked){er.textContent='Necesitamos tu aceptación para enviarte la guía.';return}
+  er.textContent='';f.classList.add('off');q('#nlok').classList.add('on')})}
+ var Q=[
+  {t:'¿Cuál es tu situación?',o:['Particular','Autónomo','Empresa o sociedad']},
+  {t:'¿Puedes pagar tus deudas cuando vencen?',o:['No, ya no puedo','Solo con mucha dificultad','Sí, aunque me cuesta']},
+  {t:'¿Qué tipo de deudas tienes?',o:['Bancos, tarjetas o préstamos','Hacienda o Seguridad Social','Un poco de todo','No lo tengo claro']},
+  {t:'¿Tienes vivienda en propiedad?',o:['Sí, con hipoteca','Sí, pagada','No']}
+ ],A=[],box=q('#ckq'),res=q('#ckr'),bar=q('#ckbar'),bk=q('#ckback');
+ if(!box)return;
+ function wa(txt){return 'https://wa.me/34600872226?text='+encodeURIComponent(txt)}
+ function result(){
+  var s=A[0],p=A[1],d=A[2],v=A[3],h,t,l=[],ok=true;
+  if(s===2){h='Probablemente, otra vía';t='Las empresas y sociedades no siguen esta ley, sino el procedimiento concursal.';l=['Revisar si procede el concurso de acreedores','Estudiar la situación del autónomo o socio, si lo hubiera']}
+  else if(p===2){h='Por ahora, quizá no es el momento';t='Si todavía puedes afrontar los pagos, suele haber otras opciones antes de acudir a esta ley.';l=['Revisar si hay cláusulas o intereses abusivos','Valorar una reunificación o negociación de deudas','Volver a comprobarlo si tu situación empeora']}
+  else{h='Tu caso podría encajar';t='Con lo que nos cuentas, conviene un estudio previo para confirmarlo.';
+   l=['Reunir el listado de deudas y acreedores','Revisar tus ingresos, bienes y gastos actuales'];
+   if(d===1)l.push('Las deudas con Hacienda y Seguridad Social tienen un límite de exoneración');
+   if(d===0||d===2)l.push('Comprobar qué deudas con bancos y financieras se pueden cancelar');
+   if(v===0)l.push('Estudiar cómo afecta la hipoteca a tu vivienda y al plan de pagos');
+   if(v===1)l.push('Analizar el efecto sobre tu vivienda en propiedad');
+   if(s===1)l.push('Separar las deudas personales de las de la actividad')}
+  res.innerHTML='<small>Resultado orientativo</small><h4>'+h+'</h4><p>'+t+'</p><ul>'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><a class="btn g" href="'+wa('Hola, he hecho el comprobador de la web y me gustaría consultar mi caso de segunda oportunidad.')+'" target="_blank" rel="noopener">Consulta gratuita por WhatsApp</a><div class="na">Es una orientación general, no asesoramiento jurídico.</div>'}
+ function idle(){res.innerHTML='<small>Tu resultado</small><h4>Responde a las preguntas</h4><p>Al terminar verás si tu caso suele encajar y qué conviene revisar primero.</p><div class="na">Es una orientación general, no asesoramiento jurídico.</div>'}
+ function draw(){var i=A.length;bar.style.width=(i/Q.length*100)+'%';bk.hidden=!i;
+  if(i>=Q.length){box.innerHTML='<small>Completado</small><h3>Gracias por responder</h3><div class="cko"><button type="button" id="ckre">Empezar de nuevo</button></div>';q('#ckre').onclick=function(){A=[];idle();draw()};result();return}
+  box.innerHTML='<small>Pregunta '+(i+1)+' de '+Q.length+'</small><h3>'+Q[i].t+'</h3><div class="cko">'+Q[i].o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>'}).join('')+'</div>';
+  qa('#ckq .cko button').forEach(function(b){b.onclick=function(){A.push(+b.dataset.k);draw()}})}
+ bk.onclick=function(){A.pop();idle();draw()};idle();draw();
+})();
 </script>
 </body>
 </html>
