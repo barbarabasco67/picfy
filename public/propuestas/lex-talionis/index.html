@@ -352,46 +352,91 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 .nl-ok.on{display:block}.nl-f.off{display:none}
 .nl-ok h3{font-size:1.5rem;text-transform:none;margin-bottom:.5rem}.nl-ok p{color:var(--lav);margin-bottom:1.4rem}
 .nl small.tmp{display:block;margin-top:1.2rem;color:var(--mud);font-size:.76rem}
-.ck2{background:radial-gradient(800px 480px at 88% 8%,rgba(136,80,248,.22),transparent 65%),var(--ink);color:var(--iv)}
+/* ---- comprobador v3 (herramienta) ---- */
+.ck2{background:radial-gradient(800px 480px at 90% 0%,rgba(136,80,248,.16),transparent 65%),var(--iv);color:var(--tx)}
 .ck2 .hd{max-width:760px}
-.ck2 h2{font-size:clamp(1.6rem,2.8vw,2.5rem);margin:1.2rem 0 1rem;line-height:1.12}.ck2 h2 .hl{display:inline;padding:.02em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ck2 p.lead{color:var(--lav);max-width:58ch}
-.ckb{margin-top:2.6rem;background:#fff;border:1px solid rgba(23,15,51,.1);border-radius:28px;padding:clamp(1.6rem,3.5vw,3rem);box-shadow:0 30px 70px rgba(23,15,51,.1);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.6rem,4vw,4rem)}
-.ckp{height:4px;border-radius:4px;background:rgba(23,15,51,.1);overflow:hidden;margin-bottom:1.6rem}.ckp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--vio2));transition:width .5s}
-.ckq small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold3);font-weight:700}
-.ckq h3{font-size:clamp(1.3rem,2.2vw,1.8rem);text-transform:none;margin:.6rem 0 1.4rem;line-height:1.2;color:var(--tx)}
-.cko{display:grid;gap:.7rem}
-.cko button{text-align:left;padding:1rem 1.2rem;border:1px solid rgba(23,15,51,.18);border-radius:14px;font-weight:500;color:var(--tx);background:var(--iv);transition:border-color .2s,background .2s,transform .2s}
-.cko button:hover{border-color:var(--vio);background:#fff;transform:translateX(4px)}
-.cko button.on{border-color:var(--vio);background:rgba(136,80,248,.1)}
-.ckb .back{margin-top:1.2rem;font-size:.85rem;color:var(--mu);text-decoration:underline;text-underline-offset:3px}
-.ckr{background:var(--d1);color:var(--iv);border-radius:20px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
-.ckr small{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--vio2);font-weight:700}
-.ckr h4{font-family:var(--hd);font-weight:900;font-size:1.35rem;text-transform:uppercase;line-height:1.15}
-.ckr p{font-size:.92rem;color:var(--lav)}
-.ckr ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}.ckr li{display:flex;gap:.6rem;color:rgba(245,242,252,.9)}.ckr li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--vio2);margin-top:.55rem}
-.ckr .btn{margin-top:auto;justify-self:start}
-.ckr .na{font-size:.76rem;color:var(--mud)}
-@media(max-width:900px){.nl .wrap,.ckb{grid-template-columns:1fr}.nl-li{grid-template-columns:1fr}.nl-f{grid-template-columns:1fr}.nl-cov{width:min(240px,60%)}}
-
-
-.ckr{gap:1.1rem;position:relative;overflow:hidden}
-.ckr:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(136,80,248,.35),transparent 70%);pointer-events:none}
-.ckh{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.ckseg{display:flex;gap:6px;flex:1;max-width:140px}.ckseg i{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .4s}.ckseg i.on{background:var(--vio2)}
-.ckrows{display:grid;gap:.55rem}
-.ckrow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:12px;border:1px solid rgba(166,123,255,.18);background:rgba(255,255,255,.03);transition:all .4s}
-.ckrow .ckn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;border:1px solid rgba(166,123,255,.4);color:var(--lav)}
-.ckrow .ckn svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ckrow .ckl{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mud);font-weight:700}
-.ckrow b{font-weight:500;font-size:.9rem;color:rgba(245,242,252,.45);text-align:right}
-.ckrow.cur{border-color:var(--vio2);background:rgba(136,80,248,.14)}
-.ckrow.on{border-color:rgba(166,123,255,.5);background:rgba(136,80,248,.18);animation:ckin .5s}
-.ckrow.on .ckn{background:var(--vio2);border-color:var(--vio2)}.ckrow.on b{color:#fff}
-@keyframes ckin{from{opacity:.4;transform:translateX(10px)}to{opacity:1;transform:none}}
+.ck2 h2{font-size:clamp(1.6rem,2.8vw,2.5rem);margin:1.2rem 0 1rem;line-height:1.12;color:var(--tx)}
+.ck2 h2 .hl,.light .hl{display:inline;padding:.02em .22em;color:#fff;background:var(--vio);border-color:var(--vio);box-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ck2 p.lead{color:var(--mu);max-width:58ch}
+.tool{margin-top:2.8rem;border-radius:32px;background:radial-gradient(700px 420px at 100% 0%,rgba(136,80,248,.38),transparent 60%),linear-gradient(160deg,#1d1045,#0b0519);color:var(--iv);box-shadow:0 60px 110px -50px rgba(45,20,110,.7);border:1px solid rgba(166,123,255,.28);overflow:hidden}
+.tsteps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(166,123,255,.2)}
+.tsteps button{position:relative;display:flex;align-items:center;gap:.8rem;padding:1.15rem 1.4rem;text-align:left;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--mud);cursor:default}
+.tsteps button:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--vio),var(--vio2));transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.tsteps button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(166,123,255,.4);font-size:.72rem;letter-spacing:0;transition:.4s}
+.tsteps button b svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tsteps button.cur{color:#fff}.tsteps button.cur:after{transform:scaleX(1)}.tsteps button.cur b{border-color:var(--vio2);background:rgba(136,80,248,.3)}
+.tsteps button.done{color:var(--lav);cursor:pointer}.tsteps button.done:after{transform:scaleX(1);opacity:.4}.tsteps button.done b{background:var(--vio2);border-color:var(--vio2)}
+.tsteps button.done:hover{color:#fff}
+.tbody{display:grid;grid-template-columns:1.1fr .9fr}
+.tq{padding:clamp(1.8rem,4vw,3.4rem);animation:ckin .5s}
+.tq .no{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--vio2)}
+.tq h3{font-size:clamp(1.6rem,3vw,2.4rem);text-transform:none;font-weight:900;line-height:1.1;margin:.9rem 0 .6rem;color:#fff}
+.tq .sub{color:var(--lav);font-size:.95rem;margin-bottom:1.8rem;max-width:44ch}
+.opts{display:grid;gap:.75rem}
+.opt{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;padding:1rem 1.2rem;border-radius:18px;border:1px solid rgba(166,123,255,.25);background:rgba(255,255,255,.04);transition:border-color .25s,background .25s,transform .25s}
+.opt .oi{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(136,80,248,.22);transition:background .25s}
+.opt .oi svg{width:24px;height:24px;stroke:var(--lav);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.opt div{flex:1}.opt b{display:block;font-weight:700;font-size:1rem;color:#fff;line-height:1.25}.opt small{display:block;font-size:.82rem;color:var(--mud);margin-top:.15rem}
+.opt .go{flex:none;width:20px;height:20px;stroke:var(--vio2);fill:none;stroke-width:1.8;opacity:0;transform:translateX(-8px);transition:.3s}
+.opt:hover,.opt:focus-visible{border-color:var(--vio2);background:rgba(136,80,248,.2);transform:translateX(6px);outline:0}
+.opt:hover .go,.opt:focus-visible .go{opacity:1;transform:none}.opt:hover .oi{background:var(--vio)}.opt:hover .oi svg{stroke:#fff}
+.opt.sel{background:var(--vio);border-color:var(--vio)}
+.tq .back,.tq .again{margin-top:1.6rem;font-size:.85rem;color:var(--lav);text-decoration:underline;text-underline-offset:3px}
+.tq .back:hover,.tq .again:hover{color:#fff}
+.tdone{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--vio);margin-bottom:1.4rem}.tdone svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tr{padding:clamp(1.6rem,3.4vw,2.6rem);background:rgba(255,255,255,.045);border-left:1px solid rgba(166,123,255,.2);display:flex;flex-direction:column;gap:1.3rem}
+.trh{display:flex;align-items:center;gap:1.3rem}
+.ring{position:relative;flex:none;width:104px;height:104px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}.ring .bgc{stroke:rgba(255,255,255,.12)}.ring .fgc{stroke:var(--vio2);transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1),stroke .4s}
+.ring.hi .fgc{stroke:#7be0a6}.ring.lo .fgc{stroke:#f0b27a}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:1.45rem;color:#fff;text-align:center;line-height:1}.ring span small{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);font-weight:700;margin-top:.3rem}
+.trh small.k{display:block;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--vio2);font-weight:700}
+.trh h4{font-family:var(--hd);font-weight:900;font-size:1.2rem;text-transform:uppercase;line-height:1.15;margin-top:.3rem;color:#fff}
+.ckrows{display:grid;gap:.5rem}
+.ckrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem .95rem;border-radius:12px;border:1px solid rgba(166,123,255,.16);background:rgba(255,255,255,.03);font-size:.88rem;transition:.4s}
+.ckrow .ckl{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mud);font-weight:700}
+.ckrow b{font-weight:500;color:rgba(245,242,252,.4);text-align:right}
+.ckrow.on{border-color:rgba(166,123,255,.45);background:rgba(136,80,248,.16);animation:ckin .5s}.ckrow.on b{color:#fff}
+.ckrow.cur{border-color:var(--vio2)}
+@keyframes ckin{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}
 .ckhint{font-size:.9rem;color:var(--lav)}
-.ckv{border-top:1px solid rgba(166,123,255,.3);padding-top:1.1rem;animation:ckin .6s}
-.ckv h4{font-size:1.2rem;margin-bottom:.4rem}.ckv.ok h4{color:#fff}.ckv p{margin-bottom:.8rem}
+.ckv{animation:ckin .6s}.ckv p{font-size:.92rem;color:var(--lav);margin-bottom:.9rem}
+.ckv ol{list-style:none;counter-reset:n;display:grid;gap:.6rem}.ckv li{counter-increment:n;display:flex;gap:.8rem;font-size:.9rem;color:rgba(245,242,252,.92);line-height:1.45}
+.ckv li:before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:rgba(136,80,248,.35);display:grid;place-items:center;font-size:.7rem;font-weight:700;color:#fff;margin-top:.05rem}
+.tcta{display:flex;gap:.7rem;flex-wrap:wrap}.tcta .btn{padding:.9rem 1.4rem}.tcta .btn.o{border-color:rgba(166,123,255,.5)}
+.tr .na{font-size:.74rem;color:var(--mud);margin-top:auto}
+.tr .btn.g{color:var(--ink)}
+@media(max-width:900px){.tbody{grid-template-columns:1fr}.tr{border-left:0;border-top:1px solid rgba(166,123,255,.2)}.tsteps button{padding:.9rem .8rem;justify-content:center}.tsteps button span{display:none}.opt:hover{transform:none}}
+/* guia clara */
+.nl.light{background:radial-gradient(900px 500px at 15% 20%,rgba(136,80,248,.14),transparent 65%),var(--iv);color:var(--tx)}
+.nl.light h2{color:var(--tx)}
+.nl.light p.lead{color:var(--mu)}
+.nl.light .nl-li li{color:var(--tx)}.nl.light .nl-li svg{stroke:var(--vio)}
+.nl.light .nl-f input[type=text],.nl.light .nl-f input[type=email]{background:#fff;border-color:rgba(23,15,51,.2);color:var(--tx)}
+.nl.light .nl-f input::placeholder{color:var(--mu)}
+.nl.light .nl-f input:focus{border-color:var(--vio);background:#fff}
+.nl.light .nl-f .nlk{color:var(--mu)}
+.nl.light .nl-err{color:#c0264a}
+.nl.light .nl-ok{background:#fff;border-color:rgba(136,80,248,.4);box-shadow:0 30px 60px -35px rgba(60,24,140,.4)}.nl.light .nl-ok h3{color:var(--tx)}.nl.light .nl-ok p{color:var(--mu)}
+.nl.light small.tmp{color:var(--mu)}
+.nl.light .nl-cov:before{background:linear-gradient(140deg,rgba(166,123,255,.55),rgba(109,55,224,.18))}
+.nl.light .nl-cov img{box-shadow:0 40px 80px -20px rgba(45,20,110,.5)}
+@media(max-width:900px){.nl .wrap{grid-template-columns:1fr}.nl-li{grid-template-columns:1fr}.nl-f{grid-template-columns:1fr}.nl-cov{width:min(240px,60%)}}
+/* caso oscuro */
+.wzs{background:radial-gradient(800px 480px at 8% 0%,rgba(136,80,248,.28),transparent 65%),var(--d1);color:var(--iv)}
+.wzs .wz{color:var(--tx)}
+/* mapa */
+.mp{background:var(--paper);color:var(--tx)}
+.mp .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4.5rem);margin-top:2.4rem;align-items:stretch}
+.mp h2{font-size:clamp(1.9rem,4vw,3.4rem);color:var(--tx)}
+.mp .hl{display:inline;padding:.02em .22em;color:#fff;background:var(--vio);box-shadow:none}
+.mp address{font-style:normal;margin:1.6rem 0 2rem;display:grid;gap:1.2rem}
+.mp address small{display:block;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold3);font-weight:700;margin-bottom:.3rem}
+.mp address b{font-weight:700;font-size:1.2rem;line-height:1.3}
+.mp address span{color:var(--mu);font-size:.95rem}
+.mp .mapf{position:relative;min-height:420px;border-radius:26px;overflow:hidden;border:1px solid rgba(23,15,51,.12);box-shadow:0 40px 80px -45px rgba(60,24,140,.55);background:#e4def5}
+.mp .mapf iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85)}
+@media(max-width:900px){.mp .g{grid-template-columns:1fr}.mp .mapf{min-height:320px}}
 </style>
 <body>
 <div id="pre"><img src="logo.png" alt="Lex Talionis Abogados"><div class="ld"><i></i></div></div>
@@ -399,7 +444,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 
 <header id="hd"><div class="wrap">
  <a class="logo" href="#top"><img src="logo.png" alt="Lex Talionis Abogados" width="153" height="46"></a>
- <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#comprobador">Comprobador</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#contacto">Contacto</a></nav>
+ <nav><a href="#despacho">El despacho</a><a href="#areas">Áreas de práctica</a><a href="#comprobador">Comprobador</a><a href="#caso">Tu caso</a><a href="#proceso">Cómo trabajamos</a><a href="#guia">Guía gratis</a><a href="#contacto">Contacto</a><a href="#mapa">Dónde estamos</a></nav>
  <a class="tel" href="tel:600872226"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>600 872 226</a>
  <button id="bg" aria-label="Menú"><i></i><i></i></button>
 </div></header>
@@ -449,16 +494,16 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
  </div>
 </section>
 
-<section class="sp ck2" id="comprobador">
+<section class="sp ck2 light" id="comprobador">
  <div class="wrap">
   <div class="hd">
    <div class="sec rv"><i>§ 03</i> Herramienta</div>
    <h2 class="rv">¿Puedo acogerme a la <em class="hl">segunda oportunidad</em>?</h2>
    <p class="lead rv">Cuatro preguntas rápidas para saber si tu caso suele encajar y qué conviene revisar primero. Es orientativo: cada situación se estudia de forma individual.</p>
   </div>
-  <div class="ckb rv">
-   <div><div class="ckp"><i id="ckbar"></i></div><div class="ckq" id="ckq"></div><button class="back" id="ckback" type="button" hidden>← Volver</button></div>
-   <div class="ckr" id="ckr"></div>
+  <div class="tool rv">
+   <div class="tsteps" id="tsteps"></div>
+   <div class="tbody"><div class="tq" id="ckq"></div><aside class="tr" id="ckr" aria-live="polite"></aside></div>
   </div>
  </div>
 </section>
@@ -466,7 +511,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 <section class="sp wzs" id="caso">
  <div class="wrap">
   <div class="sec rv"><i>§ 04</i> Tu caso</div>
-  <h2 class="wzt rv">Cuéntanos tu <em class="hl" style="color:#fff;background:var(--vio)">caso</em></h2>
+  <h2 class="wzt rv">Cuéntanos tu <em class="hl">caso</em></h2>
   <div class="wz rv"><div class="stp" id="stp"><i class="on"><b>1</b>Tu situación</i><i><b>2</b>Tus datos</i><i><b>3</b>Enviar</i></div><div class="pb"><u id="pbu"></u></div><div id="wzb"></div></div>
  </div>
 </section>
@@ -500,7 +545,7 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
 </section>
 
 
-<section class="sp nl" id="guia">
+<section class="sp nl light" id="guia">
  <div class="wrap">
   <div class="nl-cov rv"><span>Gratis</span><img src="guia-cover.jpg" alt="Portada de la guía Ley de la Segunda Oportunidad" loading="lazy"></div>
   <div>
@@ -542,6 +587,22 @@ footer b{display:block;font-family:var(--hd);font-weight:400;letter-spacing:.35e
     <a class="act" href="mailto:contacto@lextalionisabogados.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><div><small>Correo</small><b>contacto@lextalionis<wbr>abogados.com</b></div></a>
     <a class="act" style="grid-column:1/-1" href="https://www.google.com/maps/search/?api=1&query=Calle+Rafael+de+Riego+8+Madrid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>Cómo llegar</small><b>C/ Rafael de Riego, 8 · Atocha</b></div></a>
    </div>
+  </div>
+ </div>
+</section>
+
+<section class="sp mp" id="mapa">
+ <div class="wrap">
+  <div class="sec rv"><i>§ 09</i> Dónde estamos</div>
+  <div class="g">
+   <div class="rv"><h2>Ven a <em class="hl">vernos</em></h2>
+    <address>
+     <div><small>Despacho</small><b>C/ Rafael de Riego, 8<br>Primera planta · 28045 Madrid</b></div>
+     <div><small>Cómo llegar</small><span>A pocos pasos de la estación de Atocha (Metro y Cercanías).</span></div>
+    </address>
+    <a class="btn g mag" href="https://www.google.com/maps/dir/?api=1&destination=Calle+Rafael+de+Riego+8+Madrid" target="_blank" rel="noopener">Cómo llegar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+   <div class="mapf rv"><iframe title="Mapa del despacho Lex Talionis Abogados" src="https://www.google.com/maps?q=Calle+Rafael+de+Riego+8+28045+Madrid&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
  </div>
 </section>
@@ -630,43 +691,49 @@ onS();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Revisa el correo electrónico.';return}
   if(!q('#nlc').checked){er.textContent='Necesitamos tu aceptación para enviarte la guía.';return}
   er.textContent='';f.classList.add('off');q('#nlok').classList.add('on')})}
+ var CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',GO='<svg class="go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+ var IO={user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.600 8 7"/></svg>',brief:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M9 7V5a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 5v2M3 13h18"/></svg>',bld:'<svg viewBox="0 0 24 24"><path d="M5 21V5l9-2.500V21M14 9l5 2v10M3 21h18M9 8h1M9 12h1M9 16h1"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',clk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg>',
+  card:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg>',tax:'<svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M9.500 9v9M14.500 9v9M19 9v9M3 21h18"/></svg>',mix:'<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',q:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17v.01"/></svg>',
+  hm:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>',key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>',no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/></svg>'};
  var Q=[
-  {t:'¿Cuál es tu situación?',o:['Particular','Autónomo','Empresa o sociedad']},
-  {t:'¿Puedes pagar tus deudas cuando vencen?',o:['No, ya no puedo','Solo con mucha dificultad','Sí, aunque me cuesta']},
-  {t:'¿Qué tipo de deudas tienes?',o:['Bancos, tarjetas o préstamos','Hacienda o Seguridad Social','Un poco de todo','No lo tengo claro']},
-  {t:'¿Tienes vivienda en propiedad?',o:['Sí, con hipoteca','Sí, pagada','No']}
- ],A=[],box=q('#ckq'),res=q('#ckr'),bar=q('#ckbar'),bk=q('#ckback');
+  {l:'Situación',t:'¿Cuál es tu situación?',s:'La ley se aplica de forma distinta según seas persona física o sociedad.',o:[['user','Particular','Persona física con deudas personales'],['brief','Autónomo','Con actividad por cuenta propia'],['bld','Empresa o sociedad','S.L., S.A. u otra forma societaria']]},
+  {l:'Pagos',t:'¿Puedes pagar tus deudas cuando vencen?',s:'Es el punto clave: la ley está pensada para quien no puede afrontar sus pagos.',o:[['x','No, ya no puedo','Los pagos me desbordan'],['clk','Solo con mucha dificultad','Voy justo y temo no llegar'],['ok','Sí, aunque me cuesta','Todavía llego a todo']]},
+  {l:'Deudas',t:'¿Qué tipo de deudas tienes?',s:'No todas las deudas se tratan igual.',o:[['card','Bancos, tarjetas o préstamos','Deuda financiera y de consumo'],['tax','Hacienda o Seguridad Social','Deuda pública'],['mix','Un poco de todo','Varios tipos de acreedores'],['q','No lo tengo claro','Lo revisamos juntos']]},
+  {l:'Vivienda',t:'¿Tienes vivienda en propiedad?',s:'Afecta a cómo se plantea el plan de pagos.',o:[['hm','Sí, con hipoteca','Aún estoy pagándola'],['key','Sí, pagada','Sin hipoteca pendiente'],['no','No','Vivo de alquiler u otra situación']]}
+ ],A=[],box=q('#ckq'),res=q('#ckr'),stp=q('#tsteps'),prevV=0,R=2*Math.PI*44;
  if(!box)return;
  function wa(txt){return 'https://wa.me/34600872226?text='+encodeURIComponent(txt)}
- var LB=['Situación','Pagos','Deudas','Vivienda'];
  function verdict(){
-  var s=A[0],p=A[1],d=A[2],v=A[3],h,t,l=[];
-  if(s===2){h='Probablemente, otra vía';t='Las empresas y sociedades no siguen esta ley, sino el procedimiento concursal.';l=['Revisar si procede el concurso de acreedores','Estudiar la situación del autónomo o socio, si lo hubiera']}
-  else if(p===2){h='Por ahora, quizá no es el momento';t='Si todavía puedes afrontar los pagos, suele haber otras opciones antes de acudir a esta ley.';l=['Revisar si hay cláusulas o intereses abusivos','Valorar una reunificación o negociación de deudas','Volver a comprobarlo si tu situación empeora']}
-  else{h='Tu caso podría encajar';t='Con lo que nos cuentas, conviene un estudio previo para confirmarlo.';
+  var s=A[0],p=A[1],d=A[2],v=A[3],h,t,l=[],f,lv;
+  if(s===2){f=12;lv='lo';h='Probablemente, otra vía';t='Las empresas y sociedades no siguen esta ley, sino el procedimiento concursal.';l=['Revisar si procede el concurso de acreedores','Estudiar la situación del autónomo o socio, si lo hubiera']}
+  else if(p===2){f=28;lv='lo';h='Por ahora, quizá no es el momento';t='Si todavía puedes afrontar los pagos, suele haber otras opciones antes de acudir a esta ley.';l=['Revisar si hay cláusulas o intereses abusivos','Valorar una reunificación o negociación de deudas','Volver a comprobarlo si tu situación empeora']}
+  else{f=p===0?92:74;lv=p===0?'hi':'';h=p===0?'Tu caso podría encajar':'Podría encajar, conviene revisarlo';t='Con lo que nos cuentas, conviene un estudio previo para confirmarlo.';
    l=['Reunir el listado de deudas y acreedores','Revisar tus ingresos, bienes y gastos actuales'];
    if(d===1)l.push('Las deudas con Hacienda y Seguridad Social tienen un límite de exoneración');
    if(d===0||d===2)l.push('Comprobar qué deudas con bancos y financieras se pueden cancelar');
    if(v===0)l.push('Estudiar cómo afecta la hipoteca a tu vivienda y al plan de pagos');
    if(v===1)l.push('Analizar el efecto sobre tu vivienda en propiedad');
    if(s===1)l.push('Separar las deudas personales de las de la actividad')}
-  return {h:h,t:t,l:l,ok:(s!==2&&p!==2)}}
- function wa(txt){return 'https://wa.me/34600872226?text='+encodeURIComponent(txt)}
+  return {h:h,t:t,l:l,f:f,lv:lv}}
+ function steps(){stp.innerHTML=Q.map(function(x,i){var n=A.length,c=i<n?'done':i===n?'cur':'';return '<button type="button" class="'+c+'" data-i="'+i+'"'+(i<n?'':' tabindex="-1"')+'><b>'+(i<n?CK:i+1)+'</b><span>'+x.l+'</span></button>'}).join('');
+  qa('#tsteps .done').forEach(function(b){b.onclick=function(){A.length=+b.dataset.i;draw()}})}
  function panel(){
-  var n=A.length,done=n>=Q.length,seg='',rows='';
-  for(var i=0;i<4;i++)seg+='<i class="'+(i<n?'on':'')+'"></i>';
-  for(var i=0;i<4;i++){var on=i<n;rows+='<div class="ckrow'+(on?' on':'')+(i===n&&!done?' cur':'')+'"><span class="ckn">'+(on?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':(i+1))+'</span><span class="ckl">'+LB[i]+'</span><b>'+(on?Q[i].o[A[i]]:'—')+'</b></div>'}
-  var out='<div class="ckh"><small>Tu ficha</small><div class="ckseg">'+seg+'</div></div><div class="ckrows">'+rows+'</div>';
-  if(done){var r=verdict();
-   out+='<div class="ckv'+(r.ok?' ok':'')+'"><h4>'+r.h+'</h4><p>'+r.t+'</p><ul>'+r.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><a class="btn g" href="'+wa('Hola, he hecho el comprobador de la web y me gustaría consultar mi caso de segunda oportunidad.')+'" target="_blank" rel="noopener">Consulta gratuita por WhatsApp</a>'}
-  else out+='<p class="ckhint">'+(n?'Faltan '+(Q.length-n)+(Q.length-n>1?' preguntas':' pregunta')+' para ver tu resultado.':'Tu ficha se va completando según respondes.')+'</p>';
-  out+='<div class="na">Orientación general, no asesoramiento jurídico.</div>';
-  res.innerHTML=out}
- function draw(){var i=A.length;bar.style.width=(i/Q.length*100)+'%';bk.hidden=!i;panel();
-  if(i>=Q.length){box.innerHTML='<small>Completado</small><h3>Gracias por responder</h3><div class="cko"><button type="button" id="ckre">Empezar de nuevo</button></div>';q('#ckre').onclick=function(){A=[];draw()};return}
-  box.innerHTML='<small>Pregunta '+(i+1)+' de '+Q.length+'</small><h3>'+Q[i].t+'</h3><div class="cko">'+Q[i].o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>'}).join('')+'</div>';
-  qa('#ckq .cko button').forEach(function(b){b.onclick=function(){A.push(+b.dataset.k);draw()}})}
- bk.onclick=function(){A.pop();draw()};draw();
+  var n=A.length,done=n>=Q.length,rows='',r=done?verdict():null,val=done?r.f/100:n/Q.length;
+  for(var i=0;i<4;i++){var on=i<n;rows+='<div class="ckrow'+(on?' on':'')+(i===n&&!done?' cur':'')+'"><span class="ckl">'+Q[i].l+'</span><b>'+(on?Q[i].o[A[i]][1]:'—')+'</b></div>'}
+  var ring='<div class="ring'+(done?' '+r.lv:'')+'"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fgc" cx="50" cy="50" r="44" stroke-dasharray="'+R+'" style="stroke-dashoffset:'+R*(1-prevV)+'"/></svg><span><div>'+(done?r.f+'%':n+'/4')+'<small>'+(done?'encaje':'respuestas')+'</small></div></span></div>';
+  var out='<div class="trh">'+ring+'<div><small class="k">Tu ficha</small><h4>'+(done?r.h:'Se completa según respondes')+'</h4></div></div><div class="ckrows">'+rows+'</div>';
+  if(done)out+='<div class="ckv"><p>'+r.t+'</p><ol>'+r.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="tcta"><a class="btn g" href="'+wa('Hola, he hecho el comprobador de la web y me gustaría consultar mi caso de segunda oportunidad.')+'" target="_blank" rel="noopener">Consulta gratuita por WhatsApp</a><a class="btn o" href="tel:600872226">Llamar</a></div>';
+  else out+='<p class="ckhint">'+(n?'Faltan '+(Q.length-n)+(Q.length-n>1?' preguntas':' pregunta')+' para ver tu resultado.':'Responde la primera pregunta para empezar.')+'</p>';
+  out+='<div class="na">Indicador orientativo. No es asesoramiento jurídico ni sustituye al estudio de tu caso.</div>';
+  res.innerHTML=out;prevV=val;var fg=res.querySelector('.fgc');requestAnimationFrame(function(){requestAnimationFrame(function(){fg.style.strokeDashoffset=R*(1-val)})})}
+ function draw(){var i=A.length;steps();panel();
+  if(i>=Q.length){box.innerHTML='<div class="tdone">'+CK+'</div><div class="no">Completado</div><h3>Ya tenemos tu ficha</h3><p class="sub">Revisa tu resultado orientativo. Si quieres, lo vemos contigo sin compromiso.</p><button type="button" class="again" id="ckre">Empezar de nuevo</button>';q('#ckre').onclick=function(){A=[];draw()};return}
+  var X=Q[i];
+  box.innerHTML='<div class="no">Pregunta '+(i+1)+' de '+Q.length+'</div><h3>'+X.t+'</h3><p class="sub">'+X.s+'</p><div class="opts">'+X.o.map(function(o,k){return '<button type="button" class="opt" data-k="'+k+'"><span class="oi">'+IO[o[0]]+'</span><div><b>'+o[1]+'</b><small>'+o[2]+'</small></div>'+GO+'</button>'}).join('')+'</div>'+(i?'<button type="button" class="back" id="ckback">← Volver</button>':'');
+  qa('#ckq .opt').forEach(function(b){b.onclick=function(){b.classList.add('sel');setTimeout(function(){A.push(+b.dataset.k);draw()},st?0:260)}});
+  var bk=q('#ckback');if(bk)bk.onclick=function(){A.pop();draw()}}
+ draw();
 })();
 </script>
 </body>
