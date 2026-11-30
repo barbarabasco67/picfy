@@ -86,7 +86,7 @@ section{padding:clamp(5rem,10vw,9rem) 0;position:relative}
 /* galeria */
 .gl{background:var(--bk);color:var(--bg);padding:0}
 .gl .pin{position:relative}
-.gl .sx{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2.4rem}
+.gl .sx{position:sticky;top:0;overflow:hidden;display:flex;flex-direction:column;gap:2.4rem;padding:6.5rem 0 3.5rem}
 .gl h2{padding:0 4.5vw}.gl h2 .mk{background:linear-gradient(transparent 58%,var(--pk) 58% 92%,transparent 92%)}
 .gl .tr{display:flex;gap:1.4rem;padding:0 4.5vw;will-change:transform}
 .gl .tr figure{flex:none;width:min(30vw,380px);aspect-ratio:.8;border-radius:22px;overflow:hidden;background:#232325;position:relative}
@@ -276,7 +276,7 @@ tk();
 /* scroll */
 var pin=$('#pin'),tr=$('#tr');
 function onS(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#hd').classList.toggle('s',y>40);$('#prog').style.transform='scaleX('+(y/h)+')';
- if(innerWidth>980&&pin){var max=Math.max(0,tr.scrollWidth-innerWidth+innerWidth*.05);pin.style.height=(max+innerHeight)+'px';var r=pin.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/max));tr.style.transform='translateX('+(-p*max)+'px)'}else if(pin){pin.style.height=''}
+ if(innerWidth>980&&pin){var max=Math.max(0,tr.scrollWidth-innerWidth+innerWidth*.05);var sh=$('.sx').offsetHeight;pin.style.height=(max+sh)+'px';var r=pin.getBoundingClientRect(),p=max?Math.max(0,Math.min(1,-r.top/max)):0;tr.style.transform='translateX('+(-p*max)+'px)'}else if(pin){pin.style.height=''}
  if(!RM)$$('.col .p').forEach(function(e){e.style.translate='0 '+(y*(+e.dataset.px)/100)+'px'})}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
 /* tilt + cursor */
