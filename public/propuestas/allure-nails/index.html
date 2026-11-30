@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Allure Nails Madrid · Manicura, pedicura y estética en Santa Feliciana</title>
+<meta name="description" content="Centro de estética en Madrid: manicura, pedicura, pestañas, cejas, depilación y tratamientos. Reserva tu cita por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0d3b45;--teal2:#082a32;--cream:#fff5e8;--peach:#f6d6c0;--sand:#f1e3d2;--terra:#c4694b;--ink:#15262a;--mut:#5f6f71;--pol:#c4694b;--d:'Instrument Serif',Georgia,serif;--b:'DM Sans',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--b);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1240px,90vw);margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.3rem,5.2vw,4.6rem)}h2 em,h1 em{font-style:italic;color:var(--terra)}
+.eb{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--terra);display:flex;align-items:center;gap:.8rem}
+.eb:before{content:"";width:34px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.7rem;border-radius:99px;font-weight:500;font-size:.95rem;transition:transform .25s,background .3s,color .3s;will-change:transform}
+.btn.p{background:var(--teal);color:var(--cream)}.btn.p:hover{background:var(--terra)}
+.btn.o{border:1px solid rgba(13,59,69,.35)}.btn.o:hover{background:var(--teal);color:var(--cream)}
+.btn svg{width:16px;height:16px;transition:transform .3s}.btn:hover svg{transform:translateX(4px)}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:1000;background:var(--teal);display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#pre.out{transform:translateY(-100%)}
+#pre svg{width:min(420px,70vw)}#pre path{fill:none;stroke:var(--peach);stroke-width:5;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:dr 1.6s .1s cubic-bezier(.6,0,.3,1) forwards}
+#pre b{position:absolute;bottom:14%;font-family:var(--d);font-style:italic;color:var(--peach);font-size:1.6rem;font-weight:400;opacity:0;animation:fi .8s 1s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pol);z-index:950;transition:background .4s}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.3rem 0;transition:background .4s,padding .4s,box-shadow .4s}
+header.s{background:rgba(255,245,232,.86);backdrop-filter:blur(14px);padding:.7rem 0;box-shadow:0 1px 0 rgba(13,59,69,.1)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{font-family:var(--d);font-size:1.9rem;line-height:.9;color:var(--teal)}.logo i{display:block;margin-left:1.1em;color:var(--terra)}
+nav{display:flex;gap:2rem;font-size:.9rem;font-weight:500}nav a{position:relative;padding:.3rem 0}nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .35s}nav a:hover:after{transform:scaleX(1)}
+.hb{display:none;width:44px;height:44px;border:1px solid rgba(13,59,69,.3);border-radius:50%;place-items:center}.hb span{display:block;width:16px;height:1.5px;background:var(--teal);box-shadow:0 5px 0 var(--teal),0 -5px 0 var(--teal)}
+/* hero */
+.hero{min-height:100svh;padding:9rem 0 4rem;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;min-height:calc(100svh - 13rem)}
+.hero h1{font-size:clamp(3.2rem,8.2vw,7.6rem);color:var(--teal);margin:1.4rem 0 1.6rem}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+body.go .hero h1 span>i{transform:none}.hero h1 span:nth-child(2)>i{transition-delay:.12s}
+.hero p.l{max-width:46ch;font-size:1.1rem;color:var(--mut)}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.loc{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(13,59,69,.15);font-size:.85rem;color:var(--mut)}.loc b{display:block;color:var(--teal);font-size:1rem;font-weight:500}
+.arch{position:relative;justify-self:end;width:min(470px,100%);aspect-ratio:.78}
+.arch .im{position:absolute;inset:0;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--sand);clip-path:inset(100% 0 0 0 round 999px 999px 24px 24px);transition:clip-path 1.5s .2s cubic-bezier(.7,0,.2,1)}
+body.go .arch .im{clip-path:inset(0 0 0 0 round 999px 999px 24px 24px)}
+.arch img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--py,0))}
+.arch .ring{position:absolute;inset:-22px;border:1px dashed rgba(196,105,75,.55);border-radius:999px 999px 40px 40px;animation:sp 40s linear infinite}
+.chip{position:absolute;background:var(--cream);border-radius:99px;padding:.7rem 1.1rem;font-size:.82rem;font-weight:500;box-shadow:0 14px 40px rgba(13,59,69,.18);display:flex;gap:.6rem;align-items:center;animation:fl 6s ease-in-out infinite}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--pol);transition:background .4s}
+.chip.a{left:-8%;bottom:20%}.chip.b{right:-4%;top:14%;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-12px)}}@keyframes sp{to{transform:rotate(1turn)}}
+.leaf{position:absolute;opacity:.5;pointer-events:none;z-index:-1}.leaf.l1{left:-30px;top:18%;width:90px}.leaf.l2{right:-10px;top:8%;width:150px;transform:scaleX(-1)}
+/* marquee */
+.mq{background:var(--teal);color:var(--peach);overflow:hidden;padding:1.1rem 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:2.6rem;animation:mq 34s linear infinite;font-family:var(--d);font-size:1.9rem;font-style:italic}
+.mq span:after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--terra);margin-left:2.6rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(5rem,10vw,9rem) 0;position:relative}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* esmalte */
+.es{background:var(--peach)}
+.es .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.hand{position:relative;aspect-ratio:1.05;background:radial-gradient(circle at 50% 60%,var(--cream),rgba(255,245,232,.0) 70%)}
+.hand svg{width:100%;height:100%;overflow:visible}
+.nl{transition:fill .5s;filter:drop-shadow(0 10px 14px rgba(21,38,42,.25))}
+.nl-h{fill:#fff;opacity:.38;transition:opacity .4s}
+body.m .nl-h{opacity:0}
+.fin{display:flex;gap:.5rem;margin:1.6rem 0 1rem;flex-wrap:wrap}
+.fin button{padding:.55rem 1.1rem;border:1px solid rgba(13,59,69,.3);border-radius:99px;font-size:.85rem;font-weight:500;transition:.25s}
+.fin button.on,.fin button:hover{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin:1.2rem 0 1.6rem;max-width:460px}
+.sw button{aspect-ratio:1;border-radius:50%;position:relative;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),inset 0 6px 8px rgba(255,255,255,.3);transition:transform .3s}
+.sw button:hover{transform:scale(1.12)}
+.sw button.on:after{content:"";position:absolute;inset:-6px;border:1.5px solid var(--teal);border-radius:50%}
+.cn{font-family:var(--d);font-size:2.2rem;line-height:1}.cn small{display:block;font-family:var(--b);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:.3rem}
+.es p.l{color:#6a4d3f;max-width:44ch;margin-top:1rem}
+/* servicios */
+.sv .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:2.4rem 0 1.6rem}
+.tabs button{padding:.7rem 1.3rem;border:1px solid rgba(13,59,69,.25);border-radius:99px;font-weight:500;font-size:.9rem;transition:.25s}
+.tabs button.on,.tabs button:hover{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.menu{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.menu .ph{position:sticky;top:6rem;aspect-ratio:.82;border-radius:24px 24px 200px 24px;overflow:hidden;background:var(--sand)}
+.menu .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.lst{list-style:none;border-top:1px solid rgba(13,59,69,.18)}
+.lst li{display:grid;grid-template-columns:1fr auto;gap:.4rem 1.2rem;padding:1.3rem .6rem;border-bottom:1px solid rgba(13,59,69,.18);transition:background .3s,padding .3s;animation:up .6s both}
+.lst li:hover{background:rgba(246,214,192,.45);padding-left:1.2rem}
+.lst b{font-family:var(--d);font-weight:400;font-size:1.65rem;line-height:1.1}.lst .pr{font-family:var(--d);font-size:1.65rem;color:var(--terra);white-space:nowrap}
+.lst p{grid-column:1/2;font-size:.9rem;color:var(--mut);max-width:52ch}.lst .du{grid-column:2;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:right;align-self:end}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+/* novias */
+.nv{background:var(--teal);color:var(--cream);overflow:hidden}
+.nv h2 em{color:var(--peach)}.nv .eb{color:var(--peach)}
+.nv .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.pk{border:1px solid rgba(246,214,192,.4);border-radius:28px;padding:2.2rem;background:linear-gradient(160deg,rgba(246,214,192,.12),rgba(246,214,192,.02));position:relative}
+.pk small{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:var(--peach);font-weight:700}
+.pk h3{font-size:2.4rem;margin:.5rem 0 1rem}.pk ul{list-style:none;display:grid;gap:.6rem;margin-bottom:1.6rem}
+.pk li{display:flex;gap:.7rem;color:rgba(255,245,232,.9)}.pk li svg{flex:none;width:18px;height:18px;margin-top:.25rem;stroke:var(--peach);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pk .pc{font-family:var(--d);font-size:3.4rem;line-height:1;color:var(--peach)}.pk .pc small{font-family:var(--b);font-size:.8rem;letter-spacing:.1em;margin-left:.6rem;color:rgba(255,245,232,.7)}
+.pk .gift{margin-top:1.2rem;padding-top:1.2rem;border-top:1px dashed rgba(246,214,192,.4);font-size:.9rem;color:rgba(255,245,232,.8)}
+/* reseñas */
+.rs{background:var(--sand)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.rc{background:var(--cream);border-radius:22px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem;transition:transform .4s,box-shadow .4s}
+.rc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(13,59,69,.12)}
+.st{display:flex;gap:3px}.st svg{width:16px;height:16px;fill:var(--terra)}
+.rc p{font-family:var(--d);font-size:1.45rem;line-height:1.25}.rc b{font-size:.85rem;font-weight:500;color:var(--mut);margin-top:auto}
+/* reserva */
+.bk .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.bkc{background:var(--teal);color:var(--cream);border-radius:30px;padding:clamp(1.6rem,3.5vw,2.8rem);box-shadow:0 40px 80px rgba(13,59,69,.25)}
+.bkp{display:flex;gap:.5rem;margin-bottom:1.8rem}.bkp i{flex:1;height:3px;border-radius:3px;background:rgba(255,245,232,.2);transition:background .4s}.bkp i.on{background:var(--peach)}
+.bkc small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--peach);font-weight:700}
+.bkc h3{font-size:2rem;margin:.5rem 0 1.4rem}
+.opt{display:flex;flex-wrap:wrap;gap:.6rem}
+.opt button{padding:.8rem 1.2rem;border:1px solid rgba(246,214,192,.45);border-radius:99px;font-size:.92rem;transition:.25s;text-align:left}
+.opt button:hover,.opt button.on{background:var(--peach);color:var(--teal);border-color:var(--peach)}
+.dys{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.dys button{padding:.8rem .4rem;border:1px solid rgba(246,214,192,.45);border-radius:16px;text-align:center;line-height:1.2;transition:.25s}
+.dys button span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}.dys button b{font-family:var(--d);font-size:1.7rem;font-weight:400}
+.dys button:hover,.dys button.on{background:var(--peach);color:var(--teal);border-color:var(--peach)}
+.fr{display:flex;gap:.6rem;margin-top:1rem}.fr button{flex:1;padding:.9rem;border:1px solid rgba(246,214,192,.45);border-radius:14px;transition:.25s}.fr button:hover,.fr button.on{background:var(--peach);color:var(--teal);border-color:var(--peach)}
+.bkc input{width:100%;padding:1rem 1.2rem;border-radius:14px;border:1px solid rgba(246,214,192,.45);background:rgba(255,255,255,.07);color:#fff;font:inherit;outline:none;margin-bottom:.8rem}.bkc input::placeholder{color:rgba(255,245,232,.6)}.bkc input:focus{border-color:var(--peach)}
+.bkc .sum{border:1px dashed rgba(246,214,192,.45);border-radius:16px;padding:1rem 1.2rem;margin:0 0 1.2rem;font-size:.92rem;color:rgba(255,245,232,.9)}
+.bkc .sum b{color:var(--peach);font-weight:500}
+.bkc .nx{margin-top:1.6rem;display:flex;gap:1rem;align-items:center}.bkc .bk2{font-size:.85rem;text-decoration:underline;text-underline-offset:3px;color:rgba(255,245,232,.8)}
+.bkc .btn.p{background:var(--peach);color:var(--teal)}.bkc .btn.p:hover{background:var(--cream)}.bkc .btn[disabled]{opacity:.4;pointer-events:none}
+.ct{list-style:none;margin-top:2.2rem;display:grid;gap:1.1rem}.ct li{display:flex;gap:1rem;align-items:flex-start}.ct svg{flex:none;width:22px;height:22px;stroke:var(--terra);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:.2rem}.ct small{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:700}.ct b{font-weight:500;font-size:1.05rem}
+.bk p.l{color:var(--mut);max-width:42ch;margin-top:1rem}
+/* footer */
+footer{background:var(--teal2);color:rgba(255,245,232,.8);padding:5rem 0 2rem;border-radius:44px 44px 0 0;margin-top:-1px}
+.fw{font-family:var(--d);font-size:clamp(4rem,15vw,13rem);line-height:.85;color:rgba(246,214,192,.9);letter-spacing:-.02em;margin-bottom:3rem}.fw i{color:var(--terra)}
+.fc{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2.4rem;padding-bottom:3rem;border-bottom:1px solid rgba(246,214,192,.2)}
+.fc h4{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--peach);margin-bottom:1rem}.fc a,.fc span{display:block;margin-bottom:.5rem;font-size:.95rem}.fc a:hover{color:var(--peach)}
+.fb{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;font-size:.82rem;color:rgba(255,245,232,.55)}
+.wa{position:fixed;right:1.2rem;bottom:1.2rem;z-index:120;display:flex;align-items:center;gap:.7rem;background:#25a85a;color:#fff;padding:.9rem 1.2rem;border-radius:99px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .3s}.wa:hover{transform:translateY(-3px)}.wa svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+@media(max-width:980px){nav{display:none}.hb{display:grid}.hero .w,.es .w,.menu,.nv .w,.bk .w,.rg{grid-template-columns:1fr}.arch{justify-self:center;width:min(400px,86%)}.menu .ph{position:relative;top:0;aspect-ratio:1.4;border-radius:24px}.fc{grid-template-columns:1fr 1fr}.chip.a{left:0}.chip.b{right:0}.es .hand{order:-1}}
+@media(max-width:560px){.fc{grid-template-columns:1fr}.dys{grid-template-columns:repeat(4,1fr)}.sw{grid-template-columns:repeat(6,1fr);gap:.5rem}.lst b,.lst .pr{font-size:1.35rem}.wa span{display:none}.wa{padding:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+.mnav{position:fixed;inset:0;z-index:99;background:var(--teal);color:var(--cream);display:none;flex-direction:column;justify-content:center;gap:1.4rem;padding:2rem;font-family:var(--d);font-size:2.6rem}.mnav.on{display:flex}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><svg viewBox="0 0 420 90"><path d="M10 60C60 10 90 90 140 45S210 20 250 55 340 80 410 25"/></svg><b>Allure Nails</b></div>
+<div id="prog"></div>
+<header id="hd"><div class="w"><a class="logo" href="#top" aria-label="Allure Nails Madrid">Allure<i>Nails</i></a>
+<nav><a href="#esmalte">Tu esmalte</a><a href="#servicios">Servicios</a><a href="#novias">Novias</a><a href="#opiniones">Opiniones</a><a href="#reserva">Contacto</a></nav>
+<a class="btn p" href="#reserva" style="padding:.75rem 1.4rem">Reservar</a><button class="hb" id="hb" aria-label="Menú"><span></span></button></div></header>
+<div class="mnav" id="mn"><a href="#esmalte">Tu esmalte</a><a href="#servicios">Servicios</a><a href="#novias">Novias</a><a href="#opiniones">Opiniones</a><a href="#reserva">Reservar</a></div>
+
+<main id="top">
+<section class="hero"><img class="leaf l1" src="https://www.allurenails.es/wp-content/uploads/2023/09/leaf@2x.png" alt="" aria-hidden="true"><img class="leaf l2" src="https://www.allurenails.es/wp-content/uploads/2023/09/leaf@2x.png" alt="" aria-hidden="true">
+<div class="w"><div>
+<div class="eb">Centro de estética · Madrid</div>
+<h1><span><i>Uñas perfectas,</i></span><span><i><em>mimo</em> de verdad.</i></span></h1>
+<p class="l">Manicura, pedicura, pestañas, cejas y tratamientos en un local acogedor de Santa Feliciana. Trabajo detallado, producto cuidado y precios accesibles.</p>
+<div class="cta"><a class="btn p" href="#reserva">Reservar cita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#servicios">Ver servicios y precios</a></div>
+<div class="loc"><div><b>C. de Sta. Feliciana, 5</b>28010 Madrid</div><div><b>601 18 49 25</b>WhatsApp</div></div>
+</div>
+<div class="arch"><div class="ring"></div><div class="im"><img id="hi" src="https://www.allurenails.es/wp-content/uploads/2023/09/woman-applying-transparent-base-coat-on-her-nails.jpg" alt="Aplicación de esmalte en manicura"></div>
+<div class="chip a"><i></i>Manicura permanente · 30 €</div><div class="chip b"><i></i>Pedicura Allure Spa · 48 €</div></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section class="es" id="esmalte"><div class="w">
+<div class="hand rv"><svg viewBox="0 0 400 380" id="nails" aria-label="Vista previa de uñas"></svg></div>
+<div><div class="eb rv">Prueba tu color</div>
+<h2 class="rv" style="margin:1.2rem 0 0">Elige tu <em>esmalte</em></h2>
+<p class="l rv">Toca un color y mira cómo quedaría. Cuando lo tengas claro, lo reservas con un clic y lo dejamos preparado para tu cita.</p>
+<div class="fin rv" id="fin"><button class="on" data-f="g">Brillo</button><button data-f="m">Mate</button><button data-f="f">Francesa</button></div>
+<div class="sw rv" id="sw"></div>
+<div class="cn rv"><small>Tu elección</small><span id="cname">Terracota</span></div>
+<div class="cta rv"><a class="btn p" href="#reserva" id="pickbtn">Reservar con este color <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></div></section>
+
+<section class="sv" id="servicios"><div class="w">
+<div class="hd"><div><div class="eb rv">Carta de servicios</div><h2 class="rv" style="margin-top:1.2rem">Todo para <em>cuidarte</em></h2></div><p class="rv" style="max-width:38ch;color:var(--mut)">Precios y duraciones reales del centro. Si dudas qué te conviene, te asesoramos en la cita.</p></div>
+<div class="tabs rv" id="tabs"></div>
+<div class="menu"><div class="ph rv"><img id="tph" src="" alt=""></div><ul class="lst" id="lst"></ul></div>
+</div></section>
+
+<section class="nv" id="novias"><div class="w">
+<div><div class="eb rv">Para la boda perfecta</div><h2 class="rv" style="margin:1.2rem 0">Pack <em>novias</em></h2><p class="rv" style="max-width:44ch;color:rgba(255,245,232,.8)">Llega a tu día con manos, pies y piel cuidados. Elige el pack y lo adaptamos a ti.</p><div class="cta rv"><a class="btn p" style="background:var(--peach);color:var(--teal)" href="#reserva" data-svc="Pack novias">Consultar mi pack</a></div></div>
+<div class="pk rv"><small>Pack Clásico</small><h3>Allure Nails Novias</h3>
+<ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Manicura y pedicura clásica</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Diseño de cejas</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Depilación de 3 zonas a elegir</li></ul>
+<div class="pc">70 €<small>PACK</small></div><div class="gift">De regalo: parafina en manos y pies. También hay un pack Allure con manicura y pedicura permanente y más tratamientos: pregúntanos.</div></div>
+</div></section>
+
+<section class="rs" id="opiniones"><div class="w"><div class="eb rv">Clientas</div><h2 class="rv" style="margin-top:1.2rem">Lo que <em>dicen</em></h2>
+<div class="rg">
+<div class="rc rv"><div class="st" aria-label="5 estrellas"></div><p>“Nos sentimos en casa. Precios súper accesibles.”</p><b>Astrid Diaz</b></div>
+<div class="rc rv"><div class="st" aria-label="5 estrellas"></div><p>“Vengo hace más de 8 años y son increíbles.”</p><b>Gina Contreras</b></div>
+<div class="rc rv"><div class="st" aria-label="5 estrellas"></div><p>“Siempre puntuales, tomándose su tiempo con cada clienta.”</p><b>Laura Ricci</b></div>
+<div class="rc rv"><div class="st" aria-label="5 estrellas"></div><p>“La limpieza del local es muy cuidada y es muy acogedor.”</p><b>Clienta de Allure Nails</b></div>
+<div class="rc rv"><div class="st" aria-label="5 estrellas"></div><p>“Relación calidad precio excelente.”</p><b>Clienta de Allure Nails</b></div>
+<div class="rc rv"><div class="st" aria-label="5 estrellas"></div><p>“Todo muy artesanal. Me gusta estar en sus manos.”</p><b>Lia Beltrán</b></div>
+</div></div></section>
+
+<section class="bk" id="reserva"><div class="w">
+<div><div class="eb rv">Reserva</div><h2 class="rv" style="margin:1.2rem 0 0">Pide tu <em>cita</em></h2>
+<p class="l rv">Elige servicio, día y franja. Te abrimos WhatsApp con el mensaje listo y te confirmamos la hora.</p>
+<ul class="ct rv">
+<li><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>Dónde estamos</small><a href="https://www.google.com/maps/search/?api=1&query=Calle+de+Santa+Feliciana+5+Madrid" target="_blank" rel="noopener"><b>C. de Sta. Feliciana, 5, local</b><br>28010 Madrid</a></div></li>
+<li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><small>Teléfono</small><a href="tel:+34912872111"><b>912 87 21 11</b></a></div></li>
+<li><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg><div><small>WhatsApp</small><a href="https://wa.me/34601184925" target="_blank" rel="noopener"><b>601 18 49 25</b></a></div></li>
+</ul></div>
+<div class="bkc rv"><div class="bkp"><i class="on"></i><i></i><i></i></div><div id="bks"></div></div>
+</div></section>
+</main>
+
+<footer><div class="w"><div class="fw">Allure <i>Nails.</i></div>
+<div class="fc"><div><h4>Tu centro de estética en Madrid</h4><span>Manicura, pedicura, pestañas, cejas, depilación y tratamientos.</span></div>
+<div><h4>Visítanos</h4><span>C. de Sta. Feliciana, 5, local</span><span>28010 Madrid</span></div>
+<div><h4>Contacto</h4><a href="tel:+34912872111">912 87 21 11</a><a href="https://wa.me/34601184925">601 18 49 25</a><a href="mailto:info@allurenails.es">info@allurenails.es</a></div>
+<div><h4>Síguenos</h4><a href="https://www.instagram.com/allurenailsmadrid/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php" target="_blank" rel="noopener">Facebook</a></div></div>
+<div class="fb"><span>© 2026 Allure Nails Madrid</span><span>Aviso legal · Política de privacidad</span><span>Propuesta de diseño: Bedigy · página de ejemplo</span></div></div></footer>
+
+<a class="wa" href="https://wa.me/34601184925" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-.8.800a3.500 3.500 0 0 1-1.500-1.500l.8-.8-1-2z"/></svg><span>601 18 49 25</span></a>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function start(){$('#pre').classList.add('out');document.body.classList.add('go')}
+setTimeout(start,RM?100:2300);
+/* header y progreso */
+addEventListener('scroll',function(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#hd').classList.toggle('s',y>40);$('#prog').style.transform='scaleX('+(y/h)+')';
+ var hi=$('#hi');if(hi&&!RM&&y<innerHeight)hi.style.setProperty('--py',(-y*.06)+'px')},{passive:true});
+$('#hb').onclick=function(){$('#mn').classList.toggle('on')};$$('#mn a').forEach(function(a){a.onclick=function(){$('#mn').classList.remove('on')}});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.rv').forEach(function(e){io.observe(e)});
+/* marquee */
+var SV=['Manicura','Pedicura','Pestañas','Cejas con henna','Depilación','Masajes','Limpieza facial','Packs novias'];
+$('#mqi').innerHTML=SV.concat(SV).concat(SV).concat(SV).map(function(s){return'<span>'+s+'</span>'}).join('');
+/* estrellas */
+$$('.st').forEach(function(s){s.innerHTML=new Array(6).join('<svg viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>')});
+/* esmalte */
+var COL=[['Rojo cereza','#b3202f'],['Nude rosado','#e2b4a6'],['Terracota','#c4694b'],['Verde salvia','#8aa28b'],['Azul petróleo','#0e5a66'],['Lila bruma','#b9a4d8'],['Burdeos','#6b1f33'],['Blanco perla','#f3ece4'],['Coral','#f4806b'],['Chocolate','#4a2c24'],['Rosa chicle','#f2a0c0'],['Dorado','#c9a24b']];
+var N=[[70,150,56,120,-14],[130,92,52,140,-6],[200,70,54,150,2],[268,98,52,136,10],[326,170,50,104,24]];
+var nsvg='<defs><linearGradient id="nh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M60 380C60 300 100 250 200 250S340 300 340 380" fill="#f2c9b3" opacity=".55"/>';
+N.forEach(function(n,i){var x=n[0],y=n[1],w=n[2],h=n[3],r=n[4];nsvg+='<g transform="rotate('+r+' '+(x+w/2)+' '+(y+h)+')"><rect x="'+x+'" y="'+(y+h-8)+'" width="'+w+'" height="'+(60+i*4)+'" rx="22" fill="#f2c9b3"/><rect class="nl" id="n'+i+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(w/2.2)+'" fill="#c4694b"/><rect class="nl-h" x="'+(x+8)+'" y="'+(y+10)+'" width="10" height="'+(h-34)+'" rx="5" fill="url(#nh)" style="filter:none"/><path class="fr-t" id="f'+i+'" d="M'+x+' '+(y+h*.22)+'Q'+(x+w/2)+' '+(y+h*.42)+' '+(x+w)+' '+(y+h*.22)+'L'+(x+w)+' '+(y+w/2)+'Q'+(x+w)+' '+y+' '+(x+w/2)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+w/2)+'Z" fill="#fff" opacity="0" style="transition:opacity .4s"/></g>'});
+$('#nails').innerHTML=nsvg;
+var fin='g',cur=2;
+function paint(){var c=COL[cur][1];document.documentElement.style.setProperty('--pol',c);$('#cname').textContent=COL[cur][0]+(fin==='f'?' · francesa':fin==='m'?' · mate':'');
+ for(var i=0;i<5;i++){var f=fin==='f';$('#n'+i).setAttribute('fill',f?'#e9c9b9':c);$('#f'+i).style.opacity=f?.95:0}
+ document.body.classList.toggle('m',fin==='m')}
+$('#sw').innerHTML=COL.map(function(c,i){return'<button type="button" aria-label="'+c[0]+'" style="--c:'+c[1]+'" data-i="'+i+'"'+(i===cur?' class="on"':'')+'></button>'}).join('');
+$$('#sw button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;$$('#sw button').forEach(function(x){x.classList.toggle('on',x===b)});paint()}});
+$$('#fin button').forEach(function(b){b.onclick=function(){fin=b.dataset.f;$$('#fin button').forEach(function(x){x.classList.toggle('on',x===b)});paint()}});paint();
+/* servicios */
+var IM={Manicura:'woman-applying-transparent-base-coat-on-her-nails.jpg',Pedicura:'the-picture-of-ideal-done-manicure-and-pedicure.jpg','Pestañas y cejas':'woman-using-a-buffer-to-file-nail.jpg',Facial:'IMG-Allure-Nails.jpg',Depilación:'concept-of-nail-care-with-manicure-accessories-on-wooden-background.jpg',Corporal:'the-picture-of-ideal-done-manicure-and-pedicure.jpg'};
+var M={
+ 'Manicura':[['Manicura','18 €','Limado, cutículas, masaje y sérum hidratante antioxidante. Esmalte a elegir.','45 min'],['Manicura permanente','30 €','Uñas radiantes durante dos semanas.',''],['Manicura express','12 €','Manos suaves, forma y color en un momento.','15 min'],['Manicura spa','30 €','Sérum antiedad, crema hidratante, masaje y aceite de cutículas.','60 min'],['Retirada gel duro / acrílico','desde 10 €','',''],['Decoración de uñas','5 / 7 €','',''],['Extensión de uñas en gel','desde 50 / 60 €','',''],['Relleno de gel','desde 50 €','','']],
+ 'Pedicura':[['Pedicura clásica','30 €','Suplemento de durezas: 8 €.','45 min'],['Pedicura express','17 €','','20 min'],['Pedicura completa','38 €','Suplemento de durezas: 8 €.',''],['Pedicura Allure Spa','48 €','Nuestro tratamiento más completo para tus pies.','75 min'],['Pedicura semipermanente','40 €','Suplemento de durezas: 8 €.',''],['Retirada de semipermanente','5 / 7 €','','']],
+ 'Pestañas y cejas':[['Extensión de pestañas','70 €','Retoque cada tres semanas: 35 €.',''],['Volumen 2D','90 €','',''],['Volumen 3D','110 €','',''],['Lifting de pestañas + tinte','45 €','',''],['Diseño de cejas con henna','30 €','',''],['Laminado de cejas + henna','40 €','',''],['Retirada de extensiones','20 €','','']],
+ 'Facial':[['Limpieza facial profunda','50 €','','1 h'],['Tratamiento facial hidratante','65 €','','90 min']],
+ 'Depilación':[['Labio superior','6 €','',''],['Diseño de cejas','15 €','',''],['Repaso de cejas','11 €','',''],['Axilas','10 €','',''],['Piernas enteras','25 / 30 €','',''],['Ingles','12 / 14 €','',''],['Ingles brasileñas','16 €','',''],['Ingles completas','35 €','','']],
+ 'Corporal':[['Peeling corporal','45 €','','1 h'],['Masaje relajante','50 €','','1 h'],['Masaje relajante corto','20 €','','30 min'],['Masaje con piedras volcánicas','60 €','','1 h']]};
+var tk=Object.keys(M),ct='Manicura';
+$('#tabs').innerHTML=tk.map(function(k){return'<button type="button" data-k="'+k+'"'+(k===ct?' class="on"':'')+'>'+k+'</button>'}).join('');
+function draw(){$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.k===ct)});
+ $('#lst').innerHTML=M[ct].map(function(s,i){return'<li style="animation-delay:'+(i*.05)+'s"><b>'+s[0]+'</b><span class="pr">'+s[1]+'</span>'+(s[2]?'<p>'+s[2]+'</p>':'')+(s[3]?'<span class="du">'+s[3]+'</span>':'')+'</li>'}).join('');
+ var im=$('#tph');im.style.opacity=0;setTimeout(function(){im.src='https://www.allurenails.es/wp-content/uploads/2023/09/'+IM[ct];im.alt=ct;im.style.opacity=1},150)}
+$$('#tabs button').forEach(function(b){b.onclick=function(){ct=b.dataset.k;draw()}});draw();
+/* reserva */
+var S={svc:'',day:'',fr:'',nm:''},step=0,bks=$('#bks');
+var SL=['Manicura','Manicura permanente','Pedicura','Pedicura semipermanente','Pestañas','Cejas con henna','Depilación','Masaje','Limpieza facial','Pack novias'];
+var DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function days(){var a=[],d=new Date();for(var i=1;a.length<8;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()===0)continue;a.push(x)}return a}
+function bk(){var p=$$('.bkp i');p.forEach(function(e,i){e.classList.toggle('on',i<=step)});
+ if(step===0){bks.innerHTML='<small>Paso 1 de 3</small><h3>¿Qué te apetece?</h3><div class="opt">'+SL.map(function(s){return'<button type="button" class="'+(S.svc===s?'on':'')+'">'+s+'</button>'}).join('')+'</div>';$$('#bks .opt button').forEach(function(b){b.onclick=function(){S.svc=b.textContent;step=1;bk()}})}
+ else if(step===1){var ds=days();bks.innerHTML='<small>Paso 2 de 3</small><h3>¿Qué día te va bien?</h3><div class="dys">'+ds.map(function(d,i){var l=DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];return'<button type="button" data-l="'+l+'" class="'+(S.day===l?'on':'')+'"><span>'+DN[d.getDay()]+'</span><b>'+d.getDate()+'</b><span>'+MN[d.getMonth()]+'</span></button>'}).join('')+'</div><div class="fr"><button type="button" data-f="por la mañana" class="'+(S.fr==='por la mañana'?'on':'')+'">Mañana</button><button type="button" data-f="por la tarde" class="'+(S.fr==='por la tarde'?'on':'')+'">Tarde</button></div><div class="nx"><button class="bk2" type="button" id="bb">← Volver</button><button class="btn p" type="button" id="bn"'+(S.day&&S.fr?'':' disabled')+'>Continuar</button></div>';
+  $$('#bks .dys button').forEach(function(b){b.onclick=function(){S.day=b.dataset.l;bk()}});$$('#bks .fr button').forEach(function(b){b.onclick=function(){S.fr=b.dataset.f;bk()}});$('#bb').onclick=function(){step=0;bk()};$('#bn').onclick=function(){step=2;bk()}}
+ else{var msg=function(){return'Hola, me gustaría reservar cita para '+S.svc.toLowerCase()+' el '+S.day+', '+S.fr+'.'+(S.nm?' Soy '+S.nm+'.':'')+(window.__pc?' Me gustaría el color '+window.__pc+'.':'')};
+  bks.innerHTML='<small>Paso 3 de 3</small><h3>Casi lista</h3><input id="bn2" type="text" placeholder="Tu nombre" autocomplete="given-name"><div class="sum"><b>'+S.svc+'</b> · '+S.day+', '+S.fr+(window.__pc?'<br>Color: <b>'+window.__pc+'</b>':'')+'</div><div class="nx"><button class="bk2" type="button" id="bb">← Volver</button><a class="btn p" id="bgo" target="_blank" rel="noopener" href="#">Enviar por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
+  var up=function(){S.nm=$('#bn2').value.trim();$('#bgo').href='https://wa.me/34601184925?text='+encodeURIComponent(msg())};up();$('#bn2').oninput=up;$('#bb').onclick=function(){step=1;bk()}}}
+bk();
+$('#pickbtn').addEventListener('click',function(){window.__pc=COL[cur][0]+(fin==='f'?' (francesa)':fin==='m'?' (mate)':'');S.svc='Manicura';step=1;bk()});
+$$('[data-svc]').forEach(function(a){a.addEventListener('click',function(){S.svc=a.dataset.svc;step=1;bk()})});
+/* botones magnéticos */
+if(!RM&&matchMedia('(hover:hover)').matches)$$('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+</script>
+</body>
+</html>
