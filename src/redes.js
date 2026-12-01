@@ -5,6 +5,7 @@ import { currentUser } from './auth.js';
 import { redesPage, clientePage } from './appviews.js';
 import { AGENDA_KINDS, agendaReady } from './agenda.js';
 import { STATUSES, FORMATS, contenidosReady } from './contenidos.js';
+import { dropDocs } from './documentos.js';
 
 export const FONTS = {
   sans: { label: 'Moderna', css: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', w: 700 },
@@ -148,6 +149,7 @@ export function redesRoutes(app) {
       c.env.DB.prepare('DELETE FROM social_metrics WHERE client_id = ?').bind(cur.id),
       c.env.DB.prepare('DELETE FROM social_clients WHERE id = ?').bind(cur.id),
     ]);
+    await dropDocs(c.env, cur.id);
     return json({ ok: true });
   });
 

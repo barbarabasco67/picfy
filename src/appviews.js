@@ -971,8 +971,26 @@ ${contenidosView(true, statuses, formats, networks, true)}</div></main></div>`,
   });
 }
 
+function docsView() {
+  return `<div class="docs" id="docs">
+<div class="docbar">
+<nav class="doccrumbs" id="docCrumbs" aria-label="Ruta de carpetas"></nav>
+<div class="docact">
+<input class="docfind" id="docFind" type="search" placeholder="Buscar" aria-label="Buscar documentos" autocomplete="off">
+<button class="btn cbtn" type="button" id="docNewF">${ICON.plus} Carpeta</button>
+<button class="btn primary cbtn" type="button" id="docUp">${ICON.up} Subir archivos</button>
+<input type="file" id="docFile" multiple hidden>
+</div>
+</div>
+<div class="docdrop" id="docDrop" aria-live="polite"><div id="docList" class="doclist"></div><div class="docover" hidden>Suelta los archivos para subirlos aquí</div></div>
+<p class="muted small docnote">Hasta 25 MB por archivo. Se pueden ver PDF, imágenes, texto, audio y vídeo; Word, Excel y el resto se descargan.</p>
+<dialog id="docPrev" class="docprev"><div class="dpbox"><header><b id="dpName"></b><span class="spacer"></span><a class="btn cbtn" id="dpDl" href="#" download>${ICON.down} Descargar</a><button class="iconbtn" type="button" data-close aria-label="Cerrar">×</button></header><div class="dpbody" id="dpBody"></div><button class="dpnav prev" type="button" id="dpPrev" aria-label="Anterior">‹</button><button class="dpnav next" type="button" id="dpNext" aria-label="Siguiente">›</button></div></dialog>
+<dialog id="docMove" class="glassdlg"><form class="dlgbox" id="docMoveF"><header><h2>Mover a…</h2><button class="iconbtn" type="button" data-close aria-label="Cerrar">×</button></header><div id="docTree" class="doctree"></div><footer><span class="spacer"></span><button class="btn" type="button" data-close>Cancelar</button></footer></form></dialog>
+</div>`;
+}
+
 export function clientePage({ user, client, clients, metrics, fonts, networks, kinds, agendaOk, postsOk, statuses, formats, tab }) {
-  const tabs = [['contenidos', 'Contenidos'], ['calendario', 'Tareas'], ['ajustes', 'Ajustes']];
+  const tabs = [['contenidos', 'Contenidos'], ['calendario', 'Tareas'], ['documentos', 'Documentos'], ['ajustes', 'Ajustes']];
   const t = tabs.some((x) => x[0] === tab) ? tab : 'contenidos';
   const nets = Object.entries(client.networks).map(([k, n]) => {
     const label = esc(networks[k].label) + (n.handle ? ' · ' + esc(n.handle) : '');
@@ -982,6 +1000,8 @@ export function clientePage({ user, client, clients, metrics, fonts, networks, k
     ? contenidosView(postsOk, statuses, formats, networks)
     : t === 'calendario'
     ? (agendaOk ? `<div class="head cadd"><div></div><button class="btn primary cbtn" type="button" id="agAdd">${ICON.plus} Añadir</button></div>${agendaCore(kinds, clients, client.id)}` : '<div class="glass emptybox">Falta la migración de la agenda.</div>')
+    : t === 'documentos'
+    ? docsView()
     : t === 'seguimiento'
       ? `<div class="head cadd"><div></div><button class="btn primary cbtn" type="button" id="mtAdd">${ICON.plus} Anotar datos</button></div><div id="mtBoard" class="mtboard"></div>
 <dialog id="mtDlg" class="glassdlg"><form class="dlgbox" id="mtForm" autocomplete="off">
@@ -996,7 +1016,7 @@ export function clientePage({ user, client, clients, metrics, fonts, networks, k
 <div class="csfoot"><button class="btn danger" type="button" id="csDel">${ICON.trash} Borrar cliente</button><span class="spacer"></span><button class="btn primary" type="submit">Guardar</button></div></form>`;
   return appPage({
     title: client.name,
-    scripts: ['/app.js', '/icons.js'].concat(t === 'calendario' ? ['/agenda.js'] : t === 'contenidos' ? ['/contenidos.js'] : ['/cliente.js']),
+    scripts: ['/app.js', '/icons.js'].concat(t === 'calendario' ? ['/agenda.js'] : t === 'contenidos' ? ['/contenidos.js'] : t === 'documentos' ? ['/documentos.js'] : ['/cliente.js']),
     bodyAttrs: `data-agenda="${esc(JSON.stringify(kinds))}" data-clients="${esc(JSON.stringify(clients))}" data-client="${client.id}" data-nets="${esc(JSON.stringify(networks))}" data-statuses="${esc(JSON.stringify(statuses || {}))}" data-formats="${esc(JSON.stringify(formats || {}))}" data-metrics="${esc(JSON.stringify(metrics))}"`,
     body: shell({
       user, active: 'redes', crumbs: '<a href="/redes">Redes sociales</a>', collapsible: true,
