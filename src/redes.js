@@ -6,6 +6,7 @@ import { redesPage, clientePage } from './appviews.js';
 import { AGENDA_KINDS, agendaReady } from './agenda.js';
 import { STATUSES, FORMATS, contenidosReady } from './contenidos.js';
 import { dropDocs } from './documentos.js';
+import { dropNotas } from './notas.js';
 
 export const FONTS = {
   sans: { label: 'Moderna', css: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', w: 700 },
@@ -191,6 +192,7 @@ export function redesRoutes(app) {
       c.env.DB.prepare('DELETE FROM social_clients WHERE id = ?').bind(cur.id),
     ]);
     await dropDocs(c.env, cur.id);
+    await dropNotas(c.env, cur.id);
     await c.env.PHOTOS.delete(logoKey(cur.id)).catch(() => {});
     const m = await loadMeta(c.env, a.user.id); if (m[cur.id]) { delete m[cur.id]; await saveMeta(c.env, a.user.id, m).catch(() => {}); }
     return json({ ok: true });

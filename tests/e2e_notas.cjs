@@ -1,0 +1,58 @@
+// Notas por cliente: crear, escribir (guardado automático), fijar, buscar, borrar.
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const B = 'http://127.0.0.1:8787'; const ok = (c, m) => { if (!c) { console.log('FALLO:', m); process.exit(1); } console.log('PASS', m); };
+const today0 = () => new Date().toISOString().slice(0, 10);
+(async () => {
+  const b = await chromium.launch({ args: ['--no-sandbox'] }); const p = await (await b.newContext({ viewport: { width: 1300, height: 900 } })).newPage();
+  p.on('pageerror', (e) => { console.log('ERROR JS:', e.message); });
+  await p.goto(B + '/registro'); await p.fill('input[name=name]', 'R'); await p.fill('input[name=email]', `n${Date.now()}@t.es`); await p.fill('input[name=password]', 'clave12345'); await p.click('.au-submit'); await p.waitForURL(/galerias|inicio/);
+  await p.goto(B + '/redes'); await p.click('#rdAdd'); await p.fill('#rdForm input[name=name]', 'Krown'); await p.click('#rdForm [type=submit]'); await p.waitForURL(/\/redes\/[0-9a-f]{16}/);
+  const cid = p.url().match(/redes\/([0-9a-f]{16})/)[1];
+  ok(await p.locator('.ctabs a:has-text("Notas")').count() === 1, 'pestaña Notas');
+  await p.goto(B + '/redes/' + cid + '?t=notas'); await p.waitForSelector('#nAdd');
+  ok(await p.locator('#nEmpty:visible').count() === 1, 'vacío al principio');
+  await p.click('#nAdd'); await p.waitForSelector('#nEd:visible'); await p.fill('#nTitle', 'Tono de voz'); await p.fill('#nBody', 'Cercano, sin tecnicismos.\nHashtags: #krown #gym');
+  await p.waitForSelector('#nState:has-text("Guardado")'); ok(true, 'guardado automático');
+  await p.click('#nAdd'); await p.waitForFunction(() => document.querySelectorAll('.nitem').length === 2); await p.fill('#nTitle', 'Contactos'); await p.fill('#nBody', 'Marta 600 000 000'); await p.waitForSelector('#nState:has-text("Guardado")');
+  ok(await p.locator('.nitem').count() === 2, '2 notas en la lista');
+  await p.reload(); await p.waitForSelector('.nitem'); ok(await p.locator('.nitem').count() === 2, 'persisten al recargar');
+  // fecha y carpetas
+  await p.click('.nitem:has-text("Tono de voz")'); await p.fill('#nDate', '2026-01-15'); await p.waitForTimeout(500);
+  ok(await p.locator('.nmon').count() === 2, 'agrupadas por mes según su fecha');
+  p.once('dialog', (d) => d.accept('Briefing')); await p.click('#nFNew'); await p.waitForSelector('.nf.on:has-text("Briefing")'); ok(true, 'crear carpeta');
+  await p.click('#nAdd'); await p.waitForSelector('.nitem.on:not(:has-text("Tono")):not(:has-text("Contactos"))'); await p.fill('#nTitle', 'Reunión inicial'); await p.waitForSelector('#nState:has-text("Guardado")');
+  ok(await p.locator('.nitem').count() === 1, 'la nota nueva se crea dentro de la carpeta seleccionada');
+  await p.click('.nf[data-f="*"]'); ok(await p.locator('.nitem').count() === 3, 'Todas muestra 3');
+  await p.dragAndDrop('.nitem:has-text("Contactos")', '.nf:has-text("Briefing")'); await p.waitForTimeout(500);
+  await p.click('.nf:has-text("Briefing")'); ok(await p.locator('.nitem').count() === 2, 'arrastrar una nota a la carpeta');
+  await p.reload(); await p.waitForSelector('.nitem'); await p.click('.nf:has-text("Briefing")'); ok(await p.locator('.nitem').count() === 2, 'carpetas y fechas se guardan');
+  p.once('dialog', (d) => d.accept()); await p.click('#nFDel'); await p.waitForTimeout(500);
+  ok(await p.locator('.nitem').count() === 3, 'borrar carpeta conserva las notas');
+  await p.click('.nitem:has-text("Tono de voz")'); await p.fill('#nDate', today0());
+  await p.waitForTimeout(300);
+  await p.click('.nitem:has-text("Tono de voz")'); ok((await p.inputValue('#nBody')).includes('#krown'), 'se abre la nota con su texto');
+  await p.click('#nPin'); await p.waitForTimeout(500); await p.reload(); await p.waitForSelector('.nitem');
+  ok((await p.locator('.nitem b').first().textContent()) === 'Tono de voz' && await p.locator('.nitem .npin').count() === 1, 'nota fijada va arriba');
+  await p.fill('#nQ', 'marta'); ok(await p.locator('.nitem').count() === 1, 'buscar en el texto'); await p.fill('#nQ', '');
+  await p.screenshot({ path: '/tmp/picfy_shots/notas.png' });
+  p.once('dialog', (d) => d.accept()); await p.click('#nDel'); await p.waitForTimeout(600);
+  ok(await p.locator('.nitem').count() === 2, 'borrar nota');
+  const s = await (await b.newContext()).newPage(); await s.goto(B + '/'); ok(await s.evaluate(async (u) => (await fetch(u)).status, B + '/api/redes/' + cid + '/notas') === 401, 'sin sesión no se accede');
+  // Enlaces y accesos
+  await p.goto(B + '/redes/' + cid + '?t=notas'); await p.waitForSelector('#nSub');
+  await p.click('#nSub [data-s=enlaces]'); await p.click('#lkAdd'); await p.fill('#lkForm [name=url]', 'ejemplo.com/guia'); await p.fill('#lkForm [name=title]', 'Guía de marca'); await p.click('#lkForm [type=submit]');
+  await p.waitForSelector('.lkrow:has-text("Guía de marca")'); ok((await p.getAttribute('.lkrow a.lkt', 'href')) === 'https://ejemplo.com/guia', 'enlace guardado con https');
+  await p.click('#lkAdd'); await p.fill('#lkForm [name=url]', 'javascript:alert(1)'); await p.click('#lkForm [type=submit]'); await p.waitForTimeout(500);
+  ok(await p.locator('.lkrow').count() === 1, 'enlace javascript: rechazado'); await p.keyboard.press('Escape');
+  await p.click('#nSub [data-s=accesos]'); await p.click('#acAdd'); await p.fill('#acForm [name=service]', 'Instagram'); await p.fill('#acForm [name=user]', 'krown_gym'); await p.fill('#acForm [name=pass]', 'Secreta-123!'); await p.click('#acForm [type=submit]');
+  await p.waitForSelector('.acrow:has-text("Instagram")');
+  ok(!(await p.content()).includes('Secreta-123'), 'la contraseña no está en la página');
+  const list = await p.evaluate(async (u) => (await (await fetch(u)).text()), B + '/api/redes/' + cid + '/notas/accesos'); ok(!list.includes('Secreta-123') && list.includes('hasPass'), 'el listado no devuelve contraseñas');
+  await p.click('.acrow [data-a=eye]'); await p.waitForSelector('.acrow [data-pv]:has-text("Secreta-123!")'); ok(true, 'ver contraseña');
+  await p.reload(); await p.click('#nSub [data-s=accesos]'); await p.waitForSelector('.acrow:has-text("krown_gym")');
+  ok(await p.locator('.acrow [data-pv]:has-text("Secreta")').count() === 0, 'tras recargar vuelve oculta');
+  await p.screenshot({ path: '/tmp/picfy_shots/accesos.png' });
+  p.once('dialog', (d) => d.accept()); await p.click('.acrow [data-a=del]'); await p.waitForTimeout(500); ok(await p.locator('.acrow').count() === 0, 'borrar acceso');
+  ok(await s.evaluate(async (u) => (await fetch(u)).status, B + '/api/redes/' + cid + '/notas/accesos') === 401, 'accesos sin sesión: 401');
+  await b.close();
+})();

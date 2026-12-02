@@ -13,6 +13,7 @@ import { agendaRoutes } from './agenda.js';
 import { redesRoutes } from './redes.js';
 import { contenidosRoutes } from './contenidos.js';
 import { documentosRoutes } from './documentos.js';
+import { notasRoutes } from './notas.js';
 import { dashboardRoutes } from './dashboard.js';
 import { torneosRoutes } from './torneos.js';
 import { habitsRoutes } from './habits.js';
@@ -39,6 +40,7 @@ export function appRoutes(app) {
   redesRoutes(app);
   contenidosRoutes(app);
   documentosRoutes(app);
+  notasRoutes(app);
   dashboardRoutes(app);
   torneosRoutes(app);
   habitsRoutes(app);

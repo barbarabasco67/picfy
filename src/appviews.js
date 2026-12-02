@@ -982,6 +982,34 @@ ${contenidosView(true, statuses, formats, networks, true)}</div></main></div>`,
   });
 }
 
+function notasView() {
+  const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const fld = (n, l, extra = '') => `<label class="field"><span>${l}</span><input type="text" name="${n}" ${extra}></label>`;
+  return `<div class="nwrap"><nav class="nsub" id="nSub" aria-label="Secciones de notas"><button type="button" class="on" data-s="notas">${I('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>')}Notas</button><button type="button" data-s="enlaces">${I('<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>')}Enlaces de interés</button><button type="button" data-s="accesos">${I('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>')}Usuarios y contraseñas</button></nav>
+<section id="nSecLinks" hidden><div class="head cadd"><p class="muted small">Webs, artículos, herramientas y referencias útiles de este cliente.</p><button class="btn primary cbtn" type="button" id="lkAdd">${ICON.plus} Enlace</button></div><div id="lkList" class="lklist"></div>
+<dialog id="lkDlg" class="glassdlg"><form class="dlgbox" id="lkForm" autocomplete="off"><header><h2 id="lkTitle">Enlace</h2><button class="iconbtn" type="button" data-close aria-label="Cerrar">×</button></header>
+${fld('url', 'Dirección (URL)', 'required maxlength="500" placeholder="https://"')}${fld('title', 'Título', 'maxlength="120" placeholder="Ej.: Guía de marca"')}${fld('note', 'Nota (opcional)', 'maxlength="500"')}
+<footer><span class="spacer"></span><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Guardar</button></footer></form></dialog></section>
+<section id="nSecAccs" hidden><div class="head cadd"><p class="muted small" id="acInfo">Las contraseñas se guardan cifradas y solo se muestran al pulsar el ojo.</p><button class="btn primary cbtn" type="button" id="acAdd">${ICON.plus} Acceso</button></div><div id="acList" class="aclist"></div>
+<dialog id="acDlg" class="glassdlg"><form class="dlgbox" id="acForm" autocomplete="off"><header><h2 id="acTitle">Acceso</h2><button class="iconbtn" type="button" data-close aria-label="Cerrar">×</button></header>
+${fld('service', 'Servicio o web', 'required maxlength="120" placeholder="Ej.: Instagram, Hosting, Canva"')}${fld('url', 'Dirección de acceso (opcional)', 'maxlength="500"')}${fld('user', 'Usuario o email', 'maxlength="200"')}
+<label class="field"><span>Contraseña</span><input type="password" name="pass" maxlength="500" autocomplete="new-password" id="acPass"></label>${fld('note', 'Nota (opcional)', 'maxlength="500"')}
+<footer><span class="spacer"></span><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Guardar</button></footer></form></dialog></section>
+<div id="nSecNotes"><div class="notas" id="notas">
+<aside class="nlist"><div class="nbar"><input type="search" id="nQ" placeholder="Buscar en notas" aria-label="Buscar en notas" autocomplete="off"><button class="btn primary cbtn" type="button" id="nAdd">${ICON.plus} Nota</button></div>
+<div class="nfolders" id="nFolders" aria-label="Carpetas"></div>
+<div id="nItems" class="nitems"></div></aside>
+<section class="glass ned" id="nEd" hidden>
+<div class="nedh"><input type="text" id="nTitle" maxlength="120" placeholder="Título de la nota" aria-label="Título"><span class="nstate muted small" id="nState"></span>
+<button class="iconbtn" type="button" id="nPin" title="Fijar arriba" aria-label="Fijar arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v5"/></svg></button>
+<button class="iconbtn" type="button" id="nDel" title="Borrar nota" aria-label="Borrar nota">${ICON.trash}</button></div>
+<div class="nmeta"><label>Fecha <input type="date" id="nDate"></label><label>Carpeta <select id="nFolder"></select></label><button class="btn cbtn nback" type="button" id="nBack">‹ Notas</button></div>
+<textarea id="nBody" maxlength="20000" placeholder="Escribe aquí: tono de voz, hashtags, contactos, ideas, lo que no se puede publicar…" aria-label="Texto de la nota"></textarea>
+</section>
+<div class="glass emptybox" id="nEmpty">Aún no hay notas. Crea la primera con «+ Nota».</div>
+</div></div></div>`;
+}
+
 function docsView() {
   return `<div class="docs" id="docs">
 <div class="docbar">
@@ -1001,7 +1029,7 @@ function docsView() {
 }
 
 export function clientePage({ user, client, clients, metrics, fonts, networks, kinds, agendaOk, postsOk, statuses, formats, tab, groups = [] }) {
-  const tabs = [['contenidos', 'Contenidos'], ['calendario', 'Tareas'], ['documentos', 'Documentos'], ['ajustes', 'Ajustes']];
+  const tabs = [['contenidos', 'Contenidos'], ['calendario', 'Tareas'], ['documentos', 'Documentos'], ['notas', 'Notas'], ['ajustes', 'Ajustes']];
   const t = tabs.some((x) => x[0] === tab) ? tab : 'contenidos';
   const nets = Object.entries(client.networks).map(([k, n]) => {
     const label = esc(networks[k].label) + (n.handle ? ' · ' + esc(n.handle) : '');
@@ -1013,6 +1041,8 @@ export function clientePage({ user, client, clients, metrics, fonts, networks, k
     ? (agendaOk ? `<div class="head cadd"><div></div><button class="btn primary cbtn" type="button" id="agAdd">${ICON.plus} Añadir</button></div>${agendaCore(kinds, clients, client.id)}` : '<div class="glass emptybox">Falta la migración de la agenda.</div>')
     : t === 'documentos'
     ? docsView()
+    : t === 'notas'
+    ? notasView()
     : t === 'seguimiento'
       ? `<div class="head cadd"><div></div><button class="btn primary cbtn" type="button" id="mtAdd">${ICON.plus} Anotar datos</button></div><div id="mtBoard" class="mtboard"></div>
 <dialog id="mtDlg" class="glassdlg"><form class="dlgbox" id="mtForm" autocomplete="off">
@@ -1027,7 +1057,7 @@ export function clientePage({ user, client, clients, metrics, fonts, networks, k
 <div class="csfoot"><button class="btn danger" type="button" id="csDel">${ICON.trash} Borrar cliente</button><span class="spacer"></span><button class="btn primary" type="submit">Guardar</button></div></form>`;
   return appPage({
     title: client.name,
-    scripts: ['/app.js', '/icons.js'].concat(t === 'calendario' ? ['/agenda.js'] : t === 'contenidos' ? ['/contenidos.js'] : t === 'documentos' ? ['/documentos.js'] : ['/cliente.js']),
+    scripts: ['/app.js', '/icons.js'].concat(t === 'calendario' ? ['/agenda.js'] : t === 'contenidos' ? ['/contenidos.js'] : t === 'documentos' ? ['/documentos.js'] : t === 'notas' ? ['/notas.js', '/accesos.js'] : ['/cliente.js']),
     bodyAttrs: `data-agenda="${esc(JSON.stringify(kinds))}" data-clients="${esc(JSON.stringify(clients))}" data-client="${client.id}" data-nets="${esc(JSON.stringify(networks))}" data-statuses="${esc(JSON.stringify(statuses || {}))}" data-formats="${esc(JSON.stringify(formats || {}))}" data-metrics="${esc(JSON.stringify(metrics))}"`,
     body: shell({
       user, active: 'redes', crumbs: '<a href="/redes">Redes sociales</a>', collapsible: true,
