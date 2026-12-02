@@ -12,9 +12,28 @@
   if (cs) {
     const F = {
       bind(f) { f.querySelectorAll('[data-sw]').forEach((b) => b.addEventListener('click', () => { f.color.value = b.dataset.sw; f.querySelectorAll('[data-sw]').forEach((x) => x.classList.toggle('on', x === b)); })); f.color.addEventListener('input', () => f.querySelectorAll('[data-sw]').forEach((x) => x.classList.remove('on'))); },
-      read(f) { const networks = {}; f.querySelectorAll('[data-net]').forEach((i) => { (networks[i.dataset.net] = networks[i.dataset.net] || {})[i.dataset.f] = i.value; }); return { name: f.name.value, color: f.color.value, font: (f.querySelector('[name=font]:checked') || {}).value || 'sans', networks, notes: f.notes.value }; },
+      read(f) { const networks = {}; f.querySelectorAll('[data-net]').forEach((i) => { (networks[i.dataset.net] = networks[i.dataset.net] || {})[i.dataset.f] = i.value; }); return { group: f.group ? f.group.value : '', name: f.name.value, color: f.color.value, font: (f.querySelector('[name=font]:checked') || {}).value || 'sans', networks, notes: f.notes.value }; },
     };
     F.bind(cs);
+    // Logo: se sube y se guarda al momento
+    const lf = $('logoFile');
+    if (lf) {
+      const prev = $('logoPrev'), del = $('logoDel'), up = $('logoUp');
+      $('logoUp').addEventListener('click', () => lf.click());
+      lf.addEventListener('change', async () => {
+        const f = lf.files[0]; lf.value = '';
+        if (!f) return;
+        if (f.size > 3 * 1024 * 1024) return toast('El logo pesa más de 3 MB.');
+        try {
+          const r = await fetch('/api/redes/' + cid + '/logo', { method: 'POST', headers: { 'content-type': f.type }, body: f });
+          const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error);
+          prev.innerHTML = '<img alt="" src="/redes/' + cid + '/logo?v=' + d.logo + '">'; del.hidden = false; up.lastChild.textContent = ' Cambiar logo'; toast('Logo guardado.');
+        } catch { toast('No se pudo subir el logo (PNG, JPG o WebP).'); }
+      });
+      del.addEventListener('click', async () => {
+        try { await send('DELETE', '/api/redes/' + cid + '/logo'); location.reload(); } catch { toast('No se pudo quitar.'); }
+      });
+    }
     cs.addEventListener('submit', async (e) => {
       e.preventDefault();
       try { await send('PUT', '/api/redes/' + cid, F.read(cs)); location.href = '/redes/' + cid + '?t=ajustes'; } catch { toast('No se pudo guardar.'); }

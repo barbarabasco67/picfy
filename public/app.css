@@ -1575,3 +1575,37 @@ dialog.docprev[open] { display: block; }
   dialog.docprev { height: 92vh; border-radius: 14px; }
 }
 .cliente .ctabs { overflow-x: auto; scrollbar-width: none; } .cliente .ctabs a { white-space: nowrap; }
+
+/* Clientes: grupos, buscador y logos */
+.rdtool { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 0 0 16px; }
+.rdtool input[type=search] { height: 42px; border-radius: 14px; border: 1px solid var(--line, #e4dfd6); background: rgba(255, 255, 255, .75); padding: 0 14px; font: inherit; width: min(260px, 100%); }
+.rdtool .agchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rdtool .chipf em { font-style: normal; opacity: .65; margin-left: 4px; font-size: .85em; }
+.cgrp { margin: 0 0 26px; }
+.cgrp[hidden], .ccard[hidden] { display: none; }
+.cgh { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px 4px; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted, #6b6558); }
+.cgh em { font-style: normal; background: rgba(0, 0, 0, .06); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; }
+.ccards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.ccard { padding: 16px 18px 14px 24px; }
+.ccard .chd { display: flex; gap: 14px; align-items: center; margin: 0 0 10px; }
+.ccard .ctt { min-width: 0; }
+.ccard h2 { margin: 0 0 6px; font-size: 1.3rem; overflow-wrap: anywhere; }
+.ccard .cmeta { margin: 0; }
+.ccard .cmeta b { color: var(--ink); }
+.cav { flex: none; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 3px 10px rgba(120, 80, 20, .1); }
+.cav img { width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block; }
+.cav b { width: 100%; height: 100%; display: grid; place-items: center; font-family: var(--cf, inherit); font-size: 1.15rem; letter-spacing: .02em; }
+.cav.lg { width: 76px; height: 76px; border-radius: 18px; }
+.cav.lg b { font-size: 1.6rem; }
+.cliente .chead { display: flex; align-items: center; gap: 18px; }
+.cliente .chead .cav.onc { background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.logoedit { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.logoedit .cav b { font-family: inherit; }
+.ccard { cursor: grab; }
+.ccard.dragging { opacity: .4; }
+.ccard.dbefore { box-shadow: -6px 0 0 0 var(--cc, var(--accent)); }
+.ccard.dafter { box-shadow: 6px 0 0 0 var(--cc, var(--accent)); }
+.cgrp.dgover .ccards { outline: 2px dashed rgba(0, 0, 0, .25); outline-offset: 6px; border-radius: 16px; }
+.rdtool .chipf.dgover { outline: 2px dashed var(--ink); outline-offset: 2px; }
+.rddrag { margin: -6px 0 14px 4px; }
+.cgrp .ccards:empty { min-height: 60px; }

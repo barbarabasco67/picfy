@@ -888,9 +888,13 @@ const fontCss = (fonts, k) => (fonts[k] || fonts.sans).css;
 const fontW = (fonts, k) => (fonts[k] || fonts.sans).w;
 const NETICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 
-function clientFields(fonts, networks, c = {}) {
+const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const avatar = (c) => c.logo ? `<img src="/redes/${c.id}/logo?v=${c.logo}" alt="">` : `<b style="background:${esc(c.color)};color:${inkOn(c.color)}">${esc(initials(c.name))}</b>`;
+function clientFields(fonts, networks, c = {}, groups = []) {
   const color = c.color || PALETA[0], font = c.font || 'sans', nets = c.networks || {};
   return `<label class="field"><span>Nombre del cliente</span><input type="text" name="name" maxlength="80" required value="${esc(c.name || '')}" placeholder="Ej.: Las Rozas 3x3"></label>
+<label class="field"><span>Grupo <small class="muted">(para organizar la lista: Deporte, Restauración…)</small></span><input type="text" name="group" maxlength="40" list="grpList" value="${esc(c.group || '')}" placeholder="Sin grupo"><datalist id="grpList">${groups.map((g) => `<option value="${esc(g)}">`).join('')}</datalist></label>
+${c.id ? `<div class="field"><span>Logo</span><div class="logoedit"><span class="cav lg" id="logoPrev">${avatar(c)}</span><div><button class="btn cbtn" type="button" id="logoUp">${ICON.up} ${c.logo ? 'Cambiar logo' : 'Subir logo'}</button> <button class="btn cbtn" type="button" id="logoDel"${c.logo ? '' : ' hidden'}>Quitar</button><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden><div class="muted small">PNG, JPG o WebP, hasta 3 MB. Mejor cuadrado o con fondo transparente.</div></div></div></div>` : ''}
 <div class="field"><span>Color</span><div class="swatches">${PALETA.map((p) => `<button type="button" class="sw${p === color ? ' on' : ''}" data-sw="${p}" style="background:${p}" aria-label="${p}"></button>`).join('')}<input type="color" name="color" value="${esc(color)}" aria-label="Otro color"></div></div>
 <div class="field"><span>Letra</span><div class="fontpick">${Object.entries(fonts).map(([k, f]) => `<label class="fontopt"><input type="radio" name="font" value="${k}"${k === font ? ' checked' : ''}><span style="font-family:${f.css};font-weight:${f.w}"><b>Aa</b> ${esc(f.label)}</span></label>`).join('')}</div></div>
 <div class="field"><span>Sus redes</span><div class="netrows">${Object.entries(networks).map(([k, n]) => `<div class="netrow" style="--c:${n.color}"><b>${esc(n.label)}</b><input type="text" data-net="${k}" data-f="handle" maxlength="80" placeholder="@usuario" value="${esc((nets[k] || {}).handle || '')}"><input type="text" data-net="${k}" data-f="url" maxlength="300" placeholder="Enlace al perfil" value="${esc((nets[k] || {}).url || '')}"></div>`).join('')}</div></div>
@@ -898,22 +902,29 @@ function clientFields(fonts, networks, c = {}) {
 }
 
 export function redesPage({ user, ready, clients, fonts, networks }) {
-  const card = (c) => `<a class="glass ccard" href="/redes/${c.id}" style="--cc:${esc(c.color)};--ci:${inkOn(c.color)};--cf:${esc(fontCss(fonts, c.font))};--cw:${fontW(fonts, c.font)}">
-<span class="cbar"></span><h2>${esc(c.name)}</h2>
-<div class="cnets">${Object.entries(c.networks).map(([k, n]) => `<span style="--c:${networks[k].color}">${esc(networks[k].label)}${n.handle ? ' · ' + esc(n.handle) : ''}</span>`).join('') || '<span class="muted">Sin redes añadidas</span>'}</div>
-<p class="cmeta">${c.pending ? `${c.pending} pendiente${c.pending === 1 ? '' : 's'}` : 'Sin pendientes'}${c.next ? ` · Próximo: ${esc(c.next.title)} (${esc(fmtDate(c.next.date))})` : ''}</p></a>`;
+  const card = (c) => `<a class="glass ccard" draggable="true" data-id="${c.id}" data-q="${esc((c.name + ' ' + c.group).toLowerCase())}" href="/redes/${c.id}" style="--cc:${esc(c.color)};--ci:${inkOn(c.color)};--cf:${esc(fontCss(fonts, c.font))};--cw:${fontW(fonts, c.font)}">
+<span class="cbar"></span><div class="chd"><span class="cav">${avatar(c)}</span><div class="ctt"><h2>${esc(c.name)}</h2>
+<div class="cnets">${Object.entries(c.networks).map(([k, n]) => `<span style="--c:${networks[k].color}">${esc(networks[k].label)}${n.handle ? ' · ' + esc(n.handle) : ''}</span>`).join('') || '<span class="muted">Sin redes añadidas</span>'}</div></div></div>
+<p class="cmeta">${c.pending ? `<b>${c.pending} pendiente${c.pending === 1 ? '' : 's'}</b>` : 'Sin pendientes'}${c.next ? ` · Próximo: ${esc(c.next.title)} (${esc(fmtDate(c.next.date))})` : ''}</p></a>`;
+  const groups = [...new Set(clients.map((c) => c.group).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'es'));
+  const sec = (name, list) => list.length ? `<section class="cgrp" data-g="${esc(name)}"><h3 class="cgh"><span>${esc(name || 'Sin grupo')}</span><em>${list.length}</em></h3><div class="ccards">${list.map(card).join('')}</div></section>` : '';
+  const sorted = (l) => l;
+  const body = groups.length
+    ? groups.map((g) => sec(g, sorted(clients.filter((c) => c.group === g)))).join('') + sec('', sorted(clients.filter((c) => !c.group)))
+    : `<div class="ccards">${sorted(clients).map(card).join('')}</div>`;
   return appPage({
     title: 'Redes sociales',
     scripts: ['/app.js', '/redes.js'],
     bodyAttrs: `data-nets="${esc(JSON.stringify(Object.keys(networks)))}"`,
     body: shell({
       user, active: 'redes', crumbs: '', collapsible: true,
-      main: !ready ? `<div class="head"><div><h1>Redes sociales</h1></div></div><div class="glass emptybox">Falta una actualización de la base de datos (migraciones 0038, 0039 y 0040) para activar las redes sociales.</div>` : `<div class="head"><div><h1>Redes sociales</h1></div>
+      main: !ready ? `<div class="head"><div><h1>Redes sociales</h1></div></div><div class="glass emptybox">Falta una actualización de la base de datos (migraciones 0038, 0039 y 0040) para activar las redes sociales.</div>` :
+`<div class="head"><div><h1>Redes sociales</h1></div>
 <button class="btn primary" type="button" id="rdAdd">${ICON.plus} Nuevo cliente</button></div>
-${clients.length ? `<div class="ccards">${clients.map(card).join('')}</div>` : `<div class="glass emptybox">Aún no hay clientes. Crea el primero para planificar sus publicaciones y seguir sus redes.</div>`}
+${clients.length ? `<div class="rdtool"><input type="search" id="rdQ" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off">${groups.length ? `<div class="agchips" id="rdChips"><button type="button" class="chipf on" data-g="*">Todos <em>${clients.length}</em></button>${groups.map((g) => `<button type="button" class="chipf" data-g="${esc(g)}">${esc(g)}</button>`).join('')}<button type="button" class="chipf" data-g="">Sin grupo</button></div>` : ''}</div><p class="muted small rddrag">Arrastra los clientes para ordenarlos o cambiarlos de grupo (también sobre las etiquetas de arriba).</p><div id="rdList">${body}</div><div class="glass emptybox" id="rdNone" hidden>No hay ningún cliente con ese nombre.</div>` : `<div class="glass emptybox">Aún no hay clientes. Crea el primero para planificar sus publicaciones y seguir sus redes.</div>`}
 <dialog id="rdDlg" class="glassdlg"><form class="dlgbox" id="rdForm" autocomplete="off">
 <header><h2>Nuevo cliente</h2><button class="iconbtn" type="button" data-close aria-label="Cerrar">×</button></header>
-${clientFields(fonts, networks)}
+${clientFields(fonts, networks, {}, groups)}
 <footer><span class="spacer"></span><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Crear</button></footer>
 </form></dialog>`,
     }),
@@ -966,7 +977,7 @@ export function compartidoPage({ client, fonts, networks, statuses, formats, tok
     bodyAttrs: `data-client="${client.id}" data-token="${esc(token)}" data-nets="${esc(JSON.stringify(networks))}" data-statuses="${esc(JSON.stringify(statuses))}" data-formats="${esc(JSON.stringify(formats))}"`,
     scripts: ['/contenidos.js'],
     body: `<div class="shared"><main class="main"><div class="cliente" style="--cc:${esc(client.color)};--ci:${inkOn(client.color)};--cf:${esc(fontCss(fonts, client.font))};--cw:${fontW(fonts, client.font)}">
-<header class="chead"><div><h1>${esc(client.name)}</h1><div class="cnets">${nets}</div></div></header>
+<header class="chead">${client.logo ? `<span class="cav lg onc"><img src="/redes/${client.id}/logo?v=${client.logo}" alt=""></span>` : ''}<div><h1>${esc(client.name)}</h1><div class="cnets">${nets}</div></div></header>
 ${contenidosView(true, statuses, formats, networks, true)}</div></main></div>`,
   });
 }
@@ -989,7 +1000,7 @@ function docsView() {
 </div>`;
 }
 
-export function clientePage({ user, client, clients, metrics, fonts, networks, kinds, agendaOk, postsOk, statuses, formats, tab }) {
+export function clientePage({ user, client, clients, metrics, fonts, networks, kinds, agendaOk, postsOk, statuses, formats, tab, groups = [] }) {
   const tabs = [['contenidos', 'Contenidos'], ['calendario', 'Tareas'], ['documentos', 'Documentos'], ['ajustes', 'Ajustes']];
   const t = tabs.some((x) => x[0] === tab) ? tab : 'contenidos';
   const nets = Object.entries(client.networks).map(([k, n]) => {
@@ -1012,7 +1023,7 @@ export function clientePage({ user, client, clients, metrics, fonts, networks, k
 <label class="field"><span>Nota (opcional)</span><input type="text" name="note" maxlength="300" placeholder="Ej.: subida tras el sorteo"></label>
 <footer><span class="spacer"></span><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Guardar</button></footer>
 </form></dialog>`
-      : `<form class="glass cset" id="csForm" autocomplete="off">${clientFields(fonts, networks, client)}
+      : `<form class="glass cset" id="csForm" autocomplete="off">${clientFields(fonts, networks, client, groups)}
 <div class="csfoot"><button class="btn danger" type="button" id="csDel">${ICON.trash} Borrar cliente</button><span class="spacer"></span><button class="btn primary" type="submit">Guardar</button></div></form>`;
   return appPage({
     title: client.name,
@@ -1021,7 +1032,7 @@ export function clientePage({ user, client, clients, metrics, fonts, networks, k
     body: shell({
       user, active: 'redes', crumbs: '<a href="/redes">Redes sociales</a>', collapsible: true,
       main: `<div class="cliente" style="--cc:${esc(client.color)};--ci:${inkOn(client.color)};--cf:${esc(fontCss(fonts, client.font))};--cw:${fontW(fonts, client.font)}">
-<header class="chead"><div><h1>${esc(client.name)}</h1><div class="cnets">${nets}</div></div></header>
+<header class="chead">${client.logo ? `<span class="cav lg onc"><img src="/redes/${client.id}/logo?v=${client.logo}" alt=""></span>` : ''}<div><h1>${esc(client.name)}</h1><div class="cnets">${nets}</div></div></header>
 <nav class="ctabs">${tabs.map(([k, l]) => `<a href="/redes/${client.id}?t=${k}" class="${k === t ? 'on' : ''}">${l}</a>`).join('')}</nav>
 ${body}</div>`,
     }),

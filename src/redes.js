@@ -64,7 +64,18 @@ function cleanClient(b, cur = {}) {
   return { v: { name, color, font, networks: JSON.stringify(networks), notes: clip(b.notes != null ? b.notes : cur.notes, 2000) || null } };
 }
 const safeJson = (s) => { try { return JSON.parse(s) || {}; } catch { return {}; } };
-const pub = (r) => ({ id: r.id, name: r.name, color: r.color, font: r.font, networks: safeJson(r.networks), notes: r.notes || '', position: r.position });
+// Logo y grupo de cada cliente: se guardan en R2 (social/meta/<usuario>.json), sin migración.
+const metaKey = (uid) => `social/meta/${uid}.json`;
+const logoKey = (cid) => `social/logo/${cid}`;
+async function loadMeta(env, uid) {
+  try { const o = await env.PHOTOS.get(metaKey(uid)); const d = o ? JSON.parse(await o.text()) : null; return d && d.c && typeof d.c === 'object' ? d.c : {}; } catch { return {}; }
+}
+const saveMeta = (env, uid, c) => env.PHOTOS.put(metaKey(uid), JSON.stringify({ c }), { httpMetadata: { contentType: 'application/json' } });
+const LOGO_TYPES = { 'image/png': 1, 'image/jpeg': 1, 'image/webp': 1 };
+const MAX_LOGO = 3 * 1024 * 1024;
+const cleanGroup = (v) => clip(v, 40);
+const groupsOf = (meta) => [...new Set(Object.values(meta).map((m) => m && m.group).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+const pub = (r, meta = {}) => ({ id: r.id, name: r.name, color: r.color, font: r.font, networks: safeJson(r.networks), notes: r.notes || '', position: r.position, logo: (meta[r.id] || {}).logo || null, group: (meta[r.id] || {}).group || '' });
 
 export function agendaClients(rows) { return rows.map((r) => ({ id: r.id, name: r.name, color: r.color, font: r.font })); }
 
@@ -91,10 +102,11 @@ export function redesRoutes(app) {
       const today = new Date().toISOString().slice(0, 10);
       const rows = (await c.env.DB.prepare('SELECT * FROM social_clients WHERE owner_id = ? ORDER BY position, created_at').bind(user.id).all()).results;
       const items = (await c.env.DB.prepare('SELECT client_id, kind, title, date, done FROM agenda_items WHERE owner_id = ? AND client_id IS NOT NULL ORDER BY date').bind(user.id).all()).results;
+      const meta = await loadMeta(c.env, user.id);
       clients = rows.map((r) => {
         const mine = items.filter((i) => i.client_id === r.id);
         const next = mine.filter((i) => !i.done && i.date && i.date >= today)[0] || null;
-        return { ...pub(r), pending: mine.filter((i) => !i.done).length, next };
+        return { ...pub(r, meta), pending: mine.filter((i) => !i.done).length, next };
       });
     }
     return html(redesPage({ user, ready, clients, fonts: FONTS, networks: NETWORKS }));
@@ -106,9 +118,10 @@ export function redesRoutes(app) {
     if (!(await redesReady(c.env.DB))) return go('/redes');
     const row = await mine(c, user, c.req.param('id'));
     if (!row) return go('/redes');
+    const meta = await loadMeta(c.env, user.id);
     const all = (await c.env.DB.prepare('SELECT * FROM social_clients WHERE owner_id = ? ORDER BY position, created_at').bind(user.id).all()).results;
     const metrics = (await c.env.DB.prepare('SELECT id, network, date, followers, posts, reach, interactions, note FROM social_metrics WHERE client_id = ? ORDER BY date, created_at LIMIT 2000').bind(row.id).all()).results;
-    return html(clientePage({ user, client: pub(row), clients: agendaClients(all), metrics, fonts: FONTS, networks: NETWORKS, kinds: AGENDA_KINDS, agendaOk: await agendaReady(c.env.DB), postsOk: await contenidosReady(c.env.DB), statuses: STATUSES, formats: FORMATS, tab: c.req.query('t') || 'contenidos' }));
+    return html(clientePage({ user, client: pub(row, meta), clients: agendaClients(all), metrics, fonts: FONTS, networks: NETWORKS, kinds: AGENDA_KINDS, agendaOk: await agendaReady(c.env.DB), postsOk: await contenidosReady(c.env.DB), statuses: STATUSES, formats: FORMATS, tab: c.req.query('t') || 'contenidos', groups: groupsOf(meta) }));
   });
 
   app.get('/api/redes', async (c) => {
@@ -119,22 +132,50 @@ export function redesRoutes(app) {
 
   app.post('/api/redes', async (c) => {
     const a = await auth(c); if (a.err) return a.err;
-    const r = cleanClient(await c.req.json().catch(() => ({})));
+    const body = await c.req.json().catch(() => ({}));
+    const r = cleanClient(body);
     if (r.error) return json({ error: r.error }, 400);
     const n = (await c.env.DB.prepare('SELECT COUNT(*) AS n FROM social_clients WHERE owner_id = ?').bind(a.user.id).first()).n;
     if (n >= 100) return json({ error: 'limit' }, 400);
     const id = randomHex(8);
     await c.env.DB.prepare('INSERT INTO social_clients (id, owner_id, name, color, font, networks, notes, position, created_at) VALUES (?,?,?,?,?,?,?,?,?)')
       .bind(id, a.user.id, r.v.name, r.v.color, r.v.font, r.v.networks, r.v.notes, n, Date.now()).run();
+    const g = cleanGroup(body.group);
+    if (g) { const m = await loadMeta(c.env, a.user.id); m[id] = { ...(m[id] || {}), group: g }; await saveMeta(c.env, a.user.id, m).catch(() => {}); }
     return json({ id });
+  });
+
+  // Orden y grupo tras arrastrar y soltar: items = [{ id, group }] en el orden nuevo
+  app.post('/api/redes/reorder', async (c) => {
+    const a = await auth(c); if (a.err) return a.err;
+    const b = await c.req.json().catch(() => ({}));
+    const items = Array.isArray(b.items) ? b.items.slice(0, 200) : [];
+    const rows = (await c.env.DB.prepare('SELECT id FROM social_clients WHERE owner_id = ?').bind(a.user.id).all()).results;
+    const own = new Set(rows.map((x) => x.id));
+    const list = items.filter((i) => i && own.has(i.id));
+    if (!list.length) return json({ error: 'data' }, 400);
+    const m = await loadMeta(c.env, a.user.id);
+    list.forEach((i) => {
+      const g = cleanGroup(i.group);
+      m[i.id] = { ...(m[i.id] || {}) }; if (g) m[i.id].group = g; else delete m[i.id].group;
+    });
+    await c.env.DB.batch(list.map((i, n) => c.env.DB.prepare('UPDATE social_clients SET position = ?2 WHERE id = ?1 AND owner_id = ?3').bind(i.id, n, a.user.id)));
+    await saveMeta(c.env, a.user.id, m);
+    return json({ ok: true });
   });
 
   app.put('/api/redes/:id', async (c) => {
     const a = await auth(c); if (a.err) return a.err;
     const cur = await mine(c, a.user, c.req.param('id'));
     if (!cur) return json({ error: 'nf' }, 404);
-    const r = cleanClient(await c.req.json().catch(() => ({})), cur);
+    const body = await c.req.json().catch(() => ({}));
+    const r = cleanClient(body, cur);
     if (r.error) return json({ error: r.error }, 400);
+    if ('group' in body) {
+      const m = await loadMeta(c.env, a.user.id); const g = cleanGroup(body.group);
+      m[cur.id] = { ...(m[cur.id] || {}) }; if (g) m[cur.id].group = g; else delete m[cur.id].group;
+      await saveMeta(c.env, a.user.id, m);
+    }
     await c.env.DB.prepare('UPDATE social_clients SET name=?2, color=?3, font=?4, networks=?5, notes=?6 WHERE id=?1').bind(cur.id, r.v.name, r.v.color, r.v.font, r.v.networks, r.v.notes).run();
     return json({ ok: true });
   });
@@ -150,7 +191,43 @@ export function redesRoutes(app) {
       c.env.DB.prepare('DELETE FROM social_clients WHERE id = ?').bind(cur.id),
     ]);
     await dropDocs(c.env, cur.id);
+    await c.env.PHOTOS.delete(logoKey(cur.id)).catch(() => {});
+    const m = await loadMeta(c.env, a.user.id); if (m[cur.id]) { delete m[cur.id]; await saveMeta(c.env, a.user.id, m).catch(() => {}); }
     return json({ ok: true });
+  });
+
+  // Logo del cliente (PNG, JPG o WebP, hasta 3 MB)
+  app.post('/api/redes/:id/logo', async (c) => {
+    const a = await auth(c); if (a.err) return a.err;
+    const cur = await mine(c, a.user, c.req.param('id'));
+    if (!cur) return json({ error: 'nf' }, 404);
+    const mime = String(c.req.header('content-type') || '').split(';')[0].trim();
+    if (!(mime in LOGO_TYPES)) return json({ error: 'type' }, 415);
+    const buf = await c.req.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > MAX_LOGO) return json({ error: 'size' }, 413);
+    await c.env.PHOTOS.put(logoKey(cur.id), buf, { httpMetadata: { contentType: mime } });
+    const m = await loadMeta(c.env, a.user.id); const v = Date.now();
+    m[cur.id] = { ...(m[cur.id] || {}), logo: v }; await saveMeta(c.env, a.user.id, m);
+    return json({ logo: v });
+  });
+
+  app.delete('/api/redes/:id/logo', async (c) => {
+    const a = await auth(c); if (a.err) return a.err;
+    const cur = await mine(c, a.user, c.req.param('id'));
+    if (!cur) return json({ error: 'nf' }, 404);
+    await c.env.PHOTOS.delete(logoKey(cur.id)).catch(() => {});
+    const m = await loadMeta(c.env, a.user.id);
+    if (m[cur.id]) { delete m[cur.id].logo; await saveMeta(c.env, a.user.id, m); }
+    return json({ ok: true });
+  });
+
+  app.get('/redes/:id/logo', async (c) => {
+    const user = await currentUser(c);
+    if (!user) return new Response('', { status: 401 });
+    const cur = await mine(c, user, c.req.param('id'));
+    const o = cur && await c.env.PHOTOS.get(logoKey(cur.id));
+    if (!o) return new Response('', { status: 404 });
+    return new Response(o.body, { headers: { 'content-type': (o.httpMetadata && o.httpMetadata.contentType) || 'image/png', 'cache-control': 'private, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
   });
 
   app.post('/api/redes/:id/metrics', async (c) => {
