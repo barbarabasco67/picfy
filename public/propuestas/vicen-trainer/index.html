@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vicen Trainer · Entrenamiento personal · Propuesta de web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--bg2:#0e1013;--bg3:#15171b;--ink:#f4f1e8;--mute:rgba(244,241,232,.62);--g1:#f6df9a;--g2:#e2b94c;--g3:#a97a1f;--gold:linear-gradient(120deg,#f6df9a 0%,#e2b94c 45%,#a97a1f 100%);--line:rgba(226,185,76,.22);--d:'Barlow Condensed','Arial Narrow',sans-serif;--b:'Barlow',system-ui,sans-serif;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--b);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+body.lock{overflow:hidden}
+.w{width:min(1320px,90vw);margin:0 auto}
+h1,h2,h3,.d{font-family:var(--d);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+h2{font-size:clamp(3rem,8vw,7.4rem)}
+.gt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ol{-webkit-text-stroke:1.5px rgba(244,241,232,.55);color:transparent;-webkit-text-fill-color:transparent}
+.k{display:inline-flex;align-items:center;gap:.9rem;font-family:var(--d);font-weight:600;font-size:1rem;letter-spacing:.32em;text-transform:uppercase;color:var(--g2)}
+.k:before{content:"";width:42px;height:2px;background:var(--gold)}
+/* progress + cursor */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:200}
+#cur{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid var(--g2);border-radius:50%;pointer-events:none;z-index:300;transition:width .3s var(--e),height .3s var(--e),margin .3s var(--e),background .3s,opacity .3s;opacity:0;mix-blend-mode:difference}
+#cur.on{opacity:1}#cur.h{width:78px;height:78px;margin:-39px 0 0 -39px;background:rgba(226,185,76,.35)}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+/* loader */
+#ld{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;transition:transform 1s var(--e) .1s}
+#ld.out{transform:translateY(-100%)}
+#ld img{width:130px;animation:pulse 1.6s ease-in-out infinite}
+#ld .n{font-family:var(--d);font-weight:800;font-size:5rem;line-height:1}
+#ld .ln{width:min(320px,70vw);height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#ld .ln i{display:block;height:100%;width:0;background:var(--gold)}
+@keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 24px rgba(226,185,76,.55))}}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 0;transition:background .4s,padding .4s,transform .5s var(--e)}
+header.s{background:rgba(7,8,10,.78);backdrop-filter:blur(14px);padding:.7rem 0;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.lg{display:flex;align-items:center;gap:.8rem;font-family:var(--d);font-weight:800;letter-spacing:.14em;font-size:1.3rem;text-transform:uppercase}
+.lg img{width:46px;filter:drop-shadow(0 0 10px rgba(226,185,76,.3))}
+nav{display:flex;gap:2.2rem}
+nav a{position:relative;font-family:var(--d);font-weight:600;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .4s var(--e)}
+nav a:hover{color:var(--ink)}nav a:hover:after{width:100%}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.8rem;padding:1.05rem 2rem;font-family:var(--d);font-weight:700;font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;border-radius:3px;transition:transform .4s var(--e),box-shadow .4s var(--e),background .3s,color .3s;will-change:transform}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--e)}
+.btn:hover svg{transform:translateX(6px)}
+.bg{background:var(--gold);color:#17120a;box-shadow:0 10px 34px rgba(226,185,76,.25)}
+.bg:hover{box-shadow:0 18px 50px rgba(226,185,76,.45)}
+.bo{border:1.5px solid rgba(244,241,232,.35);color:var(--ink)}
+.bo:hover{border-color:var(--g2);color:var(--g1);box-shadow:inset 0 0 0 1px var(--g2)}
+.mb{display:none;width:46px;height:46px;border:1.5px solid var(--line);border-radius:50%;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.mb i{display:block;width:18px;height:2px;background:var(--ink);transition:.3s}
+@media(max-width:920px){nav,header .btn{display:none}.mb{display:flex}header.m nav{display:flex;position:fixed;inset:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:2rem}header.m nav a{font-size:2rem}}
+/* photo slot */
+.ph{position:relative;overflow:hidden;background-color:var(--bg3);background-image:var(--img,none),radial-gradient(120% 90% at 70% 10%,rgba(226,185,76,.22),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(160deg,#1b1d22,#0b0c0f);background-size:cover;background-position:center}
+.ph svg.i{position:absolute;left:50%;top:50%;width:34%;max-width:210px;transform:translate(-50%,-50%);stroke:rgba(226,185,76,.35);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:8rem 0 7rem;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(600px 600px at var(--mx,70%) var(--my,35%),rgba(226,185,76,.2),transparent 62%)}
+.hero .bgt{position:absolute;left:-2vw;top:50%;transform:translateY(-50%);font-family:var(--d);font-weight:900;font-size:min(44vw,640px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(226,185,76,.13);letter-spacing:-.03em;z-index:-1;user-select:none;pointer-events:none}
+.hero .w{display:grid;grid-template-columns:1.08fr .92fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(3.4rem,7.4vw,7.8rem);margin:1.4rem 0 1.6rem;white-space:nowrap}
+.hero h1 .ln{display:block;overflow:hidden;padding:.04em 0}
+.hero h1 .ln span{display:block;transform:translateY(110%);transition:transform 1.1s var(--e)}
+body.go .hero h1 .ln span{transform:none}
+.hero h1 .ln:nth-child(2) span{transition-delay:.12s}.hero h1 .ln:nth-child(3) span{transition-delay:.24s}
+.hero p.l{max-width:30rem;color:var(--mute);font-size:1.2rem;opacity:0;transform:translateY(24px);transition:.9s var(--e) .5s}
+.hero .cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem;opacity:0;transform:translateY(24px);transition:.9s var(--e) .65s}
+body.go .hero p.l,body.go .hero .cta,body.go .hero .k{opacity:1;transform:none}
+.hero .k{opacity:0;transition:.9s var(--e) .2s}
+.hf{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;max-width:520px;opacity:0;transform:translateY(60px) scale(.96);transition:1.3s var(--e) .35s}
+body.go .hf{opacity:1;transform:none}
+.hf .ph{position:absolute;inset:0;border-radius:6px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.hf:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1.5px solid var(--g2);border-radius:6px;opacity:.55;z-index:-1}
+.hf .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,8,10,.75))}
+.bd{position:absolute;z-index:3;display:flex;align-items:center;gap:.7rem;padding:.7rem 1.1rem;background:rgba(14,16,19,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.98rem;animation:fl 5s ease-in-out infinite}
+.bd i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--g2)}
+.bd.a{left:-9%;top:16%}.bd.b{right:-6%;top:46%;animation-delay:-1.6s}.bd.c{left:-4%;bottom:12%;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.rot{position:absolute;right:-30px;bottom:-34px;width:150px;height:150px;z-index:3}
+.rot>svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.rot text{font-family:var(--d);font-weight:700;font-size:14px;letter-spacing:.05em;fill:var(--g1);text-transform:uppercase}
+.rot b{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#17120a}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scr{position:absolute;left:50%;bottom:2.4rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;font-family:var(--d);font-size:.85rem;letter-spacing:.34em;color:var(--mute);text-transform:uppercase}
+.scr i{width:1.5px;height:46px;background:linear-gradient(var(--g2),transparent);animation:dr 2s ease-in-out infinite;transform-origin:top}
+@keyframes dr{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:920px){.hero .w{grid-template-columns:1fr;gap:3rem}.hf{max-width:420px;justify-self:center;max-height:none}.bd.a{left:-2%}.bd.b{right:-2%}.rot{right:-6px}.scr{display:none}}
+/* marquee */
+.mq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:1.3rem 0}
+.mq div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{font-family:var(--d);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;padding:0 1.6rem;display:flex;align-items:center;gap:3.2rem}
+.mq span:after{content:"";width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.mq span:nth-child(even){-webkit-text-stroke:1.2px rgba(244,241,232,.6);color:transparent;-webkit-text-fill-color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stats */
+.st{padding:5.5rem 0}
+.st .w{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.st .c{background:var(--bg);padding:2.4rem 1.8rem;text-align:left}
+.st b{display:block;font-family:var(--d);font-weight:900;font-size:clamp(3.4rem,6vw,5.6rem);line-height:1}
+.st span{display:block;margin-top:.6rem;color:var(--mute);font-size:.98rem;letter-spacing:.06em}
+@media(max-width:820px){.st .w{grid-template-columns:1fr 1fr}}
+/* manifesto */
+.mf{position:relative;height:260vh}
+.mf .sk{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.mf .sk:before{content:"";position:absolute;right:-12vw;top:50%;width:62vw;height:62vw;transform:translateY(-50%);background:conic-gradient(from 0deg,rgba(226,185,76,.0),rgba(226,185,76,.13),rgba(226,185,76,0));border-radius:50%;filter:blur(40px);animation:spin 20s linear infinite}
+.mf p{position:relative;font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(2.2rem,5.4vw,5rem);line-height:1.02;max-width:21ch;max-width:1100px}
+.mf p span{color:rgba(244,241,232,.16);transition:color .35s}
+.mf p span.on{color:var(--ink)}.mf p span.on.hl{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.mf .k{margin-bottom:2rem}
+/* servicios */
+.sv{padding:8rem 0 7rem}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:4rem;flex-wrap:wrap}
+.sh p{max-width:25rem;color:var(--mute)}
+.ac{display:flex;gap:14px;height:min(72vh,640px)}
+.pn{position:relative;flex:1;border-radius:6px;overflow:hidden;cursor:pointer;transition:flex .9s var(--e);min-width:0}
+.pn.on{flex:3.4}
+.pn .ph{position:absolute;inset:0;transition:transform 1.2s var(--e),filter .6s;filter:grayscale(.7) brightness(.7)}
+.pn.on .ph{transform:scale(1.06);filter:none}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,10,.92),rgba(7,8,10,.1) 60%);pointer-events:none}
+.pn .nm{position:absolute;z-index:2;left:1.6rem;top:1.4rem;font-family:var(--d);font-weight:900;font-size:1.3rem;letter-spacing:.2em;color:var(--g2)}
+.pn .vt{position:absolute;z-index:2;left:50%;bottom:2rem;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--d);font-weight:800;font-size:2.2rem;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;transition:opacity .4s}
+.pn.on .vt{opacity:0}
+.pn .tx{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:2rem 2rem 2.2rem;opacity:0;transform:translateY(30px);transition:.7s var(--e);pointer-events:none}
+.pn.on .tx{opacity:1;transform:none;transition-delay:.25s;pointer-events:auto}
+.pn h3{font-size:clamp(2.4rem,4vw,3.8rem);margin-bottom:.8rem}
+.pn .tx p{color:rgba(244,241,232,.78);max-width:30rem;font-size:1.02rem}
+.pn ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.pn li{font-family:var(--d);font-weight:600;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .9rem;border:1px solid var(--line);border-radius:100px;background:rgba(7,8,10,.5)}
+@media(max-width:920px){.ac{flex-direction:column;height:auto}.pn{flex:none;height:90px}.pn.on{flex:none;height:480px}.pn .vt{writing-mode:horizontal-tb;transform:none;left:1.6rem;bottom:auto;top:50%;margin-top:-1.4rem;font-size:1.8rem}.pn .nm{display:none}}
+/* metodo */
+.mt{padding:7rem 0;background:var(--bg2);position:relative;overflow:hidden}
+.mt .g{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem}
+.mt .l{position:sticky;top:7rem;align-self:start}
+.mt .l h2{font-size:clamp(3rem,6.4vw,6rem);margin:1.4rem 0 1.6rem}
+.mt .l p{color:var(--mute);max-width:26rem}
+.q3{margin-top:2.2rem;display:grid;gap:.6rem}
+.q3 div{display:flex;gap:1rem;align-items:center;font-family:var(--d);font-weight:700;font-size:1.5rem;text-transform:uppercase;letter-spacing:.08em}
+.q3 i{font-style:normal;color:var(--g2);width:2.2rem}
+.tl{position:relative;padding-left:4.4rem}
+.tl:before{content:"";position:absolute;left:1.15rem;top:0;bottom:0;width:2px;background:rgba(244,241,232,.1)}
+.tl .pg{position:absolute;left:1.15rem;top:0;width:2px;height:0;background:var(--gold);box-shadow:0 0 14px var(--g2)}
+.stp{position:relative;padding:0 0 5.5rem;opacity:.35;transition:opacity .6s}
+.stp.on{opacity:1}
+.stp:last-child{padding-bottom:0}
+.stp:before{content:attr(data-n);position:absolute;left:-4.4rem;top:0;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--bg2);border:2px solid rgba(244,241,232,.2);display:flex;align-items:center;justify-content:center;font-family:var(--d);font-weight:800;font-size:1.1rem;transition:.5s}
+.stp.on:before{border-color:var(--g2);background:var(--gold);color:#17120a;box-shadow:0 0 24px rgba(226,185,76,.5)}
+.stp h3{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:.9rem}
+.stp p{color:var(--mute);max-width:34rem}
+.stp .ph{margin-top:1.6rem;height:240px;border-radius:6px}
+@media(max-width:920px){.mt .g{grid-template-columns:1fr;gap:3rem}.mt .l{position:static}}
+/* objetivos */
+.ob{padding:8rem 0}
+.ob .box{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;margin-top:4rem;align-items:stretch}
+.chs{display:flex;flex-direction:column;gap:.6rem}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.6rem;border:1px solid var(--line);border-radius:6px;font-family:var(--d);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;transition:.4s var(--e)}
+.ch svg{width:22px;height:22px;opacity:0;transform:translateX(-10px);transition:.4s var(--e);stroke:var(--g2)}
+.ch:hover{border-color:var(--g2);transform:translateX(8px)}
+.ch.on{background:var(--gold);color:#17120a;border-color:transparent;transform:translateX(14px)}
+.ch.on svg{opacity:1;transform:none;stroke:#17120a}
+.out{position:relative;border-radius:6px;overflow:hidden;min-height:430px;display:flex;align-items:flex-end}
+.out .ph{position:absolute;inset:0}
+.out:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,10,.94) 18%,rgba(7,8,10,.2))}
+.out .c{position:relative;z-index:2;padding:2.4rem;transition:opacity .35s,transform .35s}
+.out.sw .c{opacity:0;transform:translateY(16px)}
+.out h3{font-size:clamp(2.4rem,4.4vw,4rem);margin-bottom:1rem}
+.out p{color:rgba(244,241,232,.8);max-width:30rem;margin-bottom:1.6rem}
+@media(max-width:920px){.ob .box{grid-template-columns:1fr}.ch{font-size:1.4rem}}
+/* galeria */
+.gl{padding:2rem 0 8rem;overflow:hidden}
+.gl .tr{display:flex;gap:18px;width:max-content;padding-left:5vw;will-change:transform}
+.gl .ph{width:clamp(240px,26vw,400px);aspect-ratio:3/4;border-radius:6px;flex:none}
+.gl .ph:nth-child(even){margin-top:70px}
+.gl .ph span{position:absolute;left:1.2rem;bottom:1rem;font-family:var(--d);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.95rem;color:var(--g1);z-index:2}
+/* modalidades */
+.md{padding:7rem 0;background:var(--bg2)}
+.tb{display:flex;gap:.6rem;margin:3rem 0 2.6rem;flex-wrap:wrap}
+.tb button{padding:.9rem 2rem;border:1.5px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:700;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;transition:.35s var(--e)}
+.tb button:hover{border-color:var(--g2)}
+.tb button.on{background:var(--gold);color:#17120a;border-color:transparent}
+.tp{display:none;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;animation:in .7s var(--e)}
+.tp.on{display:grid}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.tp .ph{aspect-ratio:5/4;border-radius:6px}
+.tp h3{font-size:clamp(2.6rem,5vw,4.6rem);margin-bottom:1.2rem}
+.tp p{color:var(--mute);margin-bottom:1.4rem;max-width:30rem}
+.tp ul{list-style:none;display:grid;gap:.8rem;margin-bottom:2rem}
+.tp li{display:flex;gap:.9rem;align-items:flex-start}
+.tp li:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--gold);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/80% no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/80% no-repeat;border-radius:0;background:var(--g2)}
+@media(max-width:920px){.tp.on{grid-template-columns:1fr;gap:2rem}}
+/* sobre */
+.ab{padding:8rem 0}
+.ab .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+.ab .ph{aspect-ratio:4/5;border-radius:6px}
+.ab .fw{position:relative}
+.ab .fw:after{content:"";position:absolute;right:-18px;bottom:-18px;width:60%;height:60%;border-right:2px solid var(--g2);border-bottom:2px solid var(--g2);border-radius:0 0 6px 0;opacity:.6}
+.ab .tag{position:absolute;left:-22px;bottom:2.4rem;z-index:3;background:var(--gold);color:#17120a;padding:1rem 1.6rem;border-radius:3px;font-family:var(--d);font-weight:800;font-size:1.3rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.1;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ab h2{font-size:clamp(3rem,6.4vw,6rem);margin:1.4rem 0 1.8rem}
+.ab p{color:var(--mute);margin-bottom:1.2rem;max-width:34rem}
+.ab p.q{font-family:var(--d);font-weight:700;font-size:2rem;text-transform:uppercase;color:var(--ink);line-height:1.05;margin:2rem 0}
+.ab .tg{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2.2rem}
+.ab .tg span{font-family:var(--d);font-weight:600;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:100px}
+@media(max-width:920px){.ab .g{grid-template-columns:1fr;gap:3rem}.ab .tag{left:-8px}}
+/* testimonios */
+.ts{padding:7rem 0;background:var(--bg2);overflow:hidden}
+.ts .st2{position:relative;margin-top:3.5rem;min-height:300px}
+.ts .it{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transform:translateX(60px);transition:.8s var(--e);pointer-events:none}
+.ts .it.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.ts blockquote{font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(1.9rem,4vw,3.6rem);line-height:1.05;max-width:24ch;max-width:1000px}
+.ts cite{display:flex;align-items:center;gap:1rem;margin-top:2rem;font-style:normal}
+.ts cite i{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#17120a;display:flex;align-items:center;justify-content:center;font-family:var(--d);font-weight:800;font-size:1.4rem;font-style:normal}
+.ts cite b{display:block;font-family:var(--d);font-size:1.3rem;letter-spacing:.1em;text-transform:uppercase}
+.ts cite span{color:var(--mute);font-size:.95rem}
+.dots{display:flex;gap:.6rem;margin-top:2.6rem}
+.dots button{width:46px;height:3px;background:rgba(244,241,232,.18);position:relative;overflow:hidden}
+.dots button i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.dots button.on i{animation:fill 6.5s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+/* contacto */
+.ct{position:relative;padding:8rem 0;overflow:hidden;isolation:isolate}
+.ct:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 500px at 85% 20%,rgba(226,185,76,.16),transparent 65%),radial-gradient(500px 500px at 0% 100%,rgba(226,185,76,.09),transparent 65%)}
+.ct .g{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.ct h2{font-size:clamp(3.4rem,7.4vw,7rem);margin:1.4rem 0 1.8rem}
+.ct .l p{color:var(--mute);max-width:26rem;margin-bottom:2rem}
+.ct .cc{display:grid;gap:1rem}
+.ct .cc a{display:flex;align-items:center;gap:1rem;font-size:1.1rem;transition:.3s;width:fit-content}
+.ct .cc a:hover{color:var(--g1);transform:translateX(6px)}
+.ct .cc svg{width:22px;height:22px;stroke:var(--g2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+form{display:grid;gap:1.4rem}
+.f{position:relative}
+.f label{display:block;font-family:var(--d);font-weight:600;font-size:.95rem;letter-spacing:.24em;text-transform:uppercase;color:var(--g2);margin-bottom:.5rem}
+.f input,.f textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(244,241,232,.25);color:var(--ink);font:500 1.15rem var(--b);padding:.7rem 0;outline:0;transition:border-color .3s;border-radius:0}
+.f input:focus,.f textarea:focus{border-color:var(--g2)}
+.f textarea{resize:none;height:90px}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts button{padding:.6rem 1.2rem;border:1.5px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:600;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;transition:.3s var(--e)}
+.opts button:hover{border-color:var(--g2)}
+.opts button.on{background:var(--gold);color:#17120a;border-color:transparent}
+.ok{display:none;padding:1.2rem 1.6rem;border:1px solid var(--g2);border-radius:6px;color:var(--g1)}
+/* footer */
+footer{padding:4rem 0 2rem;border-top:1px solid var(--line);overflow:hidden}
+footer .big{font-family:var(--d);font-weight:900;font-size:clamp(7rem,26vw,24rem);line-height:.78;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(226,185,76,.3);letter-spacing:-.02em;margin-bottom:2rem;user-select:none;transition:-webkit-text-stroke-color .5s}
+footer .big:hover{-webkit-text-stroke-color:var(--g2)}
+footer .r{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--mute);font-size:.92rem}
+/* reveal */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--e),transform 1.1s var(--e);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+/* wa float */
+.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--gold);color:#17120a;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(226,185,76,.4);transition:transform .4s var(--e)}
+.wa:hover{transform:scale(1.1) rotate(-6deg)}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--g2);animation:rg 2.4s ease-out infinite}
+@keyframes rg{to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}#ld{display:none}}
+@media(max-width:820px){.ct .g{grid-template-columns:1fr;gap:3rem}}
+</style>
+</head>
+<body class="lock">
+<div id="bar"></div><div id="cur"></div>
+<div id="ld"><img src="img/logo.png" alt="Vicen Trainer"><div class="n" id="ln">0</div><div class="ln"><i id="lb"></i></div></div>
+
+<header id="hd"><div class="w">
+<a href="#top" class="lg"><img src="img/logo.png" alt=""><span>Vicen Trainer</span></a>
+<nav id="nv"><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#objetivos">Objetivos</a><a href="#modalidades">Modalidades</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+<a href="#contacto" class="btn bg mg">Empezamos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="mb" id="mb" aria-label="Menú"><i></i><i></i></button>
+</div></header>
+
+<section class="hero" id="top">
+<div class="bgt">VT</div>
+<div class="w">
+<div>
+<span class="k">Entrenador personal · Readaptador</span>
+<h1><span class="ln"><span>Tú pones</span></span><span class="ln"><span class="gt">el objetivo.</span></span><span class="ln"><span class="ol">Yo, el plan.</span></span></h1>
+<p class="l">Entrenamiento personal, preparación física y readaptación de lesiones. Con método, evidencia científica y un seguimiento que no se acaba cuando sales por la puerta.</p>
+<div class="cta"><a href="#contacto" class="btn bg mg">Pide tu plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#servicios" class="btn bo mg">Ver servicios</a></div>
+</div>
+<div class="hf" data-px="-.06">
+<div class="ph" style="--img:url(img/hero.jpg)"><svg class="i" viewBox="0 0 64 64"><path d="M6 26v12M12 20v24M52 20v24M58 26v12M12 32h40M20 24v16M44 24v16"/></svg></div>
+<div class="bd a"><i></i>Fuerza</div><div class="bd b"><i></i>Readaptación</div><div class="bd c"><i></i>Rendimiento</div>
+<div class="rot"><svg viewBox="0 0 150 150"><defs><path id="cp" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#cp" textLength="355" lengthAdjust="spacing">Entrenamiento personal · Vicen Trainer ·</textPath></text></svg><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></b></div>
+</div>
+</div>
+<div class="scr"><span>Scroll</span><i></i></div>
+</section>
+
+<div class="mq"><div id="mq"></div></div>
+
+<section class="st"><div class="w">
+<div class="c rv"><b class="gt" data-c="8" data-s="+">0</b><span>Años entrenando a personas y deportistas</span></div>
+<div class="c rv" style="--dl:.08s"><b class="gt" data-c="300" data-s="+">0</b><span>Personas que han cumplido su objetivo</span></div>
+<div class="c rv" style="--dl:.16s"><b class="gt" data-c="100" data-s="%">0</b><span>Planes individualizados, sin plantillas</span></div>
+<div class="c rv" style="--dl:.24s"><b class="gt" data-c="3" data-s="">0</b><span>Formas de trabajar: presencial, a domicilio y online</span></div>
+</div></section>
+
+<section class="mf" id="mf"><div class="sk"><div class="w">
+<span class="k">Mi forma de trabajar</span>
+<p id="mfp">No hay dos personas iguales. Por eso adapto cada entreno a ti: desde dónde partes, qué edad tienes o cuál es tu nivel físico. Lo importante es hacia dónde quieres ir.</p>
+</div></div></section>
+
+<section class="sv" id="servicios"><div class="w">
+<div class="sh"><div><span class="k rv">Servicios</span><h2 class="rv" style="margin-top:1.4rem">Cuatro formas<br><span class="gt">de avanzar</span></h2></div><p class="rv">Elige la que encaje con tu vida. Todas incluyen planificación específica y seguimiento continuo de tu evolución.</p></div>
+<div class="ac" id="ac">
+<div class="pn on"><div class="ph" style="--img:url(img/s1.jpg)"><svg class="i" viewBox="0 0 64 64"><path d="M6 26v12M12 20v24M52 20v24M58 26v12M12 32h40M20 24v16M44 24v16"/></svg></div><span class="nm">01</span><span class="vt">Presenciales</span><div class="tx"><h3>Entrenos presenciales</h3><p>Sesiones uno a uno donde corrijo cada movimiento, ajusto cargas en directo y te explico el porqué de cada ejercicio.</p><ul><li>Técnica y fuerza</li><li>Corrección en directo</li><li>Cargas a tu medida</li></ul></div></div>
+<div class="pn"><div class="ph" style="--img:url(img/s2.jpg)"><svg class="i" viewBox="0 0 64 64"><path d="M8 30L32 10l24 20M14 26v26h36V26M26 52V38h12v14"/></svg></div><span class="nm">02</span><span class="vt">A domicilio</span><div class="tx"><h3>Entrenos a domicilio</h3><p>Voy a tu casa con el material necesario, según disponibilidad. Sin desplazamientos, sin excusas y con el mismo nivel de exigencia.</p><ul><li>Material incluido</li><li>Horario flexible</li><li>En tu entorno</li></ul></div></div>
+<div class="pn"><div class="ph" style="--img:url(img/s3.jpg)"><svg class="i" viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30zM14 30h10l4-8 6 14 4-6h12"/></svg></div><span class="nm">03</span><span class="vt">Readaptaciones</span><div class="tx"><h3>Readaptación de lesiones</h3><p>Vuelve a moverte sin miedo. Progresión por fases hasta recuperar fuerza, rango de movimiento y, sobre todo, confianza.</p><ul><li>Vuelta a la actividad</li><li>Prevención de recaídas</li><li>Trabajo con tu fisio</li></ul></div></div>
+<div class="pn"><div class="ph" style="--img:url(img/s4.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="3"/><path d="M4 52h56M26 28l6 6 10-12"/></svg></div><span class="nm">04</span><span class="vt">Online</span><div class="tx"><h3>Planificaciones online</h3><p>Tu plan mensual en el móvil, con vídeos de cada ejercicio, ajustes semanales y revisión continua. Entrena donde quieras.</p><ul><li>Plan mensual</li><li>Vídeos de ejecución</li><li>Seguimiento por chat</li></ul></div></div>
+</div></div></section>
+
+<section class="mt" id="metodo"><div class="w g">
+<div class="l"><span class="k rv">Metodología</span><h2 class="rv">Ciencia,<br><span class="gt">no improvisación</span></h2><p class="rv">Mi trabajo se basa en la evidencia científica, la individualización del entrenamiento y el seguimiento de tu evolución. Quiero que entiendas:</p>
+<div class="q3 rv"><div><i>01</i>Qué estás haciendo</div><div><i>02</i>Por qué lo haces</div><div><i>03</i>Para qué lo haces</div></div></div>
+<div class="tl" id="tl"><div class="pg" id="pg"></div>
+<div class="stp on" data-n="1"><h3>Valoración</h3><p>Hablamos de tu objetivo, tu historial y tus molestias. Evalúo tu movimiento, tu fuerza y tu punto de partida real.</p><div class="ph" style="--img:url(img/m1.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="32" cy="14" r="6"/><path d="M32 20v20M18 28l14 4 14-4M32 40l-10 16M32 40l10 16"/></svg></div></div>
+<div class="stp" data-n="2"><h3>Planificación</h3><p>Diseño tu plan específico: ejercicios, cargas, progresiones y tiempos. Nada de plantillas, todo pensado por y para ti.</p><div class="ph" style="--img:url(img/m2.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="46" rx="3"/><path d="M22 24h20M22 34h20M22 44h12"/></svg></div></div>
+<div class="stp" data-n="3"><h3>Seguimiento</h3><p>Medimos, ajustamos y progresamos. Reviso tu evolución de forma continua para que cada semana sea mejor que la anterior.</p><div class="ph" style="--img:url(img/m3.jpg)"><svg class="i" viewBox="0 0 64 64"><path d="M8 52V12M8 52h48M14 44l12-14 10 8 18-22"/></svg></div></div>
+</div></div></section>
+
+<section class="ob" id="objetivos"><div class="w">
+<span class="k rv">Tu objetivo</span><h2 class="rv" style="margin-top:1.4rem">¿Qué quieres<br><span class="gt">conseguir?</span></h2>
+<div class="box">
+<div class="chs" id="chs">
+<button class="ch on" data-i="0">Mejorar mi salud<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="ch" data-i="1">Ganar fuerza<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="ch" data-i="2">Cambiar mi cuerpo<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="ch" data-i="3">Recuperarme de una lesión<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="ch" data-i="4">Rendir más en mi deporte<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<div class="out" id="out"><div class="ph" id="outph" style="--img:url(img/o0.jpg)"></div><div class="c"><h3 id="oh">Salud primero</h3><p id="op">Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.</p><a href="#contacto" class="btn bg mg" id="oc">Quiero esto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</div></div></section>
+
+<section class="gl"><div class="tr" id="tr">
+<div class="ph" style="--img:url(img/g1.jpg)"><span>Fuerza</span></div><div class="ph" style="--img:url(img/g2.jpg)"><span>Movilidad</span></div><div class="ph" style="--img:url(img/g3.jpg)"><span>Técnica</span></div><div class="ph" style="--img:url(img/g4.jpg)"><span>Readaptación</span></div><div class="ph" style="--img:url(img/g5.jpg)"><span>Rendimiento</span></div><div class="ph" style="--img:url(img/g6.jpg)"><span>Constancia</span></div>
+</div></section>
+
+<section class="md" id="modalidades"><div class="w">
+<span class="k rv">Modalidades</span><h2 class="rv" style="margin-top:1.4rem">Como mejor<br><span class="gt">te venga</span></h2>
+<div class="tb" id="tb"><button class="on">Presencial</button><button>A distancia</button><button>Plan mensual</button></div>
+<div class="tp on"><div><h3>Presencial</h3><p>Trabajo contigo cara a cara, en gimnasio o a domicilio según disponibilidad.</p><ul><li>Corrección técnica en cada serie</li><li>Cargas ajustadas en el momento</li><li>Motivación y acompañamiento real</li></ul><a href="#contacto" class="btn bg mg">Reservar sesión<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d1.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="22" cy="18" r="6"/><circle cx="44" cy="18" r="6"/><path d="M10 52V36a12 12 0 0 1 24 0v16M32 52V36a12 12 0 0 1 24 0v16"/></svg></div></div>
+<div class="tp"><div><h3>A distancia</h3><p>Entrena donde quieras con una planificación específica y revisión de tu evolución.</p><ul><li>Rutinas con vídeo de cada ejercicio</li><li>Resolución de dudas por chat</li><li>Ajustes según tu progreso</li></ul><a href="#contacto" class="btn bg mg">Quiero entrenar online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d2.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="4"/><path d="M28 50h8M26 22l12 8-12 8z"/></svg></div></div>
+<div class="tp"><div><h3>Plan mensual</h3><p>Una planificación completa cada mes, con seguimiento y revisión al cierre del ciclo.</p><ul><li>Objetivos claros por mes</li><li>Progresión planificada</li><li>Revisión y nuevo ciclo</li></ul><a href="#contacto" class="btn bg mg">Pedir mi plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d3.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="4"/><path d="M8 24h48M20 6v12M44 6v12M20 36h6M30 36h6M40 36h6M20 46h6M30 46h6"/></svg></div></div>
+</div></section>
+
+<section class="ab" id="sobre"><div class="w g">
+<div class="fw rv"><div class="ph" style="--img:url(img/about.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="32" cy="20" r="10"/><path d="M12 56c2-14 10-20 20-20s18 6 20 20"/></svg></div><div class="tag">Alto rendimiento<br>y readaptación</div></div>
+<div><span class="k rv">Sobre mí</span><h2 class="rv">Soy Vicente<br><span class="gt">Huertas</span></h2>
+<p class="rv">Entrenador personal, preparador físico y readaptador de lesiones. He trabajado tanto en el deporte de alto rendimiento como con personas de todas las edades, niveles y condiciones físicas.</p>
+<p class="rv">Y es cierto que no hay dos personas iguales. Por eso cada entrenamiento se adapta de manera específica, desde mejorar tu salud o ganar fuerza hasta recuperar la confianza después de una lesión.</p>
+<div class="tg rv"><span>Alto rendimiento</span><span>Readaptación</span><span>Salud</span><span>Composición corporal</span></div>
+<p class="q rv">Tú pones el objetivo.<br><span class="gt">Yo te ayudo a alcanzarlo.</span></p>
+<a href="#contacto" class="btn bg mg rv">¿Empezamos?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="ts"><div class="w">
+<span class="k rv">Resultados reales</span><h2 class="rv" style="margin-top:1.4rem">Lo que dicen<br><span class="gt">mis clientes</span></h2>
+<div class="st2" id="st2">
+<div class="it on"><blockquote>Llegué con miedo a volver a correr tras mi lesión. Hoy hago media maratón sin molestias.</blockquote><cite><i>M</i><div><b>Marcos R.</b><span>Readaptación de rodilla</span></div></cite></div>
+<div class="it"><blockquote>Por primera vez entiendo por qué hago cada ejercicio. Eso lo cambia todo.</blockquote><cite><i>L</i><div><b>Laura G.</b><span>Entrenamiento presencial</span></div></cite></div>
+<div class="it"><blockquote>El plan online se adapta a mi turno de trabajo. He ganado fuerza y energía.</blockquote><cite><i>D</i><div><b>David P.</b><span>Planificación online</span></div></cite></div>
+<div class="it"><blockquote>Preparamos la temporada con cabeza y llegué a mi mejor nivel del año.</blockquote><cite><i>A</i><div><b>Álex M.</b><span>Preparación física deportiva</span></div></cite></div>
+</div>
+<div class="dots" id="dots"><button class="on"><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button></div>
+</div></section>
+
+<section class="ct" id="contacto"><div class="w g">
+<div class="l"><span class="k rv">Contacto</span><h2 class="rv">¿Em<span class="gt">pezamos?</span></h2><p class="rv">Cuéntame qué quieres conseguir y te propongo el mejor punto de partida. Sin compromiso.</p>
+<div class="cc rv"><a href="https://instagram.com/vicen.trainer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>@vicen.trainer</a><a href="https://wa.me/34600000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.5A9 9 0 1 1 21 12z"/></svg>Escríbeme por WhatsApp</a><a href="#"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Presencial y online · A domicilio según disponibilidad</a></div></div>
+<form id="fm" class="rv"><div class="f"><label>Tu nombre</label><input id="fn" required></div>
+<div class="f"><label>¿Qué buscas?</label><div class="opts" id="opts"><button type="button" class="on">Salud</button><button type="button">Fuerza</button><button type="button">Composición corporal</button><button type="button">Readaptación</button><button type="button">Rendimiento</button></div></div>
+<div class="f"><label>¿Cómo prefieres entrenar?</label><div class="opts" id="mod"><button type="button" class="on">Presencial</button><button type="button">A domicilio</button><button type="button">Online</button></div></div>
+<div class="f"><label>Cuéntame algo más</label><textarea id="fx" placeholder="Tu situación, tus molestias, tus metas..."></textarea></div>
+<button class="btn bg mg" type="submit">Enviar por WhatsApp<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="ok" id="ok">Perfecto. Se abrirá WhatsApp con tu mensaje listo para enviar.</div></form>
+</div></section>
+
+<footer><div class="w"><div class="big">VT</div><div class="r"><span>© Vicen Trainer · Entrenamiento personal</span><span>Propuesta de web · Bedigy</span></div></div></footer>
+<a class="wa" href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.5A9 9 0 1 1 21 12z"/></svg></a>
+
+<script>
+(function(){
+var d=document,$=function(s,r){return (r||d).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* loader */
+var n=0,ln=$('#ln'),lb=$('#lb'),t0=performance.now();
+function tick(t){var p=Math.min(1,(t-t0)/1500);n=Math.round(p*100);ln.textContent=n;lb.style.width=n+'%';if(p<1)requestAnimationFrame(tick);else{$('#ld').classList.add('out');d.body.classList.remove('lock');d.body.classList.add('go');setTimeout(function(){$('#ld').style.display='none'},1300)}}
+requestAnimationFrame(tick);
+/* marquee */
+var words=['Entrenamiento personal','Readaptación de lesiones','Preparación física','Fuerza','Salud','Rendimiento','Planificación online','A domicilio'],h='';
+for(var i=0;i<2;i++)words.forEach(function(w){h+='<span>'+w+'</span>'});
+$('#mq').innerHTML=h+h;
+/* header + progress */
+var hd=$('#hd'),bar=$('#bar');
+$('#mb').onclick=function(){hd.classList.toggle('m');d.body.classList.toggle('lock')};
+$$('#nv a').forEach(function(a){a.onclick=function(){hd.classList.remove('m');d.body.classList.remove('lock')}});
+/* cursor */
+if(fine){var cu=$('#cur'),cx=0,cy=0,tx=0,ty=0;addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;cu.classList.add('on')});(function f(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cu.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(f)})();
+$$('a,button,.pn,.ch').forEach(function(e){e.addEventListener('mouseenter',function(){cu.classList.add('h')});e.addEventListener('mouseleave',function(){cu.classList.remove('h')})});
+/* magnetic */
+$$('.mg').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+/* hero spotlight */
+var hr=$('.hero');hr.addEventListener('mousemove',function(e){var r=hr.getBoundingClientRect();hr.style.setProperty('--mx',(e.clientX-r.left)+'px');hr.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.rv').forEach(function(e){io.observe(e)});
+/* counters */
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.c,s=el.dataset.s,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1800),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=v+s;if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});
+$$('[data-c]').forEach(function(e){co.observe(e)});
+/* manifesto words */
+var mp=$('#mfp'),txt=mp.textContent.trim().split(/\s+/),hl=['adapto','ti:','hacia','quieres','ir.'];
+mp.innerHTML=txt.map(function(w){return '<span'+(hl.indexOf(w.toLowerCase())>-1?' class="hl"':'')+'>'+w+'</span>'}).join(' ');
+var ws=$$('span',mp),mf=$('#mf');
+/* services accordion */
+var pns=$$('#ac .pn');pns.forEach(function(p){p.addEventListener('mouseenter',function(){if(matchMedia('(min-width:921px)').matches)act(p)});p.addEventListener('click',function(){act(p)})});
+function act(p){pns.forEach(function(x){x.classList.toggle('on',x===p)})}
+/* method */
+var stp=$$('.stp'),tl=$('#tl'),pg=$('#pg');
+/* goals */
+var G=[['Salud primero','Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.','Salud'],['Más fuerte, de verdad','Progresiones claras y técnica impecable para que cada semana levantes más, muevas mejor y te sientas capaz de todo.','Fuerza'],['Composición corporal','Mejora tu físico con un plan que combina entrenamiento y hábitos realistas. Resultados que se mantienen, sin dietas milagro.','Composición corporal'],['Vuelve sin miedo','Readaptación por fases hasta recuperar fuerza, rango de movimiento y confianza. Volverás a lo que te gusta con cabeza.','Readaptación'],['Rinde a tu máximo','Preparación física específica para tu deporte: potencia, velocidad, resistencia y prevención de lesiones.','Rendimiento']];
+var chs=$$('#chs .ch'),out=$('#out');
+chs.forEach(function(c,i){c.onclick=function(){chs.forEach(function(x){x.classList.toggle('on',x===c)});out.classList.add('sw');setTimeout(function(){$('#oh').textContent=G[i][0];$('#op').textContent=G[i][1];$('#outph').style.setProperty('--img','url(img/o'+i+'.jpg)');out.classList.remove('sw');out.dataset.g=G[i][2]},330)}});
+$('#oc').addEventListener('click',function(){var g=out.dataset.g||'Salud';$$('#opts button').forEach(function(b){b.classList.toggle('on',b.textContent===g)})});
+/* gallery */
+var tr=$('#tr');
+/* tabs */
+var tb=$$('#tb button'),tp=$$('.tp');tb.forEach(function(b,i){b.onclick=function(){tb.forEach(function(x){x.classList.toggle('on',x===b)});tp.forEach(function(x,j){x.classList.toggle('on',i===j)})}});
+/* testimonials */
+var its=$$('#st2 .it'),dots=$$('#dots button'),ti=0,tt;
+function show(i){ti=i;its.forEach(function(x,j){x.classList.toggle('on',j===i)});dots.forEach(function(x,j){x.classList.remove('on');if(j===i){void x.offsetWidth;x.classList.add('on')}});clearTimeout(tt);tt=setTimeout(function(){show((ti+1)%its.length)},6500)}
+dots.forEach(function(b,i){b.onclick=function(){show(i)}});show(0);
+/* options */
+$$('.opts').forEach(function(o){$$('button',o).forEach(function(b){b.onclick=function(){$$('button',o).forEach(function(x){x.classList.toggle('on',x===b)})}})});
+$('#fm').addEventListener('submit',function(e){e.preventDefault();var g=$('#opts .on').textContent,m=$('#mod .on').textContent,msg='Hola Vicente, soy '+$('#fn').value+'. Busco: '+g+'. Prefiero entrenar: '+m+'. '+$('#fx').value;$('#ok').style.display='block';window.open('https://wa.me/34600000000?text='+encodeURIComponent(msg),'_blank')});
+/* scroll loop */
+var px=$$('[data-px]');
+function sc(){var y=scrollY,H=d.documentElement.scrollHeight-innerHeight;bar.style.width=(y/H*100)+'%';hd.classList.toggle('s',y>60);
+px.forEach(function(e){var r=e.getBoundingClientRect();e.style.translate='0 '+((r.top-innerHeight/2)*parseFloat(e.dataset.px))+'px'});
+var r=mf.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),k=Math.round(p*1.1*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',i<k)});
+var tr2=tl.getBoundingClientRect(),pp=Math.max(0,Math.min(1,(innerHeight*.55-tr2.top)/tr2.height));pg.style.height=(pp*100)+'%';stp.forEach(function(s,i){s.classList.toggle('on',(s.getBoundingClientRect().top<innerHeight*.62))});
+var gr=$('.gl').getBoundingClientRect(),gp=Math.max(0,Math.min(1,(innerHeight-gr.top)/(innerHeight+gr.height)));tr.style.transform='translateX('+(-gp*(tr.scrollWidth-innerWidth*.8))+'px)'}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
+})();
+</script>
+</body>
+</html>
