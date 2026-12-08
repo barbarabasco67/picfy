@@ -206,6 +206,7 @@ body.go .hf{opacity:1;transform:none}
 .ab .tg{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2.2rem}
 .ab .tg span{font-family:var(--d);font-weight:600;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:100px}
 @media(max-width:920px){.ab .g{grid-template-columns:1fr;gap:3rem}.ab .tag{left:-8px}}
+.ab .tag{left:1.2rem!important}
 /* opiniones */
 .ts{padding:7rem 0;background:var(--bg2);overflow:hidden}
 .rvw{display:grid;grid-template-columns:340px 1fr;gap:3.5rem;margin-top:3.5rem;align-items:start}
@@ -490,6 +491,7 @@ $('#oc').addEventListener('click',function(){var g=out.dataset.g||'Salud';$$('#o
 var tr=$('#tr');
 /* tabs */
 var tb=$$('#tb button'),tp=$$('.tp');tb.forEach(function(b,i){b.onclick=function(){tb.forEach(function(x){x.classList.toggle('on',x===b)});tp.forEach(function(x,j){x.classList.toggle('on',i===j)})}});
+.ab .tag{left:1.2rem!important}
 /* opiniones */
 
 /* options */
