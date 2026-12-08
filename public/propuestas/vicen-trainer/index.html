@@ -72,11 +72,9 @@ body.go .hero h1 .ln span{transform:none}
 .hero .cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem;opacity:0;transform:translateY(24px);transition:.9s var(--e) .65s}
 body.go .hero p.l,body.go .hero .cta,body.go .hero .k{opacity:1;transform:none}
 .hero .k{opacity:0;transition:.9s var(--e) .2s}
-.hf{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;max-width:520px;opacity:0;transform:translateY(60px) scale(.96);transition:1.3s var(--e) .35s}
+.hf{position:relative;aspect-ratio:4/5;max-height:84vh;justify-self:end;width:100%;max-width:600px;opacity:0;transform:translateY(60px) scale(.96);transition:1.3s var(--e) .35s}
 body.go .hf{opacity:1;transform:none}
-.hf .ph{position:absolute;inset:0;border-radius:6px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
-.hf:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1.5px solid var(--g2);border-radius:6px;opacity:.55;z-index:-1}
-.hf .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,8,10,.75))}
+.hf .ph{position:absolute;inset:0;border-radius:0;background-color:transparent;background-position:center top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-composite:intersect}
 .bd{position:absolute;z-index:3;display:flex;align-items:center;gap:.7rem;padding:.7rem 1.1rem;background:rgba(14,16,19,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.98rem;animation:fl 5s ease-in-out infinite}
 .bd i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--g2)}
 .bd.a{left:-9%;top:16%}.bd.b{right:-6%;top:46%;animation-delay:-1.6s}.bd.c{left:-4%;bottom:12%;animation-delay:-3s}
@@ -109,7 +107,7 @@ body.go .hf{opacity:1;transform:none}
 .mf{position:relative;height:260vh}
 .mf .sk{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
 .mf .sk:before{content:"";position:absolute;right:-12vw;top:50%;width:62vw;height:62vw;transform:translateY(-50%);background:conic-gradient(from 0deg,rgba(226,185,76,.0),rgba(226,185,76,.13),rgba(226,185,76,0));border-radius:50%;filter:blur(40px);animation:spin 20s linear infinite}
-.mf p{position:relative;font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,3.3vw,3.1rem);line-height:1.02;max-width:21ch;max-width:1100px}
+.mf p{position:relative;font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,4.4vw,4.1rem);line-height:1.02;max-width:21ch;max-width:1100px}
 .mf p span{color:rgba(244,241,232,.16);transition:color .35s}
 .mf p span.on{color:var(--ink)}.mf p span.on.hl{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .mf .k{margin-bottom:2rem}
@@ -172,6 +170,11 @@ body.go .hf{opacity:1;transform:none}
 .out p{color:rgba(244,241,232,.8);max-width:30rem;margin-bottom:1.6rem}
 @media(max-width:920px){.ob .box{grid-template-columns:1fr}.ch{font-size:1.4rem}}
 /* galeria */
+.out:before{content:attr(data-g);position:absolute;right:1.6rem;top:1rem;z-index:1;font-family:var(--d);font-weight:900;font-size:clamp(3.4rem,7vw,6.4rem);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(226,185,76,.28);white-space:nowrap;pointer-events:none;max-width:100%;overflow:hidden}
+.out .ph{background-image:radial-gradient(90% 80% at 85% 5%,rgba(226,185,76,.26),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(160deg,#1b1d22,#0b0c0f)}
+.tp .ph svg.i{display:block;width:30%;max-width:170px;stroke:rgba(226,185,76,.75);stroke-width:1}
+.tp .ph:before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 38px rgba(226,185,76,.04),0 0 0 80px rgba(226,185,76,.025)}
+
 .gl{padding:2rem 0 8rem;overflow:hidden}
 .gl .tr{display:flex;gap:18px;width:max-content;padding-left:max(1.6rem,6vw);will-change:transform}
 .gl .ph{width:clamp(240px,26vw,400px);aspect-ratio:3/4;border-radius:6px;flex:none}
@@ -386,19 +389,19 @@ footer .r nav a:after{display:none}
 <button class="ch" data-i="3">Recuperarme de una lesión<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <button class="ch" data-i="4">Rendir más en mi deporte<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
-<div class="out" id="out"><div class="ph" id="outph" style="--img:url(img/o0.jpg)"></div><div class="c"><h3 id="oh">Salud primero</h3><p id="op">Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.</p><a href="#contacto" class="btn bg mg" id="oc">Quiero esto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="out" id="out" data-g="Salud"><div class="ph" id="outph"></div><div class="c"><h3 id="oh">Salud primero</h3><p id="op">Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.</p><a href="#contacto" class="btn bg mg" id="oc">Quiero esto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 </div></div></section>
 
 <section class="gl"><div class="tr" id="tr">
-<div class="ph" style="--img:url(img/g1.jpg)"><span>Fuerza</span></div><div class="ph" style="--img:url(img/g2.jpg)"><span>Movilidad</span></div><div class="ph" style="--img:url(img/g3.jpg)"><span>Técnica</span></div><div class="ph" style="--img:url(img/g4.jpg)"><span>Readaptación</span></div><div class="ph" style="--img:url(img/g5.jpg)"><span>Rendimiento</span></div><div class="ph" style="--img:url(img/g6.jpg)"><span>Constancia</span></div>
+<div class="ph" style="--img:url(img/g1.jpg)"><span>Fuerza</span></div><div class="ph" style="--img:url(img/g2.jpg)"><span>Movilidad</span></div><div class="ph" style="--img:url(img/g3.jpg)"><span>Técnica</span></div><div class="ph" style="--img:url(img/g4.jpg)"><span>Valoración</span></div><div class="ph" style="--img:url(img/g5.jpg)"><span>Constancia</span></div><div class="ph" style="--img:url(img/g6.jpg)"><span>En pista</span></div><div class="ph" style="--img:url(img/g7.jpg)"><span>Actitud</span></div>
 </div></section>
 
 <section class="md" id="modalidades"><div class="w">
 <span class="k rv">Modalidades</span><h2 class="rv" style="margin-top:1.4rem">Como mejor<br><span class="gt">te venga</span></h2>
 <div class="tb" id="tb"><button class="on">Presencial</button><button>A distancia</button><button>Plan mensual</button></div>
-<div class="tp on"><div><h3>Presencial</h3><p>Trabajo contigo cara a cara, en gimnasio o a domicilio según disponibilidad.</p><ul><li>Corrección técnica en cada serie</li><li>Cargas ajustadas en el momento</li><li>Motivación y acompañamiento real</li></ul><a href="#contacto" class="btn bg mg">Reservar sesión<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d1.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="22" cy="18" r="6"/><circle cx="44" cy="18" r="6"/><path d="M10 52V36a12 12 0 0 1 24 0v16M32 52V36a12 12 0 0 1 24 0v16"/></svg></div></div>
-<div class="tp"><div><h3>A distancia</h3><p>Entrena donde quieras con una planificación específica y revisión de tu evolución.</p><ul><li>Rutinas con vídeo de cada ejercicio</li><li>Resolución de dudas por chat</li><li>Ajustes según tu progreso</li></ul><a href="#contacto" class="btn bg mg">Quiero entrenar online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d2.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="4"/><path d="M28 50h8M26 22l12 8-12 8z"/></svg></div></div>
-<div class="tp"><div><h3>Plan mensual</h3><p>Una planificación completa cada mes, con seguimiento y revisión al cierre del ciclo.</p><ul><li>Objetivos claros por mes</li><li>Progresión planificada</li><li>Revisión y nuevo ciclo</li></ul><a href="#contacto" class="btn bg mg">Pedir mi plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d3.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="4"/><path d="M8 24h48M20 6v12M44 6v12M20 36h6M30 36h6M40 36h6M20 46h6M30 46h6"/></svg></div></div>
+<div class="tp on"><div><h3>Presencial</h3><p>Trabajo contigo cara a cara, en gimnasio o a domicilio según disponibilidad.</p><ul><li>Corrección técnica en cada serie</li><li>Cargas ajustadas en el momento</li><li>Motivación y acompañamiento real</li></ul><a href="#contacto" class="btn bg mg">Reservar sesión<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph"><svg class="i" viewBox="0 0 64 64"><circle cx="22" cy="18" r="6"/><circle cx="44" cy="18" r="6"/><path d="M10 52V36a12 12 0 0 1 24 0v16M32 52V36a12 12 0 0 1 24 0v16"/></svg></div></div>
+<div class="tp"><div><h3>A distancia</h3><p>Entrena donde quieras con una planificación específica y revisión de tu evolución.</p><ul><li>Rutinas con vídeo de cada ejercicio</li><li>Resolución de dudas por chat</li><li>Ajustes según tu progreso</li></ul><a href="#contacto" class="btn bg mg">Quiero entrenar online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph"><svg class="i" viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="4"/><path d="M28 50h8M26 22l12 8-12 8z"/></svg></div></div>
+<div class="tp"><div><h3>Plan mensual</h3><p>Una planificación completa cada mes, con seguimiento y revisión al cierre del ciclo.</p><ul><li>Objetivos claros por mes</li><li>Progresión planificada</li><li>Revisión y nuevo ciclo</li></ul><a href="#contacto" class="btn bg mg">Pedir mi plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="4"/><path d="M8 24h48M20 6v12M44 6v12M20 36h6M30 36h6M40 36h6M20 46h6M30 46h6"/></svg></div></div>
 </div></section>
 
 <section class="ab" id="sobre"><div class="w g">
@@ -485,13 +488,12 @@ var stp=$$('.stp'),tl=$('#tl'),pg=$('#pg');
 /* goals */
 var G=[['Salud primero','Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.','Salud'],['Más fuerte, de verdad','Progresiones claras y técnica impecable para que cada semana levantes más, muevas mejor y te sientas capaz de todo.','Fuerza'],['Composición corporal','Mejora tu físico con un plan que combina entrenamiento y hábitos realistas. Resultados que se mantienen, sin dietas milagro.','Composición corporal'],['Vuelve sin miedo','Readaptación por fases hasta recuperar fuerza, rango de movimiento y confianza. Volverás a lo que te gusta con cabeza.','Readaptación'],['Rinde a tu máximo','Preparación física específica para tu deporte: potencia, velocidad, resistencia y prevención de lesiones.','Rendimiento']];
 var chs=$$('#chs .ch'),out=$('#out');
-chs.forEach(function(c,i){c.onclick=function(){chs.forEach(function(x){x.classList.toggle('on',x===c)});out.classList.add('sw');setTimeout(function(){$('#oh').textContent=G[i][0];$('#op').textContent=G[i][1];$('#outph').style.setProperty('--img','url(img/o'+i+'.jpg)');out.classList.remove('sw');out.dataset.g=G[i][2]},330)}});
+chs.forEach(function(c,i){c.onclick=function(){chs.forEach(function(x){x.classList.toggle('on',x===c)});out.classList.add('sw');setTimeout(function(){$('#oh').textContent=G[i][0];$('#op').textContent=G[i][1];out.classList.remove('sw');out.dataset.g=G[i][2]},330)}});
 $('#oc').addEventListener('click',function(){var g=out.dataset.g||'Salud';$$('#opts button').forEach(function(b){b.classList.toggle('on',b.textContent===g)})});
 /* gallery */
 var tr=$('#tr');
 /* tabs */
 var tb=$$('#tb button'),tp=$$('.tp');tb.forEach(function(b,i){b.onclick=function(){tb.forEach(function(x){x.classList.toggle('on',x===b)});tp.forEach(function(x,j){x.classList.toggle('on',i===j)})}});
-.ab .tag{left:1.2rem!important}
 /* opiniones */
 
 /* options */
