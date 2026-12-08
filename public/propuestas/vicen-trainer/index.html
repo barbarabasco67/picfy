@@ -36,8 +36,8 @@ h2{font-size:clamp(2.4rem,5vw,4.6rem)}
 #ld .ln i{display:block;height:100%;width:0;background:var(--gold)}
 @keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 24px rgba(226,185,76,.55))}}
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:.8rem 0;transition:background .4s,padding .4s,transform .5s var(--e)}
-header.s{background:rgba(7,8,10,.78);backdrop-filter:blur(14px);padding:.5rem 0;border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 0;transition:background .4s,padding .4s,transform .5s var(--e)}
+header.s{background:rgba(7,8,10,.78);backdrop-filter:blur(14px);padding:1rem 0;border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .lg{display:flex;align-items:center;gap:.8rem;font-family:var(--d);font-weight:800;letter-spacing:.14em;font-size:1.3rem;text-transform:uppercase}
 .lg img{width:46px;filter:drop-shadow(0 0 10px rgba(226,185,76,.3))}
@@ -289,7 +289,7 @@ footer:before{content:"";position:absolute;left:50%;top:-30%;width:70vw;height:6
 .fc a{display:inline-block}
 .fc a:hover{color:var(--g1);transform:translateX(5px)}
 .fc li svg{display:inline-block;vertical-align:-3px;width:17px;height:17px;margin-right:.6rem;stroke:var(--g2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-footer .big{font-family:var(--d);font-weight:900;font-size:clamp(7rem,24vw,21rem);line-height:.78;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(226,185,76,.34);letter-spacing:-.02em;margin:4.5rem 0 2.2rem;user-select:none;transition:-webkit-text-stroke-color .5s;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 98%);mask:linear-gradient(180deg,#000 55%,transparent 98%)}
+footer .big{font-family:var(--d);font-weight:900;font-size:clamp(7rem,24vw,21rem);line-height:.78;text-align:center;color:rgba(226,185,76,.06);-webkit-text-stroke:2px rgba(226,185,76,.6);letter-spacing:-.02em;margin:4rem 0 2rem;user-select:none;transition:-webkit-text-stroke-color .5s;-webkit-mask:linear-gradient(180deg,#000 78%,transparent 100%);mask:linear-gradient(180deg,#000 78%,transparent 100%)}
 footer .big:hover{-webkit-text-stroke-color:var(--g2)}
 footer .r{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding-top:1.6rem;border-top:1px solid rgba(244,241,232,.1);color:var(--mute);font-size:.88rem}
 footer .r nav{display:flex;position:static;gap:1.6rem;flex-wrap:wrap}
@@ -426,7 +426,7 @@ footer .r nav a:after{display:none}
 <footer><div class="w">
 <div class="fg">
 <div class="fb"><div class="lg2"><img src="img/logo.png" alt="">Vicen Trainer</div><p><b>Tú pones el objetivo.<br>Yo te ayudo a alcanzarlo.</b>Entrenamiento personal, preparación física y readaptación de lesiones.</p><div class="fs"><a href="https://instagram.com/vicen.trainer" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a><a href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9.2 8.8c.3 3 2.6 5.3 5.6 5.7l1-1.3-2-1-.9.7c-1-.4-1.8-1.2-2.200-2.200l.7-.9-1-2-1.2.9z"/></svg></a></div></div>
-<div class="fc"><h4>Navegación</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#metodo">Método</a></li><li><a href="#objetivos">Objetivos</a></li><li><a href="#modalidades">Modalidades</a></li><li><a href="#sobre">Sobre mí</a></li><li><a href="#opiniones">Opiniones</a></li></ul></div>
+<div class="fc"><h4>Navegación</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#metodo">Método</a></li><li><a href="#objetivos">Objetivos</a></li><li><a href="#sobre">Sobre mí</a></li></ul></div>
 <div class="fc"><h4>Servicios</h4><ul><li><a href="#servicios">Entrenos presenciales</a></li><li><a href="#servicios">Entrenos a domicilio</a></li><li><a href="#servicios">Readaptación de lesiones</a></li><li><a href="#servicios">Planificaciones online</a></li></ul></div>
 <div class="fc"><h4>Contacto</h4><ul><li><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9.2 8.8c.3 3 2.6 5.3 5.6 5.7l1-1.3-2-1-.9.7c-1-.4-1.8-1.2-2.200-2.200l.7-.9-1-2-1.2.9z"/></svg><a href="https://wa.me/34600000000" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></li><li><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><a href="https://instagram.com/vicen.trainer" target="_blank" rel="noopener">@vicen.trainer</a></li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.700-7-11a7 7 0 0 1 14 0c0 5.300-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Presencial y online</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A domicilio según disponibilidad</li></ul></div>
 </div>
