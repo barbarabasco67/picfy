@@ -36,8 +36,8 @@ h2{font-size:clamp(2.4rem,5vw,4.6rem)}
 #ld .ln i{display:block;height:100%;width:0;background:var(--gold)}
 @keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 24px rgba(226,185,76,.55))}}
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 0;transition:background .4s,padding .4s,transform .5s var(--e)}
-header.s{background:rgba(7,8,10,.78);backdrop-filter:blur(14px);padding:.7rem 0;border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:.8rem 0;transition:background .4s,padding .4s,transform .5s var(--e)}
+header.s{background:rgba(7,8,10,.78);backdrop-filter:blur(14px);padding:.5rem 0;border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .lg{display:flex;align-items:center;gap:.8rem;font-family:var(--d);font-weight:800;letter-spacing:.14em;font-size:1.3rem;text-transform:uppercase}
 .lg img{width:46px;filter:drop-shadow(0 0 10px rgba(226,185,76,.3))}
@@ -45,8 +45,8 @@ nav{display:flex;gap:2.2rem}
 nav a{position:relative;font-family:var(--d);font-weight:600;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:color .3s}
 nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .4s var(--e)}
 nav a:hover{color:var(--ink)}nav a:hover:after{width:100%}
-.btn{position:relative;display:inline-flex;align-items:center;gap:.8rem;padding:1.05rem 2rem;font-family:var(--d);font-weight:700;font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;border-radius:3px;transition:transform .4s var(--e),box-shadow .4s var(--e),background .3s,color .3s;will-change:transform}
-.btn svg{width:18px;height:18px;transition:transform .4s var(--e)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.6rem;padding:.72rem 1.3rem;font-family:var(--d);font-weight:700;font-size:.98rem;letter-spacing:.15em;text-transform:uppercase;border-radius:3px;transition:transform .4s var(--e),box-shadow .4s var(--e),background .3s,color .3s;will-change:transform}
+.btn svg{width:15px;height:15px;transition:transform .4s var(--e)}
 .btn:hover svg{transform:translateX(6px)}
 .bg{background:var(--gold);color:#17120a;box-shadow:0 10px 34px rgba(226,185,76,.25)}
 .bg:hover{box-shadow:0 18px 50px rgba(226,185,76,.45)}
@@ -156,7 +156,7 @@ body.go .hf{opacity:1;transform:none}
 .ob{padding:8rem 0}
 .ob .box{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;margin-top:4rem;align-items:stretch}
 .chs{display:flex;flex-direction:column;gap:.6rem}
-.ch{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.6rem;border:1px solid var(--line);border-radius:6px;font-family:var(--d);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;transition:.4s var(--e)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;border:1px solid var(--line);border-radius:6px;font-family:var(--d);font-weight:700;font-size:1.4rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;transition:.4s var(--e)}
 .ch svg{width:22px;height:22px;opacity:0;transform:translateX(-10px);transition:.4s var(--e);stroke:var(--g2)}
 .ch:hover{border-color:var(--g2);transform:translateX(8px)}
 .ch.on{background:var(--gold);color:#17120a;border-color:transparent;transform:translateX(14px)}
@@ -169,21 +169,13 @@ body.go .hf{opacity:1;transform:none}
 .out h3{font-size:clamp(2rem,3.2vw,3rem);margin-bottom:1rem}
 .out p{color:rgba(244,241,232,.8);max-width:30rem;margin-bottom:1.6rem}
 @media(max-width:920px){.ob .box{grid-template-columns:1fr}.ch{font-size:1.4rem}}
-/* galeria */
-.out:before{content:attr(data-g);position:absolute;right:1.6rem;top:1rem;z-index:1;font-family:var(--d);font-weight:900;font-size:clamp(3.4rem,7vw,6.4rem);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(226,185,76,.28);white-space:nowrap;pointer-events:none;max-width:100%;overflow:hidden}
-.out .ph{background-image:radial-gradient(90% 80% at 85% 5%,rgba(226,185,76,.26),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(160deg,#1b1d22,#0b0c0f)}
-.tp .ph svg.i{display:block;width:30%;max-width:170px;stroke:rgba(226,185,76,.75);stroke-width:1}
-.tp .ph:before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 38px rgba(226,185,76,.04),0 0 0 80px rgba(226,185,76,.025)}
+.tp .ph:not([style]) svg.i{display:block;width:30%;max-width:170px;stroke:rgba(226,185,76,.75);stroke-width:1}
+.tp .ph:not([style]):before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;box-shadow:0 0 0 38px rgba(226,185,76,.04),0 0 0 80px rgba(226,185,76,.025)}
 
-.gl{padding:2rem 0 8rem;overflow:hidden}
-.gl .tr{display:flex;gap:18px;width:max-content;padding-left:max(1.6rem,6vw);will-change:transform}
-.gl .ph{width:clamp(240px,26vw,400px);aspect-ratio:3/4;border-radius:6px;flex:none}
-.gl .ph:nth-child(even){margin-top:70px}
-.gl .ph span{position:absolute;left:1.2rem;bottom:1rem;font-family:var(--d);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.95rem;color:var(--g1);z-index:2}
 /* modalidades */
 .md{padding:7rem 0;background:var(--bg2)}
 .tb{display:flex;gap:.6rem;margin:3rem 0 2.6rem;flex-wrap:wrap}
-.tb button{padding:.9rem 2rem;border:1.5px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:700;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;transition:.35s var(--e)}
+.tb button{padding:.55rem 1.3rem;border:1.5px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:700;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;transition:.35s var(--e)}
 .tb button:hover{border-color:var(--g2)}
 .tb button.on{background:var(--gold);color:#17120a;border-color:transparent}
 .tp{display:none;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;animation:in .7s var(--e)}
@@ -231,7 +223,7 @@ body.go .hf{opacity:1;transform:none}
 .rs.in .br u{width:var(--w)}
 .br em{font-style:normal;text-align:right}
 .rs .nt{font-size:.9rem;color:var(--mute);line-height:1.5;margin-bottom:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
-.rs .btn{width:100%;justify-content:center;padding:1.05rem .8rem;letter-spacing:.14em;white-space:nowrap}
+.rs .btn{width:100%;justify-content:center;white-space:nowrap}
 .wall{position:relative;height:clamp(560px,82vh,760px);display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
 .col{animation:up 70s linear infinite;will-change:transform}
 .col.r{animation-direction:reverse;animation-duration:84s}
@@ -274,7 +266,7 @@ form{display:grid;gap:1.4rem}
 .f input:focus,.f textarea:focus{border-color:var(--g2)}
 .f textarea{resize:none;height:90px}
 .opts{display:flex;flex-wrap:wrap;gap:.5rem}
-.opts button{padding:.6rem 1.2rem;border:1.5px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:600;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;transition:.3s var(--e)}
+.opts button{padding:.45rem 1rem;border:1.5px solid var(--line);border-radius:100px;font-family:var(--d);font-weight:600;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;transition:.3s var(--e)}
 .opts button:hover{border-color:var(--g2)}
 .opts button.on{background:var(--gold);color:#17120a;border-color:transparent}
 .ok{display:none;padding:1.2rem 1.6rem;border:1px solid var(--g2);border-radius:6px;color:var(--g1)}
@@ -310,7 +302,7 @@ footer .r nav a:after{display:none}
 .up:hover i svg{stroke:#17120a}
 @media(max-width:920px){.fg{grid-template-columns:1fr 1fr;gap:2.4rem}.fb{grid-column:1/-1}}
 @media(max-width:520px){.fg{grid-template-columns:1fr}footer .r{flex-direction:column;align-items:flex-start}}
-.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--gold);color:#17120a;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(226,185,76,.4);transition:transform .4s var(--e)}
+.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:90;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#17120a;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(226,185,76,.4);transition:transform .4s var(--e)}
 .wa:hover{transform:scale(1.1) rotate(-6deg)}
 .wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--g2);animation:rg 2.4s ease-out infinite}
 @keyframes rg{to{transform:scale(1.7);opacity:0}}
@@ -389,27 +381,23 @@ footer .r nav a:after{display:none}
 <button class="ch" data-i="3">Recuperarme de una lesión<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <button class="ch" data-i="4">Rendir más en mi deporte<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
-<div class="out" id="out" data-g="Salud"><div class="ph" id="outph"></div><div class="c"><h3 id="oh">Salud primero</h3><p id="op">Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.</p><a href="#contacto" class="btn bg mg" id="oc">Quiero esto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="out" id="out" data-g="Salud"><div class="ph" id="outph" style="--img:url(img/o0.jpg)"></div><div class="c"><h3 id="oh">Salud primero</h3><p id="op">Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.</p><a href="#contacto" class="btn bg mg" id="oc">Quiero esto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 </div></div></section>
 
-<section class="gl"><div class="tr" id="tr">
-<div class="ph" style="--img:url(img/g1.jpg)"><span>Fuerza</span></div><div class="ph" style="--img:url(img/g2.jpg)"><span>Movilidad</span></div><div class="ph" style="--img:url(img/g3.jpg)"><span>Técnica</span></div><div class="ph" style="--img:url(img/g4.jpg)"><span>Valoración</span></div><div class="ph" style="--img:url(img/g5.jpg)"><span>Constancia</span></div><div class="ph" style="--img:url(img/g6.jpg)"><span>En pista</span></div><div class="ph" style="--img:url(img/g7.jpg)"><span>Actitud</span></div>
-</div></section>
 
 <section class="md" id="modalidades"><div class="w">
 <span class="k rv">Modalidades</span><h2 class="rv" style="margin-top:1.4rem">Como mejor<br><span class="gt">te venga</span></h2>
 <div class="tb" id="tb"><button class="on">Presencial</button><button>A distancia</button><button>Plan mensual</button></div>
-<div class="tp on"><div><h3>Presencial</h3><p>Trabajo contigo cara a cara, en gimnasio o a domicilio según disponibilidad.</p><ul><li>Corrección técnica en cada serie</li><li>Cargas ajustadas en el momento</li><li>Motivación y acompañamiento real</li></ul><a href="#contacto" class="btn bg mg">Reservar sesión<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph"><svg class="i" viewBox="0 0 64 64"><circle cx="22" cy="18" r="6"/><circle cx="44" cy="18" r="6"/><path d="M10 52V36a12 12 0 0 1 24 0v16M32 52V36a12 12 0 0 1 24 0v16"/></svg></div></div>
+<div class="tp on"><div><h3>Presencial</h3><p>Trabajo contigo cara a cara, en gimnasio o a domicilio según disponibilidad.</p><ul><li>Corrección técnica en cada serie</li><li>Cargas ajustadas en el momento</li><li>Motivación y acompañamiento real</li></ul><a href="#contacto" class="btn bg mg">Reservar sesión<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d1.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="22" cy="18" r="6"/><circle cx="44" cy="18" r="6"/><path d="M10 52V36a12 12 0 0 1 24 0v16M32 52V36a12 12 0 0 1 24 0v16"/></svg></div></div>
 <div class="tp"><div><h3>A distancia</h3><p>Entrena donde quieras con una planificación específica y revisión de tu evolución.</p><ul><li>Rutinas con vídeo de cada ejercicio</li><li>Resolución de dudas por chat</li><li>Ajustes según tu progreso</li></ul><a href="#contacto" class="btn bg mg">Quiero entrenar online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph"><svg class="i" viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="4"/><path d="M28 50h8M26 22l12 8-12 8z"/></svg></div></div>
-<div class="tp"><div><h3>Plan mensual</h3><p>Una planificación completa cada mes, con seguimiento y revisión al cierre del ciclo.</p><ul><li>Objetivos claros por mes</li><li>Progresión planificada</li><li>Revisión y nuevo ciclo</li></ul><a href="#contacto" class="btn bg mg">Pedir mi plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="4"/><path d="M8 24h48M20 6v12M44 6v12M20 36h6M30 36h6M40 36h6M20 46h6M30 46h6"/></svg></div></div>
+<div class="tp"><div><h3>Plan mensual</h3><p>Una planificación completa cada mes, con seguimiento y revisión al cierre del ciclo.</p><ul><li>Objetivos claros por mes</li><li>Progresión planificada</li><li>Revisión y nuevo ciclo</li></ul><a href="#contacto" class="btn bg mg">Pedir mi plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="ph" style="--img:url(img/d3.jpg)"><svg class="i" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="4"/><path d="M8 24h48M20 6v12M44 6v12M20 36h6M30 36h6M40 36h6M20 46h6M30 46h6"/></svg></div></div>
 </div></section>
 
 <section class="ab" id="sobre"><div class="w g">
-<div class="fw rv"><div class="ph" style="--img:url(img/about.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="32" cy="20" r="10"/><path d="M12 56c2-14 10-20 20-20s18 6 20 20"/></svg></div><div class="tag">Alto rendimiento<br>y readaptación</div></div>
+<div class="fw rv"><div class="ph" style="--img:url(img/about.jpg)"><svg class="i" viewBox="0 0 64 64"><circle cx="32" cy="20" r="10"/><path d="M12 56c2-14 10-20 20-20s18 6 20 20"/></svg></div></div>
 <div><span class="k rv">Sobre mí</span><h2 class="rv">Soy Vicente<br><span class="gt">Huertas</span></h2>
 <p class="rv">Entrenador personal, preparador físico y readaptador de lesiones. He trabajado tanto en el deporte de alto rendimiento como con personas de todas las edades, niveles y condiciones físicas.</p>
 <p class="rv">Y es cierto que no hay dos personas iguales. Por eso cada entrenamiento se adapta de manera específica, desde mejorar tu salud o ganar fuerza hasta recuperar la confianza después de una lesión.</p>
-<div class="tg rv"><span>Alto rendimiento</span><span>Readaptación</span><span>Salud</span><span>Composición corporal</span></div>
 <p class="q rv">Tú pones el objetivo.<br><span class="gt">Yo te ayudo a alcanzarlo.</span></p>
 <a href="#contacto" class="btn bg mg rv">¿Empezamos?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
@@ -488,10 +476,9 @@ var stp=$$('.stp'),tl=$('#tl'),pg=$('#pg');
 /* goals */
 var G=[['Salud primero','Ponerte en forma empieza por sentirte bien. Trabajamos movilidad, fuerza y condición física para ganar energía y quitarte esas molestias del día a día.','Salud'],['Más fuerte, de verdad','Progresiones claras y técnica impecable para que cada semana levantes más, muevas mejor y te sientas capaz de todo.','Fuerza'],['Composición corporal','Mejora tu físico con un plan que combina entrenamiento y hábitos realistas. Resultados que se mantienen, sin dietas milagro.','Composición corporal'],['Vuelve sin miedo','Readaptación por fases hasta recuperar fuerza, rango de movimiento y confianza. Volverás a lo que te gusta con cabeza.','Readaptación'],['Rinde a tu máximo','Preparación física específica para tu deporte: potencia, velocidad, resistencia y prevención de lesiones.','Rendimiento']];
 var chs=$$('#chs .ch'),out=$('#out');
-chs.forEach(function(c,i){c.onclick=function(){chs.forEach(function(x){x.classList.toggle('on',x===c)});out.classList.add('sw');setTimeout(function(){$('#oh').textContent=G[i][0];$('#op').textContent=G[i][1];out.classList.remove('sw');out.dataset.g=G[i][2]},330)}});
+chs.forEach(function(c,i){c.onclick=function(){chs.forEach(function(x){x.classList.toggle('on',x===c)});out.classList.add('sw');setTimeout(function(){$('#oh').textContent=G[i][0];$('#op').textContent=G[i][1];$('#outph').style.setProperty('--img','url(img/o'+i+'.jpg)');out.classList.remove('sw');out.dataset.g=G[i][2]},330)}});
 $('#oc').addEventListener('click',function(){var g=out.dataset.g||'Salud';$$('#opts button').forEach(function(b){b.classList.toggle('on',b.textContent===g)})});
 /* gallery */
-var tr=$('#tr');
 /* tabs */
 var tb=$$('#tb button'),tp=$$('.tp');tb.forEach(function(b,i){b.onclick=function(){tb.forEach(function(x){x.classList.toggle('on',x===b)});tp.forEach(function(x,j){x.classList.toggle('on',i===j)})}});
 /* opiniones */
@@ -505,7 +492,7 @@ function sc(){var y=scrollY,H=d.documentElement.scrollHeight-innerHeight;bar.sty
 px.forEach(function(e){var r=e.getBoundingClientRect();e.style.translate='0 '+((r.top-innerHeight/2)*parseFloat(e.dataset.px))+'px'});
 var r=mf.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),k=Math.round(p*1.1*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',i<k)});
 var tr2=tl.getBoundingClientRect(),pp=Math.max(0,Math.min(1,(innerHeight*.55-tr2.top)/tr2.height));pg.style.height=(pp*100)+'%';stp.forEach(function(s,i){s.classList.toggle('on',(s.getBoundingClientRect().top<innerHeight*.62))});
-var gr=$('.gl').getBoundingClientRect(),gp=Math.max(0,Math.min(1,(innerHeight-gr.top)/(innerHeight+gr.height)));tr.style.transform='translateX('+(-gp*(tr.scrollWidth-innerWidth*.8))+'px)'}
+}
 addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
 })();
 </script>
