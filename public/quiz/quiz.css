@@ -124,3 +124,25 @@ main { flex: 1; display: flex; flex-direction: column; gap: 16px; }
   .addrow .btn span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Inicio: título y adorno */
+.hero.start { padding: 26px 0 8px; }
+.hero.start h1 { font-size: clamp(2.3rem, 7vw, 3.8rem); margin-bottom: 14px; }
+.orn { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); margin-bottom: 18px; }
+.orn i { width: min(150px, 26vw); height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); border-radius: 2px; }
+.orn i:last-child { transform: scaleX(-1); }
+.orn svg { width: 26px; height: 26px; }
+
+/* Tablero */
+.boardcard { padding: 20px; border: 3px solid var(--gold); background: #fff6e4; }
+.gboard { position: relative; display: grid; gap: 10px; }
+.sq { border-radius: 18px; display: grid; place-items: start start; padding: 8px 12px; font-weight: 900; font-size: 1.4rem; color: #fff; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .16), 0 4px 10px rgba(0, 0, 0, .18); }
+.sq.s0 { background: #c8283c; } .sq.s1 { background: #1f7a55; } .sq.s2 { background: #c9962b; }
+.sq.end { background: linear-gradient(135deg, #f6d278, #e8b84a); color: #3b1c00; }
+.sq b { opacity: .9; } .sq .ic { width: 22px; height: 22px; }
+#tks { position: absolute; inset: 0; pointer-events: none; }
+.tk { position: absolute; border-radius: 50%; background: var(--c); border: 2px solid #fff; display: grid; place-items: center; box-shadow: 0 3px 6px rgba(0, 0, 0, .35); transition: left .75s cubic-bezier(.45, 0, .25, 1), top .75s cubic-bezier(.45, 0, .25, 1); }
+.tk i { font-style: normal; font-weight: 800; font-size: .72rem; color: #fff; text-transform: uppercase; }
+.tk.hop { animation: hop .75s ease; }
+@keyframes hop { 0% { transform: scale(1); } 30% { transform: translateY(-18px) scale(1.3); box-shadow: 0 0 0 5px rgba(232, 184, 74, .7); } 60% { transform: translateY(-6px) scale(1.15); } 100% { transform: none; } }
+@media (max-width: 640px) { .sq { padding: 6px 8px; font-size: 1rem; border-radius: 14px; } .gboard { gap: 6px; } .boardcard { padding: 12px; } }

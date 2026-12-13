@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const I = { check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), play: S('<path d="M8 5l11 7-11 7z"/>'), eye: S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'), bulb: S('<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'), crown: S('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'), redo: S('<path d="M20 11a8 8 0 10-2.3 6M20 4v7h-7"/>') };
+  const I = { check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), play: S('<path d="M8 5l11 7-11 7z"/>'), eye: S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'), bulb: S('<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'), star: S('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), flag: S('<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>'), crown: S('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'), redo: S('<path d="M20 11a8 8 0 10-2.3 6M20 4v7h-7"/>') };
 
   let st = load() || { stage: 'inicio', players: [], i: 0, scores: {}, shown: false, picks: [] };
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
@@ -28,7 +28,8 @@
 
   function inicio() {
     $('qReset').hidden = true;
-    $('screen').innerHTML = `<section class="card players-card fade"><h2>¿Quién juega?</h2>
+    $('screen').innerHTML = `<section class="hero fade start"><h1>¿Cuánto nos <span>conocemos</span>?</h1><div class="orn"><i></i>${I.star}<i></i></div></section>
+<section class="card players-card fade"><h2>¿Quién juega?</h2>
 <form class="addrow" id="addF" autocomplete="off"><input id="pName" maxlength="20" placeholder="Nombre del participante" aria-label="Nombre del participante"><button class="btn" type="submit">${I.plus}<span>Añadir</span></button></form>
 <div class="plist" id="pList"></div>
 <div class="startrow"><span class="muted" id="pCount"></span><button class="btn" id="go" type="button">${I.play} Empezar el quiz</button></div></section>`;
@@ -71,11 +72,49 @@
       st.picks = st.picks.includes(id) ? st.picks.filter((x) => x !== id) : st.picks.concat(id); save(); b.classList.toggle('on'); b.setAttribute('aria-pressed', st.picks.includes(id));
     };
     const advance = () => {
-      st.picks.forEach((id) => { st.scores[id] = (st.scores[id] || 0) + 1; }); bumped = st.picks.slice();
-      st.picks = []; st.shown = false; st.i += 1; if (st.i >= total()) st.stage = 'final'; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      const prev = Object.assign({}, st.scores);
+      const got = st.picks.length;
+      st.picks.forEach((id) => { st.scores[id] = (st.scores[id] || 0) + 1; });
+      st.picks = []; st.shown = false; st.i += 1; st.prev = prev;
+      st.stage = got ? 'tablero' : (st.i >= total() ? 'final' : 'juego');
+      save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     $('next').onclick = advance;
     $('none').onclick = () => { st.picks = []; advance(); };
+  }
+
+  function tablero() {
+    $('qReset').hidden = false;
+    const n = total() + 1, T = innerWidth < 640 ? 24 : 30, prev = st.prev || {}, last = st.i >= total();
+    const mc = innerWidth < 640 ? 3 : 5, cols = Math.ceil(n / Math.ceil(n / mc));
+    const sq = Array.from({ length: n }, (_, i) => {
+      const r = Math.floor(i / cols), k = i % cols, col = r % 2 ? cols - 1 - k : k;
+      const inner = i === 0 ? I.play : i === n - 1 ? I.flag : `<b>${i}</b>`;
+      return `<div class="sq s${i % 3}${i === 0 || i === n - 1 ? ' end' : ''}" data-i="${i}" style="grid-row:${r + 1};grid-column:${col + 1}">${inner}</div>`;
+    }).join('');
+    $('screen').innerHTML = `<section class="card boardcard fade"><div class="gboard" id="gb" style="grid-template-columns:repeat(${cols},1fr)">${sq}<div id="tks"></div></div>
+<div class="whofoot"><button class="btn" id="cont" type="button">${last ? 'Ver el resultado final' : 'Siguiente pregunta'}</button></div></section>`;
+    const gb = $('gb');
+    const at = (sc) => { const m = {}; st.players.forEach((p) => { const pos = Math.min(sc[p.id] || 0, n - 1); (m[pos] = m[pos] || []).push(p); }); return m; };
+    const a = at(prev), b = at(st.scores);
+    const per = (w) => Math.max(1, Math.floor((w - 8 - T) / (T * .8)) + 1);
+    const q0 = gb.querySelector('.sq').getBoundingClientRect();
+    const rowsNeeded = Math.max(...[a, b].flatMap((m) => Object.values(m).map((g) => Math.ceil(g.length / per(q0.width)))));
+    gb.style.gridAutoRows = Math.max(120, 36 + rowsNeeded * T * .92) + 'px';
+    const rects = Array.from(gb.querySelectorAll('.sq')).map((e) => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }));
+    const xy = (m, id) => { for (const i in m) { const k = m[i].findIndex((p) => p.id === id); if (k > -1) { const r = rects[i], pr = per(r.w); return { x: r.x + 4 + (k % pr) * T * .8, y: r.y + r.h - T - 4 - Math.floor(k / pr) * T * .92, i: +i }; } } return { x: 0, y: 0, i: 0 }; };
+    const tks = $('tks');
+    tks.innerHTML = st.players.map((p) => { const s = xy(a, p.id); return `<span class="tk" data-id="${p.id}" style="--c:${p.c};width:${T}px;height:${T}px;left:${s.x}px;top:${s.y}px"><i>${esc(initial(p.n))}</i></span>`; }).join('');
+    setTimeout(() => {
+      let d = 0;
+      st.players.forEach((p) => {
+        const s = xy(a, p.id), e = xy(b, p.id), el = tks.querySelector(`[data-id="${p.id}"]`);
+        const moved = s.i !== e.i; el.style.transitionDelay = moved ? (d * 90) + 'ms' : '0ms';
+        if (moved) { el.classList.add('hop'); el.style.animationDelay = (d * 90) + 'ms'; d++; el.style.zIndex = 5; }
+        el.style.left = e.x + 'px'; el.style.top = e.y + 'px';
+      });
+    }, 700);
+    $('cont').onclick = () => { st.stage = last ? 'final' : 'juego'; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   }
 
   function final() {
@@ -92,7 +131,7 @@ ${rank.length > 3 ? `<div class="rest">${rank.slice(3).map((p, k) => `<div class
     $('newp').onclick = () => { st = { stage: 'inicio', players: [], i: 0, scores: {}, shown: false, picks: [] }; save(); render(); };
   }
 
-  function render() { (st.stage === 'juego' && PREG[st.i] ? juego : st.stage === 'final' && st.players.length ? final : inicio)(); }
+  function render() { (st.stage === 'tablero' && st.players.length ? tablero : st.stage === 'juego' && PREG[st.i] ? juego : st.stage === 'final' && st.players.length ? final : inicio)(); }
   $('qReset').onclick = () => { if (confirm('¿Salir de la partida? Se perderán los puntos.')) { st.stage = 'inicio'; st.i = 0; st.scores = {}; st.shown = false; st.picks = []; save(); render(); } };
   render();
 })();
