@@ -1,7 +1,8 @@
 // Quiz familiar: se juega en una sola pantalla (móvil, tablet o tele). Todo se guarda en el propio navegador.
 (function () {
   const PREG = window.QUIZ_PREGUNTAS || [];
-  const COLORS = ['#c8283c', '#1f7a55', '#c9962b', '#2d6aa8', '#8e3b8f', '#d9702a', '#1f9fb3', '#6b7280'];
+  const COLORS = ['#c8283c', '#1f7a55', '#c9962b', '#2d6aa8', '#8e3b8f', '#d9702a', '#1f9fb3', '#6b7280', '#b8456b', '#4f8a2e'];
+  const MAXP = 30;
   const KEY = 'picfy_quiz_v1';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,18 +28,18 @@
 
   function inicio() {
     $('qReset').hidden = true;
-    $('screen').innerHTML = `<section class="hero fade"><h1>¡Feliz <span>Navidad</span>!<br>¿Cuánto nos conocemos?</h1><p>Un quiz de preguntas de la familia. Se responde en voz alta, se descubre la respuesta y se apuntan los puntos de quien acierta.</p></section>
-<section class="card players-card fade"><h2>¿Quién juega?</h2><p>Añade a cada participante. Pueden ser hasta 8.</p>
+    $('screen').innerHTML = `<section class="card players-card fade"><h2>¿Quién juega?</h2>
 <form class="addrow" id="addF" autocomplete="off"><input id="pName" maxlength="20" placeholder="Nombre del participante" aria-label="Nombre del participante"><button class="btn" type="submit">${I.plus}<span>Añadir</span></button></form>
 <div class="plist" id="pList"></div>
-<div class="startrow"><span class="muted">${total()} preguntas · 1 punto por acierto</span><button class="btn" id="go" type="button">${I.play} Empezar el quiz</button></div></section>`;
+<div class="startrow"><span class="muted" id="pCount"></span><button class="btn" id="go" type="button">${I.play} Empezar el quiz</button></div></section>`;
     const draw = () => {
       $('pList').innerHTML = st.players.length ? st.players.map((p) => `<span class="pchip">${av(p)}<span>${esc(p.n)}</span><button type="button" data-rm="${p.id}" aria-label="Quitar a ${esc(p.n)}">×</button></span>`).join('') : '<span class="pnone">Todavía no hay nadie. Escribe un nombre y pulsa «Añadir».</span>';
+      $('pCount').textContent = st.players.length + (st.players.length === 1 ? ' participante' : ' participantes');
       $('go').disabled = st.players.length < 1 || !total();
     };
     draw();
     $('addF').onsubmit = (e) => {
-      e.preventDefault(); const n = $('pName').value.trim(); if (!n || st.players.length >= 8) return;
+      e.preventDefault(); const n = $('pName').value.trim(); if (!n || st.players.length >= MAXP) return;
       st.players.push({ id: uid(), n, c: COLORS[st.players.length % COLORS.length] }); $('pName').value = ''; save(); draw(); $('pName').focus();
     };
     $('pList').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; st.players = st.players.filter((p) => p.id !== b.dataset.rm); st.players.forEach((p, k) => { p.c = COLORS[k % COLORS.length]; }); save(); draw(); };
@@ -49,17 +50,22 @@
     $('qReset').hidden = false;
     const q = PREG[st.i]; const L = 'ABCD';
     const pct = Math.round((st.i / total()) * 100);
-    const opts = q.o.map((t, k) => `<div class="opt${st.shown ? (k === q.c ? ' right' : ' dim') : ''}"><span class="lt">${L[k]}</span><span>${esc(t)}</span><span class="tick">${I.check}</span></div>`).join('');
+    const opts = q.o.map((t, k) => `<button type="button" class="opt${st.shown ? (k === q.c ? ' right' : ' dim') : ''}" data-k="${k}"${st.shown ? ' disabled' : ''}><span class="lt">${L[k]}</span><span>${esc(t)}</span><span class="tick">${I.check}</span></button>`).join('');
     let lower = '';
-    if (!st.shown) lower = `<div class="actrow"><button class="btn" id="reveal" type="button">${I.eye} Ver la respuesta</button></div>`;
-    else lower = `${q.nota ? `<div class="nota">${I.bulb}<span>${esc(q.nota)}</span></div>` : ''}
-<section class="card who fade"><h3>¿Quién ha acertado?</h3><p>Toca a cada participante que haya acertado.</p>
+    if (st.shown) lower = `<section class="card who fade"><h3>¿Quién ha acertado?</h3>
 <div class="wgrid">${st.players.map((p) => `<button class="wp${st.picks.includes(p.id) ? ' on' : ''}" type="button" data-p="${p.id}" aria-pressed="${st.picks.includes(p.id)}">${av(p, 'sm')}<span class="nm">${esc(p.n)}</span><span class="plus">+1</span><span class="ck">${I.check}</span></button>`).join('')}</div>
 <div class="whofoot"><button class="link" id="none" type="button">Nadie ha acertado</button><button class="btn" id="next" type="button">${st.i + 1 >= total() ? 'Ver el resultado final' : 'Sumar puntos y seguir'}</button></div></section>`;
     $('screen').innerHTML = `${board(bumped)}<div class="prog"><span>Pregunta ${st.i + 1} de ${total()}</span><div class="bar"><i style="width:${pct}%"></i></div></div>
 <section class="card qcard fade"><h2>${esc(q.q)}</h2></section><div class="opts">${opts}</div>${lower}`;
     bumped = [];
-    if (!st.shown) { $('reveal').onclick = () => { st.shown = true; save(); render(); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }; return; }
+    if (!st.shown) {
+      document.querySelector('.opts').onclick = (e) => {
+        const b = e.target.closest('.opt'); if (!b) return;
+        if (+b.dataset.k !== q.c) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+        st.shown = true; save(); render(); setTimeout(() => $('screen').querySelector('.who').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+      };
+      return;
+    }
     document.querySelector('.wgrid').onclick = (e) => {
       const b = e.target.closest('[data-p]'); if (!b) return; const id = b.dataset.p;
       st.picks = st.picks.includes(id) ? st.picks.filter((x) => x !== id) : st.picks.concat(id); save(); b.classList.toggle('on'); b.setAttribute('aria-pressed', st.picks.includes(id));
@@ -78,7 +84,7 @@
     const top = st.scores[rank[0].id] || 0;
     const pod = rank.slice(0, 3); const order = pod.length === 3 ? [1, 0, 2] : pod.length === 2 ? [1, 0] : [0];
     const winners = rank.filter((p) => (st.scores[p.id] || 0) === top && top > 0);
-    $('screen').innerHTML = `<section class="hero fade"><h1>${winners.length > 1 ? 'Empate de <span>campeones</span>' : winners.length ? '¡Ganador: <span>' + esc(winners[0].n) + '</span>!' : 'Se acabó el <span>quiz</span>'}</h1><p>${winners.length > 1 ? winners.map((p) => esc(p.n)).join(' y ') + ' empatan con ' + top + ' puntos.' : 'Así ha quedado la clasificación.'}</p></section>
+    $('screen').innerHTML = `<section class="hero fade"><h1>${winners.length > 1 ? 'Empate de <span>campeones</span>' : winners.length ? '¡Ganador: <span>' + esc(winners[0].n) + '</span>!' : 'Se acabó el <span>quiz</span>'}</h1></section>
 <section class="card fade"><div class="podium">${order.map((k) => { const p = pod[k]; return `<div class="pod p${k + 1}" style="animation-delay:${(2 - k) * .15}s">${k === 0 ? `<span class="crown">${I.crown}</span>` : ''}${av(p)}<b>${esc(p.n)}</b><span class="pts">${st.scores[p.id] || 0} ${(st.scores[p.id] || 0) === 1 ? 'punto' : 'puntos'}</span><div class="blk"><span>${k + 1}</span></div></div>`; }).join('')}</div>
 ${rank.length > 3 ? `<div class="rest">${rank.slice(3).map((p, k) => `<div class="rrow"><span class="pos">${k + 4}</span>${av(p, 'sm')}<span class="nm">${esc(p.n)}</span><b>${st.scores[p.id] || 0} ${(st.scores[p.id] || 0) === 1 ? 'punto' : 'puntos'}</b></div>`).join('')}</div>` : ''}
 <div class="whofoot"><button class="btn" id="again" type="button">${I.redo} Jugar otra vez</button><button class="btn sec" id="newp" type="button">Cambiar participantes</button></div></section>`;
