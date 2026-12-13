@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const I = { check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), play: S('<path d="M8 5l11 7-11 7z"/>'), eye: S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'), bulb: S('<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'), star: S('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), flag: S('<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>'), crown: S('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'), redo: S('<path d="M20 11a8 8 0 10-2.3 6M20 4v7h-7"/>') };
+  const I = { check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), play: S('<path d="M8 5l11 7-11 7z"/>'), eye: S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'), bulb: S('<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'), star: S('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), flag: S('<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>'), gift: S('<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M12 9v11M3 9h18M12 9C9 9 6.800 7.500 7.500 6 9 4 12 7 12 9zM12 9c3 0 5.200-1.500 4.500-3C15 4 12 7 12 9z"/>'), bell: S('<path d="M6 17v-6a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/>'), tree: S('<path d="M12 3l4 6h-2.500l3.500 5h-3l3 5H7l3-5H7l3.500-5H8z"/><path d="M12 19v2"/>'), crown: S('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'), redo: S('<path d="M20 11a8 8 0 10-2.3 6M20 4v7h-7"/>') };
 
   let st = load() || { stage: 'inicio', players: [], i: 0, scores: {}, shown: false, picks: [] };
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
@@ -83,40 +83,73 @@
     $('none').onclick = () => { st.picks = []; advance(); };
   }
 
+  // Peón de juego con degradado, cuello, base y la inicial del participante
+  const mix = (hex, t) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.round(v + (t < 0 ? v : 255 - v) * t * (t < 0 ? -1 : 1) * (t < 0 ? -1 : 1) * (t < 0 ? 1 : 1)); const r = n >> 16, g = (n >> 8) & 255, bl = n & 255; const m = (v) => Math.max(0, Math.min(255, t < 0 ? Math.round(v * (1 + t)) : Math.round(v + (255 - v) * t))); return '#' + [r, g, bl].map((v) => m(v).toString(16).padStart(2, '0')).join(''); };
+  function pawn(p, w) {
+    const id = 'pg' + p.id, hi = mix(p.c, .45), lo = mix(p.c, -.28);
+    return `<svg viewBox="0 0 28 40" width="${w}" height="${w * 40 / 28}" aria-hidden="true"><defs><linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="${lo}"/><stop offset=".45" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient><radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${mix(p.c, .7)}"/><stop offset=".55" stop-color="${p.c}"/><stop offset="1" stop-color="${lo}"/></radialGradient></defs>
+<ellipse cx="14" cy="36.5" rx="12" ry="3.3" fill="rgba(0,0,0,.28)"/>
+<path d="M3.5 36C3.5 27 9 23 14 20.5 19 23 24.5 27 24.5 36c0 1.6-4.8 2.6-10.5 2.6S3.5 37.600 3.5 36z" fill="url(#${id}b)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
+<ellipse cx="14" cy="20.5" rx="6.8" ry="2.4" fill="${hi}" stroke="#fff" stroke-width="1.2"/>
+<circle cx="14" cy="11.5" r="8" fill="url(#${id}h)" stroke="#fff" stroke-width="1.4"/>
+<ellipse cx="11.3" cy="8.6" rx="2.6" ry="1.7" fill="#fff" opacity=".45" transform="rotate(-30 11.3 8.6)"/>
+<text x="14" y="33" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="700" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width=".8">${esc(initial(p.n).toUpperCase())}</text></svg>`;
+  }
+  const SP = [I.tree, I.star, I.gift, I.bell];
+
+  function spiral(g) {
+    const out = []; let x0 = 0, y0 = 0, x1 = g - 1, y1 = g - 1;
+    while (x0 <= x1 && y0 <= y1) {
+      for (let x = x0; x <= x1; x++) out.push([x, y0]); y0++;
+      for (let y = y0; y <= y1; y++) out.push([x1, y]); x1--;
+      if (y0 <= y1) { for (let x = x1; x >= x0; x--) out.push([x, y1]); y1--; }
+      if (x0 <= x1) { for (let y = y1; y >= y0; y--) out.push([x0, y]); x0++; }
+    }
+    return out;
+  }
+
   function tablero() {
     $('qReset').hidden = false;
-    const n = total() + 1, mob = innerWidth < 640, T = mob ? 30 : 36, prev = st.prev || {}, last = st.i >= total();
-    const mc = mob ? 3 : 6, cols = Math.ceil(n / Math.ceil(n / mc)), rowsN = Math.ceil(n / cols);
-    $('screen').innerHTML = `<section class="card boardcard fade"><div class="gboard" id="gb"></div>
+    const mob = innerWidth < 640, prev = st.prev || {}, last = st.i >= total();
+    const g = Math.max(5, Math.ceil(Math.sqrt(total() + 1))), cells = g * g, end = cells - 1;
+    const posOf = (pts) => Math.round(Math.min(pts, total()) * end / Math.max(1, total()));
+    $('screen').innerHTML = `<section class="card boardcard fade"><div class="oca"><div class="gboard" id="gb"></div></div>
 <div class="legend" id="lg"></div>
 <div class="whofoot"><button class="btn" id="cont" type="button">${last ? 'Ver el resultado final' : 'Siguiente pregunta'}</button></div></section>`;
-    const gb = $('gb'), W = gb.clientWidth, cw = W / cols, R = mob ? 26 : 33;
-    const at = (sc) => { const m = {}; st.players.forEach((p) => { const pos = Math.min(sc[p.id] || 0, n - 1); (m[pos] = m[pos] || []).push(p); }); return m; };
+    const gb = $('gb'), host = gb.closest('.boardcard').clientWidth - 70, s = Math.min(mob ? 80 : 104, Math.floor(host / g)), BW = s * g;
+    gb.style.width = gb.style.height = BW + 'px';
+    const sp = spiral(g), T = Math.round(s * (st.players.length <= 4 ? .38 : st.players.length <= 8 ? .31 : .26));
+    const cell = (i) => ({ x: sp[i][0] * s, y: sp[i][1] * s });
+    const special = (i) => i > 0 && i < end && i % 5 === 3;
+    gb.innerHTML = sp.map((c, i) => {
+      const col = i === 0 || i === end ? 'e' : special(i) ? 'sp' : 'c' + (i % 4);
+      const mid = i === 0 ? I.play + '<em>SALIDA</em>' : i === end ? I.gift + '<em>META</em>' : special(i) ? SP[Math.floor(i / 5) % 4] : '';
+      return `<div class="oc ${col}" style="left:${c[0] * s}px;top:${c[1] * s}px;width:${s}px;height:${s}px"><span class="n">${i}</span>${mid}</div>`;
+    }).join('') + '<div id="tks"></div>';
+    const at = (sc) => { const m = {}; st.players.forEach((p) => { (m[posOf(sc[p.id] || 0)] = m[posOf(sc[p.id] || 0)] || []).push(p); }); return m; };
     const a = at(prev), bb = at(st.scores);
-    const per = Math.max(1, Math.floor((cw - 8 - T) / (T * .7)) + 1);
-    const need = Math.max(1, ...[a, bb].flatMap((m) => Object.values(m).map((g) => Math.ceil(g.length / per))));
-    const rh = R * 2 + 46 + need * T * 1.05;
-    gb.style.height = rowsN * rh + 'px';
-    const ctr = (i) => { const r = Math.floor(i / cols), k = i % cols, col = r % 2 ? cols - 1 - k : k; return { x: (col + .5) * cw, y: r * rh + rh - R - 22 }; };
-    const pts = Array.from({ length: n }, (_, i) => ctr(i));
-    const road = 'M' + pts.map((p) => p.x + ' ' + p.y).join(' L');
-    const names = (i) => (i === 0 ? 'SALIDA' : i === n - 1 ? 'META' : '');
-    gb.innerHTML = `<svg class="road" width="${W}" height="${rowsN * rh}" viewBox="0 0 ${W} ${rowsN * rh}"><path d="${road}" fill="none" stroke="#e6cf9c" stroke-width="${R * 1.15}" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#fff6e0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-      + pts.map((p, i) => `<div class="cas c${i % 3}${i === 0 || i === n - 1 ? ' end' : ''}" style="left:${p.x}px;top:${p.y}px;width:${R * 2}px;height:${R * 2}px">${i === 0 ? I.play : i === n - 1 ? I.flag : '<b>' + i + '</b>'}${names(i) ? '<em>' + names(i) + '</em>' : ''}</div>`).join('') + '<div id="tks"></div>';
-    const pawn = (p, k) => `<svg viewBox="0 0 24 30" width="${T}" height="${T * 1.25}"><circle cx="12" cy="8" r="6" fill="${p.c}" stroke="#fff" stroke-width="1.6"/><path d="M4.5 28.5C4.5 20.5 8.5 16 12 15c3.5 1 7.5 5.5 7.5 13.5z" fill="${p.c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><text x="12" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${esc(initial(p.n).toUpperCase())}</text></svg>`;
-    const xy = (m, id) => { for (const i in m) { const k = m[i].findIndex((p) => p.id === id); if (k > -1) { const c = pts[i], g = m[i].length, pr = Math.min(per, g), kk = k % per, row = Math.floor(k / per), inRow = Math.min(per, g - row * per); const w = T + (inRow - 1) * T * .7; return { x: c.x - w / 2 + kk * T * .7, y: c.y - R * .45 - T * 1.25 - row * T * 1.05 + (kk % 2) * 0, i: +i }; } } return { x: 0, y: 0, i: 0 }; };
+    const step = T * .62, per = Math.max(1, Math.floor((s - 10 - T) / step) + 1);
+    const xy = (m, id) => { for (const i in m) { const k = m[i].findIndex((p) => p.id === id); if (k > -1) { const c = cell(+i), gsz = m[i].length, row = Math.floor(k / per), kk = k % per, inRow = Math.min(per, gsz - row * per), w = T + (inRow - 1) * step; return { x: c.x + s / 2 - w / 2 + kk * step, y: c.y + s - T * 1.43 - 4 - row * T * .5, i: +i }; } } return { x: 0, y: 0, i: 0 }; };
+    const mid = (i) => { const c = cell(i); return { x: c.x + s / 2 - T / 2, y: c.y + s - T * 1.43 - 4 }; };
     const tks = $('tks');
-    tks.innerHTML = st.players.map((p, k) => { const s = xy(a, p.id); return `<span class="tk" data-id="${p.id}" title="${esc(p.n)}" style="left:${s.x}px;top:${s.y}px">${pawn(p)}<u>+1</u></span>`; }).join('');
+    tks.innerHTML = st.players.map((p) => { const q = xy(a, p.id); return `<span class="tk" data-id="${p.id}" title="${esc(p.n)}" style="left:${q.x}px;top:${q.y}px;width:${T}px">${pawn(p, T)}<u>+${Math.max(1, posOf(st.scores[p.id] || 0) - posOf(prev[p.id] || 0))}</u></span>`; }).join('');
     $('lg').innerHTML = st.players.map((p) => `<span class="lgi"><i style="background:${p.c}"></i>${esc(p.n)} <b>${st.scores[p.id] || 0}</b></span>`).join('');
-    setTimeout(() => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await wait(700);
       let d = 0;
-      st.players.forEach((p) => {
-        const s = xy(a, p.id), e = xy(bb, p.id), el = tks.querySelector(`[data-id="${p.id}"]`);
-        const moved = s.i !== e.i; el.style.transitionDelay = moved ? (d * 120) + 'ms' : '0ms';
-        if (moved) { el.classList.add('hop'); el.style.animationDelay = (d * 120) + 'ms'; el.style.zIndex = 5; d++; }
-        el.style.left = e.x + 'px'; el.style.top = e.y + 'px';
-      });
-    }, 800);
+      await Promise.all(st.players.map(async (p) => {
+        const s0 = xy(a, p.id), e = xy(bb, p.id), el = tks.querySelector(`[data-id="${p.id}"]`);
+        if (s0.i === e.i) return;
+        const my = d++; await wait(my * 350); el.style.zIndex = 6; el.classList.add('go');
+        for (let i = s0.i + 1; i <= e.i; i++) {
+          const dest = i === e.i ? e : mid(i);
+          el.style.left = dest.x + 'px'; el.style.top = dest.y + 'px';
+          el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); await wait(300);
+        }
+        el.classList.add('done');
+      }));
+    })();
     $('cont').onclick = () => { st.stage = last ? 'final' : 'juego'; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   }
 
