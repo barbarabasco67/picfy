@@ -85,35 +85,38 @@
 
   function tablero() {
     $('qReset').hidden = false;
-    const n = total() + 1, T = innerWidth < 640 ? 24 : 30, prev = st.prev || {}, last = st.i >= total();
-    const mc = innerWidth < 640 ? 3 : 5, cols = Math.ceil(n / Math.ceil(n / mc));
-    const sq = Array.from({ length: n }, (_, i) => {
-      const r = Math.floor(i / cols), k = i % cols, col = r % 2 ? cols - 1 - k : k;
-      const inner = i === 0 ? I.play : i === n - 1 ? I.flag : `<b>${i}</b>`;
-      return `<div class="sq s${i % 3}${i === 0 || i === n - 1 ? ' end' : ''}" data-i="${i}" style="grid-row:${r + 1};grid-column:${col + 1}">${inner}</div>`;
-    }).join('');
-    $('screen').innerHTML = `<section class="card boardcard fade"><div class="gboard" id="gb" style="grid-template-columns:repeat(${cols},1fr)">${sq}<div id="tks"></div></div>
+    const n = total() + 1, mob = innerWidth < 640, T = mob ? 30 : 36, prev = st.prev || {}, last = st.i >= total();
+    const mc = mob ? 3 : 6, cols = Math.ceil(n / Math.ceil(n / mc)), rowsN = Math.ceil(n / cols);
+    $('screen').innerHTML = `<section class="card boardcard fade"><div class="gboard" id="gb"></div>
+<div class="legend" id="lg"></div>
 <div class="whofoot"><button class="btn" id="cont" type="button">${last ? 'Ver el resultado final' : 'Siguiente pregunta'}</button></div></section>`;
-    const gb = $('gb');
+    const gb = $('gb'), W = gb.clientWidth, cw = W / cols, R = mob ? 26 : 33;
     const at = (sc) => { const m = {}; st.players.forEach((p) => { const pos = Math.min(sc[p.id] || 0, n - 1); (m[pos] = m[pos] || []).push(p); }); return m; };
-    const a = at(prev), b = at(st.scores);
-    const per = (w) => Math.max(1, Math.floor((w - 8 - T) / (T * .8)) + 1);
-    const q0 = gb.querySelector('.sq').getBoundingClientRect();
-    const rowsNeeded = Math.max(...[a, b].flatMap((m) => Object.values(m).map((g) => Math.ceil(g.length / per(q0.width)))));
-    gb.style.gridAutoRows = Math.max(120, 36 + rowsNeeded * T * .92) + 'px';
-    const rects = Array.from(gb.querySelectorAll('.sq')).map((e) => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }));
-    const xy = (m, id) => { for (const i in m) { const k = m[i].findIndex((p) => p.id === id); if (k > -1) { const r = rects[i], pr = per(r.w); return { x: r.x + 4 + (k % pr) * T * .8, y: r.y + r.h - T - 4 - Math.floor(k / pr) * T * .92, i: +i }; } } return { x: 0, y: 0, i: 0 }; };
+    const a = at(prev), bb = at(st.scores);
+    const per = Math.max(1, Math.floor((cw - 8 - T) / (T * .7)) + 1);
+    const need = Math.max(1, ...[a, bb].flatMap((m) => Object.values(m).map((g) => Math.ceil(g.length / per))));
+    const rh = R * 2 + 46 + need * T * 1.05;
+    gb.style.height = rowsN * rh + 'px';
+    const ctr = (i) => { const r = Math.floor(i / cols), k = i % cols, col = r % 2 ? cols - 1 - k : k; return { x: (col + .5) * cw, y: r * rh + rh - R - 22 }; };
+    const pts = Array.from({ length: n }, (_, i) => ctr(i));
+    const road = 'M' + pts.map((p) => p.x + ' ' + p.y).join(' L');
+    const names = (i) => (i === 0 ? 'SALIDA' : i === n - 1 ? 'META' : '');
+    gb.innerHTML = `<svg class="road" width="${W}" height="${rowsN * rh}" viewBox="0 0 ${W} ${rowsN * rh}"><path d="${road}" fill="none" stroke="#e6cf9c" stroke-width="${R * 1.15}" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#fff6e0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      + pts.map((p, i) => `<div class="cas c${i % 3}${i === 0 || i === n - 1 ? ' end' : ''}" style="left:${p.x}px;top:${p.y}px;width:${R * 2}px;height:${R * 2}px">${i === 0 ? I.play : i === n - 1 ? I.flag : '<b>' + i + '</b>'}${names(i) ? '<em>' + names(i) + '</em>' : ''}</div>`).join('') + '<div id="tks"></div>';
+    const pawn = (p, k) => `<svg viewBox="0 0 24 30" width="${T}" height="${T * 1.25}"><circle cx="12" cy="8" r="6" fill="${p.c}" stroke="#fff" stroke-width="1.6"/><path d="M4.5 28.5C4.5 20.5 8.5 16 12 15c3.5 1 7.5 5.5 7.5 13.5z" fill="${p.c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><text x="12" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${esc(initial(p.n).toUpperCase())}</text></svg>`;
+    const xy = (m, id) => { for (const i in m) { const k = m[i].findIndex((p) => p.id === id); if (k > -1) { const c = pts[i], g = m[i].length, pr = Math.min(per, g), kk = k % per, row = Math.floor(k / per), inRow = Math.min(per, g - row * per); const w = T + (inRow - 1) * T * .7; return { x: c.x - w / 2 + kk * T * .7, y: c.y - R * .45 - T * 1.25 - row * T * 1.05 + (kk % 2) * 0, i: +i }; } } return { x: 0, y: 0, i: 0 }; };
     const tks = $('tks');
-    tks.innerHTML = st.players.map((p) => { const s = xy(a, p.id); return `<span class="tk" data-id="${p.id}" style="--c:${p.c};width:${T}px;height:${T}px;left:${s.x}px;top:${s.y}px"><i>${esc(initial(p.n))}</i></span>`; }).join('');
+    tks.innerHTML = st.players.map((p, k) => { const s = xy(a, p.id); return `<span class="tk" data-id="${p.id}" title="${esc(p.n)}" style="left:${s.x}px;top:${s.y}px">${pawn(p)}<u>+1</u></span>`; }).join('');
+    $('lg').innerHTML = st.players.map((p) => `<span class="lgi"><i style="background:${p.c}"></i>${esc(p.n)} <b>${st.scores[p.id] || 0}</b></span>`).join('');
     setTimeout(() => {
       let d = 0;
       st.players.forEach((p) => {
-        const s = xy(a, p.id), e = xy(b, p.id), el = tks.querySelector(`[data-id="${p.id}"]`);
-        const moved = s.i !== e.i; el.style.transitionDelay = moved ? (d * 90) + 'ms' : '0ms';
-        if (moved) { el.classList.add('hop'); el.style.animationDelay = (d * 90) + 'ms'; d++; el.style.zIndex = 5; }
+        const s = xy(a, p.id), e = xy(bb, p.id), el = tks.querySelector(`[data-id="${p.id}"]`);
+        const moved = s.i !== e.i; el.style.transitionDelay = moved ? (d * 120) + 'ms' : '0ms';
+        if (moved) { el.classList.add('hop'); el.style.animationDelay = (d * 120) + 'ms'; el.style.zIndex = 5; d++; }
         el.style.left = e.x + 'px'; el.style.top = e.y + 'px';
       });
-    }, 700);
+    }, 800);
     $('cont').onclick = () => { st.stage = last ? 'final' : 'juego'; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   }
 
