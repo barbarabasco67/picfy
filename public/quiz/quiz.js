@@ -1,7 +1,7 @@
 // Quiz familiar: se juega en una sola pantalla (móvil, tablet o tele). Todo se guarda en el propio navegador.
 (function () {
   const PREG = window.QUIZ_PREGUNTAS || [];
-  const COLORS = ['#e5604f', '#3a78d6', '#2f9e6f', '#8e5bd6', '#e5964c', '#1f9fb3', '#c9376e', '#6b7280'];
+  const COLORS = ['#c8283c', '#1f7a55', '#c9962b', '#2d6aa8', '#8e3b8f', '#d9702a', '#1f9fb3', '#6b7280'];
   const KEY = 'picfy_quiz_v1';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +27,7 @@
 
   function inicio() {
     $('qReset').hidden = true;
-    $('screen').innerHTML = `<section class="hero fade"><h1>¿Cuánto nos <span>conocemos</span>?</h1><p>Un quiz de preguntas de la familia. Se responde en voz alta, se descubre la respuesta y se apuntan los puntos de quien acierta.</p></section>
+    $('screen').innerHTML = `<section class="hero fade"><h1>¡Feliz <span>Navidad</span>!<br>¿Cuánto nos conocemos?</h1><p>Un quiz de preguntas de la familia. Se responde en voz alta, se descubre la respuesta y se apuntan los puntos de quien acierta.</p></section>
 <section class="card players-card fade"><h2>¿Quién juega?</h2><p>Añade a cada participante. Pueden ser hasta 8.</p>
 <form class="addrow" id="addF" autocomplete="off"><input id="pName" maxlength="20" placeholder="Nombre del participante" aria-label="Nombre del participante"><button class="btn" type="submit">${I.plus}<span>Añadir</span></button></form>
 <div class="plist" id="pList"></div>
