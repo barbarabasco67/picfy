@@ -14,6 +14,7 @@ import {
 import { manageRoutes } from './manage.js';
 import { landingPage } from './landing.js';
 import { portfolioPage } from './portfolio.js';
+import { portfolioCorpPage } from './portfolio-corp.js';
 import { socialRoutes, viewRoutes, countDownload } from './social.js';
 import { selectionRoutes } from './selection.js';
 import { publicCollectionRoute } from './collections.js';
@@ -72,6 +73,9 @@ app.get('/robots.txt', (c) => new Response('User-agent: *\nAllow: /portfolio\nAl
 // Portfolio público de Pablo y Bárbara (efectos, fotos y vídeos en /public/portfolio/)
 app.get('/portfolio', (c) => html(portfolioPage(), 200, { 'cache-control': 'public, max-age=300' }));
 app.get('/portfolio/', (c) => c.redirect('/portfolio', 301));
+// Versión corporativa y generalista del portfolio (sin foco en baloncesto)
+app.get('/portfolio/corporativo', (c) => html(portfolioCorpPage(), 200, { 'cache-control': 'public, max-age=300' }));
+app.get('/portfolio/corporativo/', (c) => c.redirect('/portfolio/corporativo', 301));
 
 /* ---------- Fotos (lectura) ---------- */
 
