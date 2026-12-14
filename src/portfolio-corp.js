@@ -25,6 +25,18 @@ const poster = (n) => {
   return `<img class="poster" src="${P}/ds/${pad(n)}.webp?v=${v}" width="${d.w}" height="${d.h}" alt="${esc(DS_ALT[n - 1])}" data-lb="${P}/ds/${pad(n)}.webp?v=${v}" data-alt="${esc(DS_ALT[n - 1])}" loading="lazy" decoding="async">`;
 };
 
+const ICON = {
+  apps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
+  webs: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  foto: '<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  diseno: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  contenido: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+// palabras que aparecen una a una; *texto* sale con degradado
+const words = (t) => { let n = 0; return t.split('*').map((seg, k) => { const w = seg.split(' ').filter(Boolean).map((x) => `<span class="w"><span style="--i:${n++}">${x}</span></span>`).join(' '); return k % 2 ? `<em>${w}</em>` : w; }).join(' '); };
+
 const SERVICES = [
   ['apps', 'Apps y herramientas', 'Plataformas propias y herramientas a medida para resolver un problema concreto de tu negocio.'],
   ['webs', 'Diseño y desarrollo web', 'Del dominio y el hosting al SEO: todo el proceso, con la identidad de tu empresa en cada página.'],
@@ -57,6 +69,10 @@ export function portfolioCorpPage() {
   const webs = WEBS;
   const logos = D.logos.filter((l) => !SKIP_LOGOS.has(l.k))
     .map((l) => `<li><img src="${P}/logos/${l.k}.webp?v=${v}" width="${l.w}" height="${l.h}" alt="Logotipo de ${esc(l.n)}" loading="lazy" decoding="async"></li>`).join('');
+  const band = ['Webs', 'Apps', 'Vídeo', 'Fotografía', 'Diseño', 'Contenido'].map((t) => `<span>${t}</span>`).join('');
+  const marquee = (items, cls, secs) => `<div class="mq ${cls}" style="--t:${secs}s"><div class="mq-in">${items}</div><div class="mq-in" aria-hidden="true">${items}</div></div>`;
+  const posters = (arr) => arr.map(poster).join('');
+  const bn = (n) => `<span class="bignum" aria-hidden="true">${n}</span>`;
 
   return `<!doctype html>
 <html lang="es">
@@ -66,7 +82,7 @@ export function portfolioCorpPage() {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#070d1f">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Pablo y Bárbara">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
@@ -77,6 +93,7 @@ export function portfolioCorpPage() {
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Inicio"><i aria-hidden="true"></i>Pablo &amp; Bárbara</a>
@@ -90,55 +107,63 @@ export function portfolioCorpPage() {
 
 <main id="top">
 
-<section class="hero" aria-labelledby="h1">
+<section class="hero dark" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="gridbg"></div><div class="hero-glow"></div></div>
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <p class="eb">Madrid · Equipo creativo y digital</p>
-      <h1 id="h1">Digitalizamos tu empresa, de la web al contenido</h1>
-      <p class="hero-sub">Diseño web, apps y herramientas a medida, vídeo, fotografía, diseño gráfico y gestión de contenido. Un único equipo que se encarga de todo el proceso para que tu marca se vea y funcione igual de bien en todas partes.</p>
-      <div class="hero-cta">
+      <p class="eb rise" style="--i:0">Madrid · Equipo creativo y digital</p>
+      <h1 id="h1" class="words">${words('Digitalizamos tu empresa, *de la web al contenido*')}</h1>
+      <p class="hero-sub rise" style="--i:3">Diseño web, apps y herramientas a medida, vídeo, fotografía, diseño gráfico y gestión de contenido. Un único equipo que se encarga de todo el proceso para que tu marca se vea y funcione igual de bien en todas partes.</p>
+      <div class="hero-cta rise" style="--i:4">
         <a class="btn pri" href="#servicios"><span>Ver servicios</span><i aria-hidden="true">→</i></a>
         <a class="btn sec" href="${WA_LINK}" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a>
       </div>
     </div>
-    <div class="hero-vis" aria-hidden="true">
-      <div class="hv a">${hero(113)}</div>
-      <div class="hv b">${hero(59)}</div>
-      <div class="hv c">${hero(22)}</div>
+    <div class="hero-vis rise" style="--i:2" aria-hidden="true">
+      <div class="hv a" style="--d:26;--r:-2deg">${hero(113)}</div>
+      <div class="hv b" style="--d:44;--r:2.5deg">${hero(59)}</div>
+      <div class="hv c" style="--d:16;--r:-1.5deg">${hero(22)}</div>
+      <span class="chip c1" style="--d:60"><i></i>Diseño web</span>
+      <span class="chip c2" style="--d:34"><i></i>Vídeo</span>
+      <span class="chip c3" style="--d:52"><i></i>Fotografía</span>
     </div>
   </div>
-  <div class="wrap facts">
-    <div><b>35+</b><span>marcas han confiado en nosotros</span></div>
-    <div><b>6</b><span>servicios con un único equipo</span></div>
-    <div><b>1,8&nbsp;M</b><span>visualizaciones en un solo vídeo</span></div>
-    <div><b>20.000</b><span>seguidores con un solo TikTok</span></div>
+  <div class="wrap facts rise" style="--i:6">
+    <div><b class="count" data-to="35" data-suf="+">35+</b><span>marcas han confiado en nosotros</span></div>
+    <div><b class="count" data-to="6">6</b><span>servicios con un único equipo</span></div>
+    <div><b class="count" data-to="1.8" data-dec="1" data-suf=" M">1,8 M</b><span>visualizaciones en un solo vídeo</span></div>
+    <div><b class="count" data-to="20000">20.000</b><span>seguidores con un solo TikTok</span></div>
   </div>
 </section>
 
-<section class="sec soft" id="servicios" aria-labelledby="srv-t">
+<div class="band" aria-hidden="true">${marquee(band + band, '', 38)}</div>
+
+<section class="sec light" id="servicios" aria-labelledby="srv-t">
   <div class="wrap">
     <div class="head">
       <p class="eb">Qué hacemos</p>
-      <h2 id="srv-t">Un equipo, todo el proceso</h2>
+      <h2 id="srv-t" class="words">${words('Un equipo, *todo el proceso*')}</h2>
       <p class="lead">Nos implicamos en cada proyecto como si fuera nuestro y pensamos siempre en tu cliente. A veces entramos en una parte concreta; otras, acompañamos todo el camino, de la idea a la publicación.</p>
     </div>
     <ol class="srv">
-      ${SERVICES.map((s, i) => `<li><a href="#${s[0]}"><span class="n">${pad(i + 1)}</span><b>${s[1]}</b><small>${s[2]}</small><i aria-hidden="true">→</i></a></li>`).join('')}
+      ${SERVICES.map((s, i) => `<li><a href="#${s[0]}" data-spot><span class="ic">${icon(s[0])}</span><span class="n">${pad(i + 1)}</span><b>${s[1]}</b><small>${s[2]}</small><i aria-hidden="true">→</i></a></li>`).join('')}
     </ol>
   </div>
 </section>
 
-<section class="sec" id="apps" aria-labelledby="app-t">
+<section class="sec dark" id="apps" aria-labelledby="app-t">
+  <div class="sec-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><div class="gridbg"></div></div>
   <div class="wrap">
-    <div class="head">
+    <div class="head">${bn('01')}
       <p class="eb">01 · Apps y herramientas</p>
-      <h2 id="app-t">Software propio y a medida</h2>
+      <h2 id="app-t" class="words">${words('Software *propio y a medida*')}</h2>
       <p class="lead">Además de webs, desarrollamos apps y herramientas propias o a medida. Estas son dos que creamos, mantenemos y usamos a diario.</p>
     </div>
     <div class="apps" data-g="apps">
-      <article class="app">
+      <article class="app" data-spot>
         <div class="app-vis phones" aria-label="Capturas de Picfy en el móvil">
-          ${['pf1', 'pf2', 'pf3'].map((k, i) => `<div class="pp p${i + 1}">${ui(k, ['Reparto de tareas entre creadores y control de entregas en Picfy', 'Galería de un evento en Picfy', 'Fotos compartidas en Picfy'][i], `data-lb="${P}/ui/${k}.webp?v=${v}" data-alt="Captura de Picfy"`)}</div>`).join('')}
+          <i class="halo" aria-hidden="true"></i>
+          ${['pf1', 'pf2', 'pf3'].map((k, i) => `<div class="pp p${i + 1}" data-speed="${[0.05, 0.16, 0.09][i]}"><div class="pp-in">${ui(k, ['Reparto de tareas entre creadores y control de entregas en Picfy', 'Galería de un evento en Picfy', 'Fotos compartidas en Picfy'][i], `data-lb="${P}/ui/${k}.webp?v=${v}" data-alt="Captura de Picfy"`)}</div></div>`).join('')}
         </div>
         <div class="app-txt">
           <p class="tag">App web · Eventos y equipos creativos</p>
@@ -149,9 +174,10 @@ export function portfolioCorpPage() {
           <a class="btn pri" href="/?landing"><span>picfy.es</span><i aria-hidden="true">↗</i></a>
         </div>
       </article>
-      <article class="app">
+      <article class="app" data-spot>
         <div class="app-vis screens" aria-label="Capturas de Playbook Finder">
-          ${['pb-dash', 'pb-lib'].map((k, i) => `<div class="ss s${i + 1}">${ui(k, ['Panel de planificación de Playbook Finder', 'Biblioteca de contenidos de Playbook Finder'][i], `data-lb="${P}/ui/${k}.webp?v=${v}" data-alt="Captura de Playbook Finder"`)}</div>`).join('')}
+          <i class="halo" aria-hidden="true"></i>
+          ${['pb-dash', 'pb-lib'].map((k, i) => `<div class="ss s${i + 1}" data-speed="${[0.06, 0.18][i]}"><div class="ss-in">${ui(k, ['Panel de planificación de Playbook Finder', 'Biblioteca de contenidos de Playbook Finder'][i], `data-lb="${P}/ui/${k}.webp?v=${v}" data-alt="Captura de Playbook Finder"`)}</div></div>`).join('')}
         </div>
         <div class="app-txt">
           <p class="tag">Plataforma por suscripción · Deporte</p>
@@ -165,12 +191,12 @@ export function portfolioCorpPage() {
   </div>
 </section>
 
-<section class="sec soft" id="webs" aria-labelledby="web-t">
+<section class="sec light tint" id="webs" aria-labelledby="web-t">
   <div class="wrap">
-    <div class="head split">
+    <div class="head split">${bn('02')}
       <div>
         <p class="eb">02 · Diseño web</p>
-        <h2 id="web-t">Webs que cuentan tu marca</h2>
+        <h2 id="web-t" class="words">${words('Webs que *cuentan tu marca*')}</h2>
       </div>
       <div>
         <p class="lead">Páginas y landings corporativas en WordPress, diseñadas para transmitir tu marca y para que tus clientes encuentren lo que buscan a la primera.</p>
@@ -180,22 +206,23 @@ export function portfolioCorpPage() {
   </div>
   <div class="car" data-car>
     <div class="track" data-track tabindex="0" aria-label="Webs realizadas, desliza para ver más">
-      ${webs.map((w) => `<article class="bw">
+      ${webs.map((w) => `<article class="bw" data-tilt>
         <div class="bw-bar"><i></i><i></i><i></i><span>${esc(w[2])}</span></div>
         <div class="bw-v"><img src="${P}/ui/${w[3]}.webp?v=${v}" width="${D.ui[w[3]][0]}" height="${D.ui[w[3]][1]}" alt="Captura completa de la web de ${esc(w[1])}" loading="lazy" decoding="async"></div>
         <div class="bw-meta"><b>${esc(w[1])}</b><span>${esc(w[4])}</span></div>
       </article>`).join('')}
     </div>
-    <div class="car-ctl wrap"><button type="button" class="car-b" data-prev aria-label="Webs anteriores">←</button><button type="button" class="car-b" data-next aria-label="Webs siguientes">→</button></div>
+    <div class="car-ctl wrap"><span class="car-bar"><i data-bar></i></span><button type="button" class="car-b" data-prev aria-label="Webs anteriores">←</button><button type="button" class="car-b" data-next aria-label="Webs siguientes">→</button></div>
   </div>
 </section>
 
-<section class="sec" id="video" aria-labelledby="vid-t">
+<section class="sec dark" id="video" aria-labelledby="vid-t">
+  <div class="sec-bg" aria-hidden="true"><i class="orb o3"></i><i class="orb o1"></i><div class="gridbg"></div></div>
   <div class="wrap">
-    <div class="head split">
+    <div class="head split">${bn('03')}
       <div>
         <p class="eb">03 · Grabación y edición de vídeo</p>
-        <h2 id="vid-t">Vídeo adaptado a cada plataforma</h2>
+        <h2 id="vid-t" class="words">${words('Vídeo adaptado *a cada plataforma*')}</h2>
       </div>
       <div>
         <p class="lead">Material promocional, cobertura de eventos para marcas, vídeo corporativo, contenido deportivo y formación para escuelas de negocios.</p>
@@ -212,12 +239,12 @@ export function portfolioCorpPage() {
   </div>
 </section>
 
-<section class="sec soft" id="foto" aria-labelledby="fot-t">
+<section class="sec light" id="foto" aria-labelledby="fot-t">
   <div class="wrap">
-    <div class="head split">
+    <div class="head split">${bn('04')}
       <div>
         <p class="eb">04 · Fotografía y edición</p>
-        <h2 id="fot-t">Producto, espacios y personas</h2>
+        <h2 id="fot-t" class="words">${words('Producto, espacios *y personas*')}</h2>
       </div>
       <div>
         <p class="lead">Gastronomía, producto, espacios, eventos, retrato y deporte. Cada sesión se edita después con herramientas profesionales para sacar el mejor resultado de cada imagen.</p>
@@ -231,12 +258,13 @@ export function portfolioCorpPage() {
   </div>
 </section>
 
-<section class="sec" id="diseno" aria-labelledby="dis-t">
+<section class="sec dark" id="diseno" aria-labelledby="dis-t">
+  <div class="sec-bg" aria-hidden="true"><i class="orb o2"></i><i class="orb o3"></i><div class="gridbg"></div></div>
   <div class="wrap">
-    <div class="head split">
+    <div class="head split">${bn('05')}
       <div>
         <p class="eb">05 · Diseño gráfico</p>
-        <h2 id="dis-t">Carteles, redes e imagen de marca</h2>
+        <h2 id="dis-t" class="words">${words('Carteles, redes *e imagen de marca*')}</h2>
       </div>
       <div>
         <p class="lead">Diseño para redes sociales y carteles de campañas y eventos, además de banners, tarjetas de visita, cartas de restaurante, libretas y stands corporativos.</p>
@@ -244,50 +272,47 @@ export function portfolioCorpPage() {
       </div>
     </div>
   </div>
-  <div class="posters" data-g="ds" tabindex="0" aria-label="Diseños realizados, desliza para ver más">
-    ${[16, 1, 13, 14, 3, 7, 8, 10, 9, 15].map(poster).join('')}
+  <div class="posters" data-g="ds">
+    ${marquee(posters([16, 1, 13, 14, 3]), 'pa', 70)}
+    ${marquee(posters([7, 8, 10, 9, 15]), 'pb rev', 80)}
   </div>
 </section>
 
-<section class="sec soft" id="contenido" aria-labelledby="con-t">
+<section class="sec light tint" id="contenido" aria-labelledby="con-t">
   <div class="wrap">
-    <div class="head">
+    <div class="head">${bn('06')}
       <p class="eb">06 · Contenido y gestión de redes</p>
-      <h2 id="con-t">Contenido con identidad de marca</h2>
+      <h2 id="con-t" class="words">${words('Contenido con *identidad de marca*')}</h2>
       <p class="lead">Creamos contenido para redes y vídeos corporativos: producto, eventos, promoción, formación, novedades y activación de marca.</p>
     </div>
     <ul class="cards">
-      <li><b>Vídeo corto para redes</b><span>Reels, TikTok y Shorts con guion, grabación y edición pensados para cada plataforma.</span></li>
-      <li><b>Contenido de marca (UGC)</b><span>Piezas con aspecto cercano y natural para producto, servicios y campañas.</span></li>
-      <li><b>Gestión de redes sociales</b><span>Calendario, publicaciones, diseño y seguimiento de resultados con informes claros.</span></li>
-      <li><b>Cobertura de eventos</b><span>Foto y vídeo del evento, con entrega rápida para publicar mientras sigue siendo noticia.</span></li>
+      <li data-spot><span class="ic">${icon('video')}</span><b>Vídeo corto para redes</b><span>Reels, TikTok y Shorts con guion, grabación y edición pensados para cada plataforma.</span></li>
+      <li data-spot><span class="ic">${icon('foto')}</span><b>Contenido de marca (UGC)</b><span>Piezas con aspecto cercano y natural para producto, servicios y campañas.</span></li>
+      <li data-spot><span class="ic">${icon('contenido')}</span><b>Gestión de redes sociales</b><span>Calendario, publicaciones, diseño y seguimiento de resultados con informes claros.</span></li>
+      <li data-spot><span class="ic">${icon('diseno')}</span><b>Cobertura de eventos</b><span>Foto y vídeo del evento, con entrega rápida para publicar mientras sigue siendo noticia.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="clients" id="marcas" aria-labelledby="mar-t">
+<section class="clients dark" id="marcas" aria-labelledby="mar-t">
+  <div class="sec-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o3"></i><div class="gridbg"></div></div>
   <div class="wrap">
     <p class="eb">Clientes</p>
-    <h2 id="mar-t">Marcas que han confiado en nosotros</h2>
+    <h2 id="mar-t" class="words">${words('Marcas que *han confiado en nosotros*')}</h2>
     <ul class="logos">${logos}</ul>
   </div>
 </section>
 
-<section class="sec cta" id="contacto" aria-labelledby="cta-t">
-  <div class="wrap">
-    <div class="cta-box">
-      <div>
-        <p class="eb">Siguiente paso</p>
-        <h2 id="cta-t">Hablemos de tu proyecto</h2>
-        <p class="lead">Cuéntanos qué necesitas y estudiaremos tu proyecto para prepararte una propuesta de colaboración enfocada en tus objetivos.</p>
-      </div>
-      <div class="cta-act">
-        <a class="tel" href="${TEL_LINK}">${TEL}</a>
-        <div class="hero-cta">
-          <a class="btn pri" href="${TEL_LINK}"><span>Llamar ahora</span><i aria-hidden="true">↗</i></a>
-          <a class="btn sec" href="${WA_LINK}" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a>
-        </div>
-      </div>
+<section class="cta" id="contacto" aria-labelledby="cta-t">
+  <div class="cta-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="gridbg"></div></div>
+  <div class="wrap cta-in">
+    <p class="eb">Siguiente paso</p>
+    <h2 id="cta-t" class="words">${words('Hablemos de *tu proyecto*')}</h2>
+    <p class="lead">Cuéntanos qué necesitas y estudiaremos tu proyecto para prepararte una propuesta de colaboración enfocada en tus objetivos.</p>
+    <a class="tel" href="${TEL_LINK}">${TEL}</a>
+    <div class="hero-cta">
+      <a class="btn wht" href="${TEL_LINK}"><span>Llamar ahora</span><i aria-hidden="true">↗</i></a>
+      <a class="btn ghost" href="${WA_LINK}" target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a>
     </div>
   </div>
 </section>
