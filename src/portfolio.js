@@ -48,7 +48,7 @@ const lines = (arr) => arr.map((l, i) => `<span class="ln"><span style="--i:${i}
 
 
 // álbumes de fotografía: [clave, título, fotos [tipo, nº], portadas (posiciones en la lista)]
-const ALB = [
+export const ALB = [
   ['torneos', 'Torneos', [16, 8, 2, 19, 30, 45, 44, 20, 41, 42, 5, 15, 36, 69, 71, 72, 73, 74, 76, 84, 86, 87, 100, 101, 102].map((n) => ['ph', n]), [0, 4, 3, 6, 17]],
   ['tecnificaciones', 'Tecnificaciones y combines', [77, 78, 79, 28, 3, 31, 23, 4, 37, 70, 88, 89, 90, 91, 96, 97, 98, 99].map((n) => ['ph', n]), [3, 0, 7, 4, 8]],
   ['retrato', 'Retrato', [1, 10, 11, 12, 14, 18, 26, 29, 32, 33, 39, 40, 43, 38, 47, 48, 49, 50, 51, 52, 7, 92, 93, 94, 95, 107, 108, 109, 110].map((n) => ['ph', n]), [3, 1, 10, 13, 12]],
@@ -57,7 +57,7 @@ const ALB = [
   ['espacios', 'Espacios', [21, 13, 9, 59, 60, 61, 62, 63, 64, 65, 66, 67].map((n) => ['ph', n]), [0, 1, 2, 3, 5]],
   ['eventos', 'Eventos', [27, 34, 35, 46, 24, 22, 6, 17, 80, 81, 82, 83, 103].map((n) => ['ph', n]), [5, 1, 2, 7, 0]],
 ];
-const albumHtml = (a) => {
+export const albumHtml = (a) => {
   const [k, t, items, cov] = a;
   const src = ([ty, n], big) => `${P}/${ty}/${pad(n)}${big ? '-l' : ''}.webp?v=${ASSET_V}`;
   const alt = ([ty, n]) => (ty === 'md' ? MD_ALT[n - 1] : PH_ALT[n - 1]);

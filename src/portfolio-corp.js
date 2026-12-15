@@ -3,7 +3,7 @@
 // Estilos y comportamiento: /public/portfolio/corp.css y corp.js. Fotos, vídeos y capturas se reutilizan.
 import { ASSET_V } from './version.js';
 import D from './portfolio-dims.json';
-import { PH_ALT, DS_ALT, WEBS } from './portfolio.js';
+import { DS_ALT, WEBS, ALB, albumHtml } from './portfolio.js';
 
 const P = '/portfolio';
 const TEL = '690 770 638';
@@ -13,10 +13,6 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const pad = (n) => String(n).padStart(2, '0');
 const v = ASSET_V;
 
-const ph = (n) => {
-  const d = D.photos[n - 1];
-  return `<figure class="ph"><img src="${P}/ph/${pad(n)}.webp?v=${v}" width="${d.w}" height="${d.h}" alt="${esc(PH_ALT[n - 1])}" data-lb="${P}/ph/${pad(n)}-l.webp?v=${v}" data-alt="${esc(PH_ALT[n - 1])}" data-cur="Ver" loading="lazy" decoding="async"></figure>`;
-};
 const strip = (n) => { const d = D.photos[n - 1]; return `<img src="${P}/ph/${pad(n)}.webp?v=${v}" width="${d.w}" height="${d.h}" alt="" decoding="async">`; };
 const ui = (k, alt, extra = '') => `<img src="${P}/ui/${k}.webp?v=${v}" width="${D.ui[k][0]}" height="${D.ui[k][1]}" alt="${esc(alt)}" ${extra} loading="lazy" decoding="async">`;
 const vid = (k, label) => `<video class="clip" data-src="${P}/vid/${k}.mp4?v=${v}" poster="${P}/vid/${k}.jpg?v=${v}" muted loop playsinline preload="none" disablepictureinpicture aria-label="${esc(label)}"></video>`;
@@ -39,14 +35,6 @@ const SERVICES = [
 ];
 const prevSrc = (k) => (k.startsWith('vid/') ? `${P}/${k}.jpg?v=${v}` : `${P}/${k}.webp?v=${v}`);
 
-// fotos sin deporte de equipo, agrupadas por temática (más una pestaña de deporte)
-const GAL = [
-  ['gastro', 'Gastronomía', [53, 54, 55, 56, 68, 57, 58, 104, 105, 106, 111, 112, 113, 114, 115, 116]],
-  ['espacios', 'Espacios', [21, 13, 9, 59, 60, 61, 62, 63, 64, 65, 66, 67]],
-  ['eventos', 'Eventos y clases', [22, 6, 24, 27, 34, 35, 46, 80, 94, 95, 103]],
-  ['personas', 'Retrato', [17, 38, 40, 37, 108, 109, 110]],
-  ['deporte', 'Deporte', [16, 30, 19, 44, 74, 28, 77, 4, 3, 37]],
-];
 const SKIP_LOGOS = new Set(['229', '231', '235']);
 const STRIP = [113, 59, 22, 115, 65, 6, 105, 60, 114, 34, 56, 64];
 
@@ -62,8 +50,9 @@ export function portfolioCorpPage() {
     makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s[1] } })),
   });
   const logoList = D.logos.filter((l) => !SKIP_LOGOS.has(l.k));
-  const logoTile = (l) => `<span class="lg"><img src="${P}/logos/${l.k}.webp?v=${v}" width="${l.w}" height="${l.h}" alt="Logotipo de ${esc(l.n)}" loading="lazy" decoding="async"></span>`;
-  const half = Math.ceil(logoList.length / 2);
+  const logoTile = (l) => `<li class="lgi"><img src="${P}/logos/${l.k}.webp?v=${v}" width="${l.w}" height="${l.h}" alt="Logotipo de ${esc(l.n)}" loading="lazy" decoding="async"></li>`;
+  const ORDER = ['gastronomia', 'espacios', 'retrato', 'eventos', 'mediaday', 'torneos', 'tecnificaciones'];
+  const albums = ORDER.map((k) => albumHtml(ALB.find((a) => a[0] === k))).join('');
   const marquee = (items, cls, secs) => `<div class="mq ${cls}" style="--t:${secs}s"><div class="mq-in">${items}</div><div class="mq-in" aria-hidden="true">${items}</div></div>`;
   const posters = (arr) => arr.map(poster).join('');
   const badge = 'WEBS · APPS · VÍDEO · FOTO · DISEÑO · CONTENIDO · ';
@@ -93,7 +82,7 @@ export function portfolioCorpPage() {
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Inicio">Estudio <em>digital</em></a>
+    <a class="brand" href="#top" aria-label="Inicio"><img src="${P}/logo.webp?v=${v}" alt="" width="256" height="255"></a>
     <nav class="menu" aria-label="Secciones">
       <a href="#servicios">Servicios</a><a href="#apps">Apps</a><a href="#webs">Webs</a><a href="#video">Vídeo</a><a href="#foto">Foto</a><a href="#diseno">Diseño</a><a href="#contenido">Contenido</a><a href="#marcas">Clientes</a>
     </nav>
@@ -161,31 +150,29 @@ export function portfolioCorpPage() {
       <p class="lead">Además de webs, desarrollamos apps y herramientas propias o a medida. Estas son dos que creamos, mantenemos y usamos a diario.</p>
     </div>
     <div class="apps" data-g="apps">
-      <article class="app">
-        <div class="app-vis phones" aria-label="Capturas de Picfy en el móvil">
-          <i class="halo" aria-hidden="true"></i>
-          ${['pf1', 'pf2', 'pf3'].map((k, i) => `<div class="pp p${i + 1}" data-speed="${[0.05, 0.16, 0.09][i]}"><div class="pp-in">${ui(k, ['Reparto de tareas entre creadores y control de entregas en Picfy', 'Galería de un evento en Picfy', 'Fotos compartidas en Picfy'][i], `data-lb="${P}/ui/${k}.webp?v=${v}" data-alt="Captura de Picfy" data-cur="Ver"`)}</div></div>`).join('')}
+      <article class="app pbf">
+        <div class="app-vis" aria-label="Capturas de Playbook Finder">
+          ${[['pb-dash','Panel de entrenamientos','s1','0.05'],['pb-editor','Editor de jugadas','s2','0.18'],['pb-lib','Biblioteca de jugadas','s3','0.3'],['pb-scout','Análisis de vídeo','s4','0.1']].map((x, i) => `<div class="shot ${x[2]}" data-speed="${x[3]}" data-reveal>${ui(x[0], x[1] + ' de Playbook Finder', `data-lb="${P}/ui/${x[0]}.webp?v=${v}" data-alt="${x[1]} de Playbook Finder" data-cur="Ver"`)}</div>`).join('')}
         </div>
         <div class="app-txt">
-          <p class="tag">App web · Eventos y equipos creativos</p>
-          <h3>Picfy</h3>
-          <p>Las fotos de tu evento, en un solo enlace. Una galería donde equipos, voluntarios y asistentes suben y descargan sus fotos desde el móvil, sin crear cuentas.</p>
-          <p>También sirve para organizar a tu equipo de creadores: reparte tareas (story, vídeo, foto…), controla lo que entregan y mira de un vistazo qué está hecho y qué falta.</p>
-          <ul class="ticks"><li>Un enlace por evento</li><li>Subida desde el móvil</li><li>Descarga ordenada</li><li>Reparto de tareas</li><li>Control de entregas</li></ul>
-          <a class="btn pri mag" href="/?landing"><span>picfy.es</span>${arrow}</a>
+          <p class="tag">App web · Deporte</p>
+          <h3>Playbook Finder</h3>
+          <p>La biblioteca de jugadas animadas para entrenadores. Busca, guarda y crea tus propias jugadas, planifica entrenamientos y analiza vídeo, todo desde un mismo sitio.</p>
+          <ul class="ticks"><li>Biblioteca de jugadas</li><li>Editor de jugadas</li><li>Análisis de vídeo</li><li>Panel de entrenamientos</li></ul>
+          <a class="btn pri mag" href="https://playbookfinder.com" target="_blank" rel="noopener"><span>playbookfinder.com</span>${arrow}</a>
         </div>
       </article>
-      <article class="app">
-        <div class="app-vis screens" aria-label="Capturas de Playbook Finder">
-          <i class="halo" aria-hidden="true"></i>
-          ${['pb-dash', 'pb-lib'].map((k, i) => `<div class="ss s${i + 1}" data-speed="${[0.06, 0.16][i]}"><div class="ss-in">${ui(k, ['Panel de planificación de Playbook Finder', 'Biblioteca de contenidos de Playbook Finder'][i], `data-lb="${P}/ui/${k}.webp?v=${v}" data-alt="Captura de Playbook Finder" data-cur="Ver"`)}</div></div>`).join('')}
-        </div>
+      <article class="app pcf">
         <div class="app-txt">
-          <p class="tag">Plataforma por suscripción · Deporte</p>
-          <h3>Playbook Finder</h3>
-          <p>Una plataforma web con biblioteca de contenidos, editor, planificación y análisis de vídeo para clubes y entrenadores. Diseñada, desarrollada y mantenida por nosotros.</p>
-          <ul class="ticks"><li>Biblioteca de contenidos</li><li>Editor propio</li><li>Análisis de vídeo</li><li>Panel de planificación</li></ul>
-          <a class="btn pri mag" href="https://playbookfinder.com" target="_blank" rel="noopener"><span>playbookfinder.com</span>${arrow}</a>
+          <p class="tag">App web · Fotografía de eventos y organización de creadores</p>
+          <h3>Picfy</h3>
+          <p>Las fotos de tu evento, en un solo enlace. Una galería donde equipos, voluntarios y familias suben y descargan sus fotos, sin crear cuentas.</p>
+          <p>Y también para organizar a tu equipo de creadores: reparte el trabajo entre ellos y controla lo que entregan. Cada creador tiene su enlace con sus tareas (story, vídeo, foto…), marca lo que va terminando y sube ahí sus archivos, y tú ves de un vistazo qué está hecho y qué falta.</p>
+          <ul class="ticks"><li>Un enlace por evento</li><li>Subida desde el móvil</li><li>Descarga por equipos</li><li>Gestión para la organización</li><li>Reparto de tareas entre creadores</li><li>Control de lo que entregan</li></ul>
+          <a class="btn pri mag" href="/?landing"><span>picfy.es</span>${arrow}</a>
+        </div>
+        <div class="app-vis" aria-label="Capturas de Picfy en el móvil">
+          ${[['pf1','Reparto de tareas entre creadores y control de entregas en Picfy','p1','0.04'],['pf2','Galería de un evento en Picfy','p2','0.22'],['pf3','Fotos compartidas en Picfy','p3','0.08'],['pf4','Gestión de la galería en Picfy','p4','0.3']].map((x) => `<div class="ph-s ${x[2]}" data-speed="${x[3]}" data-reveal>${ui(x[0], x[1], `data-lb="${P}/ui/${x[0]}.webp?v=${v}" data-alt="${x[1]}" data-cur="Ver"`)}</div>`).join('')}
         </div>
       </article>
     </div>
@@ -251,10 +238,7 @@ export function portfolioCorpPage() {
         <ul class="chips"><li>Lightroom</li><li>Photoshop</li><li>Picsart</li></ul>
       </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Categorías de fotografía">
-      ${GAL.map((g, i) => `<button type="button" role="tab" id="tab-${g[0]}" aria-controls="pan-${g[0]}" aria-selected="${i === 0}" data-tab="${g[0]}">${g[1]}<small>${pad(g[2].length)}</small></button>`).join('')}
-    </div>
-    ${GAL.map((g, i) => `<div class="gal" role="tabpanel" id="pan-${g[0]}" aria-labelledby="tab-${g[0]}" data-g="${g[0]}" ${i ? 'hidden' : ''}>${g[2].map((n) => ph(n)).join('')}</div>`).join('')}
+    <div class="albums">${albums}</div>
   </div>
 </section>
 
@@ -298,14 +282,15 @@ export function portfolioCorpPage() {
 
 <section class="sec ink clients" id="marcas" aria-labelledby="mar-t">
   <div class="wrap">
-    <div class="head">
+    <div class="head marcas-h">
       <p class="lab"><i></i>Clientes</p>
-      <h2 id="mar-t" class="words">${words('Marcas que *han confiado* en nosotros')}</h2>
+      <h2 id="mar-t" class="words">${words('Hemos trabajado *con…*')}</h2>
     </div>
   </div>
-  <div class="logos">
-    ${marquee(logoList.slice(0, half).map(logoTile).join(''), 'lga', 60)}
-    ${marquee(logoList.slice(half).map(logoTile).join(''), 'lgb rev', 70)}
+  <div class="slider" role="region" aria-roledescription="carrusel" aria-label="Marcas con las que hemos trabajado" tabindex="0">
+    <ul class="strk">${logoList.map(logoTile).join('')}</ul>
+    <button class="sl-b prev" type="button" aria-label="Marca anterior">←</button>
+    <button class="sl-b next" type="button" aria-label="Marca siguiente">→</button>
   </div>
 </section>
 
