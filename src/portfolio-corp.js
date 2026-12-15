@@ -30,8 +30,8 @@ const SERVICES = [
   ['webs', 'Diseño y desarrollo web', 'Del dominio y el hosting al SEO: todo el proceso, con la identidad de tu empresa en cada página.', 'ui/w-pintxo'],
   ['video', 'Grabación y edición de vídeo', 'Piezas para redes, eventos, formación y campañas, adaptadas a cada plataforma.', 'vid/gym'],
   ['foto', 'Fotografía', 'Producto, gastronomía, espacios, eventos, retrato y deporte.', 'ph/113'],
-  ['diseno', 'Diseño gráfico e imagen de marca', 'Redes sociales, carteles, cartas, tarjetas y stands con una identidad coherente.', 'ds/10'],
-  ['contenido', 'Contenido y gestión de redes', 'Contenido y gestión de redes sociales pensados para que tu marca crezca.', 'ds/08'],
+  ['diseno', 'Diseño gráfico e imagen de marca', 'Redes sociales, carteles, cartas, tarjetas y stands con una identidad coherente.', 'ds/16'],
+  ['contenido', 'Contenido y gestión de redes', 'Contenido y gestión de redes sociales pensados para que tu marca crezca.', 'vid/u2'],
 ];
 const prevSrc = (k) => (k.startsWith('vid/') ? `${P}/${k}.jpg?v=${v}` : `${P}/${k}.webp?v=${v}`);
 
