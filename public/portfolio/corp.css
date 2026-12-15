@@ -211,7 +211,7 @@ figcaption{position:absolute;left:18px;bottom:16px;font:600 13px var(--sans);col
 figcaption small{font:400 11px var(--mono);opacity:.8;letter-spacing:.04em}
 .vwide figcaption{flex-direction:row;align-items:center;gap:10px}
 .rec{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:ping 2s infinite}
-.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px;align-items:start}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;align-items:start}
 .vv{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;will-change:transform}
 .vv:nth-child(even){margin-top:50px}
 .vv figcaption{left:12px;right:12px;font-size:12px}

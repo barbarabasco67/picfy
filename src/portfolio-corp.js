@@ -222,7 +222,7 @@ export function portfolioCorpPage() {
       <figcaption><span class="rec"></span>Vídeo formativo<small>Contenido para una escuela de formación</small></figcaption>
     </figure>
     <div class="vgrid">
-      ${[['gym', 'Presentación de un gimnasio', 'Vídeo de local'], ['e4', 'Entrenamiento individual', 'Vídeo deportivo'], ['u3', 'Producto en un gimnasio', 'Contenido de producto'], ['e8', 'Detalle de entrenamiento con pesas', 'Reel de marca'], ['u2', 'Preparando la mochila para un viaje', 'Contenido para redes']].map((c, i) => `<figure class="vv" data-speed="${i % 2 ? 0.07 : -0.03}">${vid(c[0], c[1])}<figcaption>${c[1]}<small>${c[2]}</small></figcaption></figure>`).join('')}
+      ${[['v-ent', 'Entrevista a un director de campus', 'Entrevista y subtítulos'], ['v-legal', 'Explicación de un despacho de abogados', 'Contenido corporativo'], ['v-rod', 'Tres ejercicios para la rodilla', 'Formato educativo'], ['gym', 'Presentación de un gimnasio', 'Vídeo de local'], ['u3', 'Producto en un gimnasio', 'Contenido de producto'], ['e4', 'Entrenamiento individual', 'Vídeo deportivo'], ['e8', 'Detalle de entrenamiento con pesas', 'Reel de marca'], ['u2', 'Preparando la mochila para un viaje', 'Contenido para redes']].map((c, i) => `<figure class="vv" data-speed="${i % 2 ? 0.07 : -0.03}">${vid(c[0], c[1])}<figcaption>${c[1]}<small>${c[2]}</small></figcaption></figure>`).join('')}
     </div>
   </div>
 </section>
