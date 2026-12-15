@@ -1,4 +1,4 @@
-// Portfolio corporativo y generalista de Pablo y Bárbara en picfy.es/portfolio/corporativo.
+// Portfolio corporativo y generalista de Estudio digital en picfy.es/portfolio/corporativo.
 // Mismos servicios que /portfolio, pero con tono y diseño de estudio creativo y sin foco en baloncesto.
 // Estilos y comportamiento: /public/portfolio/corp.css y corp.js. Fotos, vídeos y capturas se reutilizan.
 import { ASSET_V } from './version.js';
@@ -53,11 +53,11 @@ const STRIP = [113, 59, 22, 115, 65, 6, 105, 60, 114, 34, 56, 64];
 const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 export function portfolioCorpPage() {
-  const title = 'Webs, apps, vídeo, fotografía y diseño para empresas | Pablo y Bárbara';
-  const desc = 'Equipo de Madrid que digitaliza tu empresa: diseño web, apps y herramientas a medida, vídeo, fotografía, diseño gráfico y gestión de contenido para marcas.';
+  const title = 'Webs, apps, vídeo, fotografía y diseño para empresas | Estudio digital';
+  const desc = 'Estudio de Madrid que digitaliza tu empresa: diseño web, apps y herramientas a medida, vídeo, fotografía, diseño gráfico y gestión de contenido para marcas.';
   const url = 'https://picfy.es/portfolio/corporativo';
   const ld = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Pablo y Bárbara', url,
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Estudio digital', url,
     description: desc, telephone: '+34690770638', areaServed: 'ES', address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
     makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s[1] } })),
   });
@@ -78,7 +78,7 @@ export function portfolioCorpPage() {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0d0d0f">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Pablo y Bárbara">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Estudio digital">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="https://picfy.es${P}/og.jpg?v=${v}">
 <meta name="twitter:card" content="summary_large_image">
@@ -93,7 +93,7 @@ export function portfolioCorpPage() {
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Inicio">Pablo <em>&amp;</em> Bárbara</a>
+    <a class="brand" href="#top" aria-label="Inicio">Estudio <em>digital</em></a>
     <nav class="menu" aria-label="Secciones">
       <a href="#servicios">Servicios</a><a href="#apps">Apps</a><a href="#webs">Webs</a><a href="#video">Vídeo</a><a href="#foto">Foto</a><a href="#diseno">Diseño</a><a href="#contenido">Contenido</a><a href="#marcas">Clientes</a>
     </nav>
@@ -329,7 +329,7 @@ export function portfolioCorpPage() {
 
 <footer class="ink">
   <div class="wrap foot"><span>© ${new Date().getFullYear()} · Madrid</span><span>Webs · Apps · Vídeo · Foto · Diseño · Contenido</span><a href="#top">Volver arriba&nbsp;↑</a></div>
-  <div class="wordmark" aria-hidden="true">Pablo <em>&amp;</em> Bárbara</div>
+  <div class="wordmark" aria-hidden="true">Estudio <em>digital</em></div>
 </footer>
 
 <div class="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
