@@ -51,8 +51,9 @@ export function portfolioCorpPage() {
   });
   const logoList = D.logos.filter((l) => !SKIP_LOGOS.has(l.k));
   const logoTile = (l) => `<li class="lgi"><img src="${P}/logos/${l.k}.webp?v=${v}" width="${l.w}" height="${l.h}" alt="Logotipo de ${esc(l.n)}" loading="lazy" decoding="async"></li>`;
-  const ORDER = ['gastronomia', 'espacios', 'retrato', 'eventos', 'mediaday', 'torneos', 'tecnificaciones'];
-  const albums = ORDER.map((k) => albumHtml(ALB.find((a) => a[0] === k))).join('');
+  const alb = (k) => ALB.find((a) => a[0] === k);
+  const bask = ['baloncesto', 'Baloncesto', [...alb('torneos')[2], ...alb('tecnificaciones')[2]], [0, 4, 3, 6, 17]];
+  const albums = [alb('gastronomia'), alb('espacios'), alb('retrato'), alb('eventos'), alb('mediaday'), bask].map(albumHtml).join('');
   const marquee = (items, cls, secs) => `<div class="mq ${cls}" style="--t:${secs}s"><div class="mq-in">${items}</div><div class="mq-in" aria-hidden="true">${items}</div></div>`;
   const posters = (arr) => arr.map(poster).join('');
   const badge = 'WEBS · APPS · VÍDEO · FOTO · DISEÑO · CONTENIDO · ';
@@ -238,7 +239,7 @@ export function portfolioCorpPage() {
         <ul class="chips"><li>Lightroom</li><li>Photoshop</li><li>Picsart</li></ul>
       </div>
     </div>
-    <div class="albums">${albums}</div>
+    <div class="albums even">${albums}</div>
   </div>
 </section>
 

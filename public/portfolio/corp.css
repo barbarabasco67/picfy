@@ -328,3 +328,5 @@ footer{padding-top:30px;overflow:hidden}
 .paper .ticks,.paper .ticks li{border-color:rgba(13,13,15,.2)}
 .paper .ticks li::before{background:var(--acc-t)}
 .paper .btn.pri{background:var(--acc-t);color:#fff}
+.albums.even .album,.albums.even .album:nth-child(-n+2),.albums.even .album:nth-last-child(-n+2){grid-column:span 3}
+@media (max-width:1000px){.albums.even .album,.albums.even .album:nth-child(-n+2),.albums.even .album:nth-last-child(-n+2){grid-column:auto}}
