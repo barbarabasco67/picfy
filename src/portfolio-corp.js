@@ -1,4 +1,4 @@
-// Portfolio corporativo y generalista de Estudio digital en picfy.es/portfolio/corporativo.
+// Portfolio corporativo y generalista de Estudio digital en picfy.es/portfolio2.
 // Mismos servicios que /portfolio, pero con tono y diseño de estudio creativo y sin foco en baloncesto.
 // Estilos y comportamiento: /public/portfolio/corp.css y corp.js. Fotos, vídeos y capturas se reutilizan.
 import { ASSET_V } from './version.js';
@@ -43,7 +43,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" strok
 export function portfolioCorpPage() {
   const title = 'Webs, apps, vídeo, fotografía y diseño para empresas | Estudio digital';
   const desc = 'Estudio de Madrid que digitaliza tu empresa: diseño web, apps y herramientas a medida, vídeo, fotografía, diseño gráfico y gestión de contenido para marcas.';
-  const url = 'https://picfy.es/portfolio/corporativo';
+  const url = 'https://picfy.es/portfolio2';
   const ld = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Estudio digital', url,
     description: desc, telephone: '+34690770638', areaServed: 'ES', address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },

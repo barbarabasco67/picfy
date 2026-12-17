@@ -46,7 +46,7 @@ app.use('*', async (c, next) => {
   c.res.headers.set('X-Content-Type-Options', 'nosniff');
   // el portfolio es público y debe poder aparecer en buscadores; el resto de Picfy no
   const p = new URL(c.req.url).pathname;
-  c.res.headers.set('X-Robots-Tag', p === '/portfolio' || p.startsWith('/portfolio/') ? 'index, follow' : 'noindex, nofollow');
+  c.res.headers.set('X-Robots-Tag', p === '/portfolio' || p === '/portfolio2' || p.startsWith('/portfolio/') ? 'index, follow' : 'noindex, nofollow');
 });
 
 app.get('/', async (c) => html(landingPage(await currentUser(c))));
@@ -74,8 +74,11 @@ app.get('/robots.txt', (c) => new Response('User-agent: *\nAllow: /portfolio\nAl
 app.get('/portfolio', (c) => html(portfolioPage(), 200, { 'cache-control': 'public, max-age=300' }));
 app.get('/portfolio/', (c) => c.redirect('/portfolio', 301));
 // Versión corporativa y generalista del portfolio (sin foco en baloncesto)
-app.get('/portfolio/corporativo', (c) => html(portfolioCorpPage(), 200, { 'cache-control': 'public, max-age=300' }));
-app.get('/portfolio/corporativo/', (c) => c.redirect('/portfolio/corporativo', 301));
+app.get('/portfolio2', (c) => html(portfolioCorpPage(), 200, { 'cache-control': 'public, max-age=300' }));
+app.get('/portfolio2/', (c) => c.redirect('/portfolio2', 301));
+// el enlace antiguo ya no es una página aparte: lleva al nuevo
+app.get('/portfolio/corporativo', (c) => c.redirect('/portfolio2', 301));
+app.get('/portfolio/corporativo/', (c) => c.redirect('/portfolio2', 301));
 
 /* ---------- Fotos (lectura) ---------- */
 
