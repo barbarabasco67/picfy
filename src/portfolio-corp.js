@@ -258,8 +258,8 @@ export function portfolioCorpPage() {
     </div>
   </div>
   <div class="posters" data-g="ds">
-    ${marquee(posters([16, 1, 13, 3, 5]), 'pa', 70)}
-    ${marquee(posters([7, 8, 10, 9, 15]), 'pb rev', 80)}
+    ${marquee(posters([16, 1, 13, 3, 12]), 'pa', 70)}
+    ${marquee(posters([10, 15, 5, 11, 4]), 'pb rev', 80)}
   </div>
 </section>
 
